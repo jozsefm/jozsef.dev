@@ -10,7 +10,9 @@ Node 22 is required.
 npm ci
 npm run dev      # local site at http://localhost:4321
 npm run check    # type and template checks
+npm test         # tests of the brand drawing
 npm run build    # writes the site to dist/
+npm run check:build   # checks the built pages against the security policy
 ```
 
 ## How it is published
@@ -28,7 +30,8 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 | --- | --- |
 | `src/pages` | Pages |
 | `src/layouts` | The shared page frame |
-| `src/styles` | Brand tokens and base styles |
+| `src/styles` | Brand tokens and site layout |
+| `src/brand` | The brand kit's drawing code and component styles, and the build step that uses them |
 | `public` | Files served as they are: logo, favicon, headers |
 
 ## This repository is public

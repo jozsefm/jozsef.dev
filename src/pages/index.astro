@@ -1,12 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
+import { home } from '../brand/headline.js';
 ---
 
 <Base
   title="jozsef.dev · AI that fits the work, and proves it."
-  description="Enterprise AI adoption built around the real process, with the result shown in numbers."
+  description="I help enterprises put AI to work safely, one process at a time."
 >
-  <h1 class="jz-title">AI that fits the work, and proves it.</h1>
-  <p class="jz-lead">Built around the real process, with the result shown in numbers.</p>
-  <p class="jz-note">The full site is being built.</p>
+  <link slot="head" rel="stylesheet" href="/home-motion.css" />
+  <section class="in hero">
+    <h1 class="jz-headline" set:html={home.html} />
+    <ol class="hero-steps">
+      <li><b>Fits.</b> Find the steps that suit AI.</li>
+      <li><b>Work.</b> AI takes those steps. A person still decides.</li>
+      <li><b>Proves.</b> Time the same process again, and show the gap.</li>
+    </ol>
+    <div class="sub">
+      <p class="lead">I help enterprises put AI to work safely, one process at a time.</p>
+    </div>
+    <div class="fine">
+      <span>One floor is one step, and its height is the time it takes. An illustration, not a measurement.</span>
+      <label><input class="jz-hold" type="checkbox" />Pause the animation</label>
+    </div>
+  </section>
 </Base>

@@ -1,4 +1,6 @@
-/* Brand tokens for jozsef.dev. Colors, spacing and type come from the brand kit. */
+/* Brand tokens for jozsef.dev, from the brand kit's tokens.css.
+   The kit switches themes with a data-theme attribute. The site follows the
+   visitor's system setting instead, so no script is needed. */
 :root {
   color-scheme: light dark;
 
@@ -9,9 +11,12 @@
   --blue-strong: #142bc4;
   --on-blue: #ffffff;
   --blue-pale: #dce3ff;
+  --blue-soft: #a9b6ee;
+  --blue-light: #6f86ff;
+  --word: #eef1f8;
   --panel: #f3f5fa;
   --edge: #7a8398;
-  --hairline: #d5dae6;
+  --hairline: #c9cfdc;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -22,12 +27,9 @@
   --space-7: 160px;
   --radius-none: 0px;
 
+  /* The fonts are served from the site under these family names. */
   --font-sans: 'Geist Variable', Geist, Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', Menlo, monospace;
-
-  --page-margin: var(--space-6);
-  --section-gap: var(--space-7);
-  --content-width: 1280px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,15 +41,11 @@
     --blue-strong: #c2ccff;
     --on-blue: #0c0f16;
     --blue-pale: #22307a;
+    --blue-soft: #4c5a99;
+    --blue-light: #5c72e0;
+    --word: #171c27;
     --panel: #171c27;
     --edge: #7a8398;
     --hairline: #2a3242;
-  }
-}
-
-@media (max-width: 600px) {
-  :root {
-    --page-margin: var(--space-4);
-    --section-gap: 96px;
   }
 }
