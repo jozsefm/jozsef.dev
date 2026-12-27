@@ -1,26 +1,131 @@
 ---
 import Base from '../layouts/Base.astro';
-import { home } from '../brand/headline.js';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import { home, tower } from '../brand/headline.js';
+import { site, hasContact } from '../site.js';
+
+// The three buildings tell one story: the plan, the work, the result.
+const services = [
+  {
+    mode: 'map',
+    block: 'bg-blue-pale',
+    name: 'AI adoption strategy and implementation',
+    text: 'Choose the few use cases worth backing, set the baseline, and take them into daily use.',
+  },
+  {
+    mode: 'run',
+    block: 'bg-blue text-on-blue',
+    name: 'Secure AI delivery and value alignment',
+    text: 'Put policy, testing and evidence in the pipeline, and tie each release to the value it should deliver.',
+  },
+  {
+    mode: 'result',
+    block: 'bg-ink text-paper',
+    name: 'Team enablement',
+    text: 'Give engineers and leaders working habits that last after I leave.',
+  },
+];
+
+// Ring: a step begins. Diamond: a person decides or checks. Tick: the result is confirmed.
+const icon = {
+  ring: '<circle cx="15" cy="15" r="8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/>',
+  diamond: '<path d="M15 4L26 15L15 26L4 15Z" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/>',
+  tick: '<circle cx="15" cy="15" r="13" fill="var(--blue)"/><path d="M9.5 15.4l3.8 3.8l7.2-7.6" fill="none" stroke="var(--on-blue)" stroke-width="2.4"/>',
+};
+
+const steps = [
+  { icon: icon.ring, name: 'Time the work as it is', text: 'We agree on one process and one number, and record it before any tool is switched on.' },
+  { icon: icon.diamond, name: 'Set where the tool stops', text: 'We write down which steps a person still owns, who approves, and how to turn the tool off.' },
+  { icon: icon.tick, name: 'Compare, then decide', text: 'We take the same number again. If it has not moved, we change the approach or stop.' },
+];
+
+const year = new Date().getFullYear();
+const { email, linkedin } = site.contact;
+const section = 'grid grid-cols-12 gap-x-6 gap-y-12 pt-section';
+const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
 ---
 
-<Base
-  title="jozsef.dev · AI that fits the work, and proves it."
-  description="I help enterprises put AI to work safely, one process at a time."
->
+<Base title={`${site.owner} · ${site.slogan}`} description={site.lead}>
   <link slot="head" rel="stylesheet" href="/home-motion.css" />
-  <section class="in hero">
-    <h1 class="jz-headline" set:html={home.html} />
-    <ol class="hero-steps">
-      <li><b>Fits.</b> Find the steps that suit AI.</li>
-      <li><b>Work.</b> AI takes those steps. A person still decides.</li>
-      <li><b>Proves.</b> Time the same process again, and show the gap.</li>
+
+  <section class="wrap pt-[clamp(8px,2vw,32px)]">
+    <h1 class="jz-headline font-medium" set:html={home.html} />
+    <ol class="mt-7 grid gap-3.5 text-[17px] leading-[1.45] text-ink-muted xl:hidden">
+      <li><b class="font-medium text-ink">Fits.</b> Find the steps that suit AI.</li>
+      <li><b class="font-medium text-ink">Work.</b> AI takes those steps. A person still decides.</li>
+      <li><b class="font-medium text-ink">Proves.</b> Time the same process again, and show the gap.</li>
     </ol>
-    <div class="sub">
-      <p class="lead">I help enterprises put AI to work safely, one process at a time.</p>
+    <div class="mt-9 grid grid-cols-12 items-end gap-6 xl:mt-14">
+      <p class="col-span-full max-w-[31em] text-lead text-pretty xl:col-span-7">{site.lead}</p>
+      <div class="col-span-full flex flex-wrap items-center justify-start gap-x-7 gap-y-3 xl:col-span-5 xl:justify-end">
+        <TextLink href="#measure">See how I measure</TextLink>
+        {hasContact && <Button href="#talk" class="max-xl:order-first">Book a conversation</Button>}
+      </div>
     </div>
-    <div class="fine">
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 text-fine text-ink-muted">
       <span>One floor is one step, and its height is the time it takes. An illustration, not a measurement.</span>
-      <label><input class="jz-hold" type="checkbox" />Pause the animation</label>
+      <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 motion-reduce:hidden">
+        <input class="jz-hold m-0 size-4 accent-blue" type="checkbox" />Pause the animation
+      </label>
     </div>
   </section>
+
+  <div class="wrap">
+    <section class={section} id="services">
+      <h2 class={sectionTitle}>Three ways to work together</h2>
+      <!-- From 800px the three services share rows, so the name blocks stay the same height when a name wraps. -->
+      <ul class="col-span-full md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[190px_auto_auto] md:gap-x-6">
+        {
+          services.map((s) => (
+            <li class="max-md:not-first:mt-14 md:contents">
+              <Fragment set:html={tower(s.mode, 150, 168)} />
+              <h3 class:list={['mt-0 mb-3 px-4 pt-3.5 pb-4 text-subheading leading-tight text-balance', s.block]}>{s.name}</h3>
+              <p class="mt-2 max-w-[34ch] text-body text-pretty text-ink-muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class={section} id="measure">
+      <h2 class={sectionTitle}>Measure before you automate</h2>
+      <ol class="col-span-full lg:col-[7/-1]">
+        {
+          steps.map((s) => (
+            <li class="relative pb-14 pl-16 last:pb-0 not-last:before:absolute not-last:before:top-4 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-0.5 not-last:before:bg-blue">
+              <svg class="absolute top-px left-0 size-[30px]" viewBox="0 0 30 30" aria-hidden="true" set:html={s.icon} />
+              <h3 class="mb-2.5 text-subheading leading-[1.3]">{s.name}</h3>
+              <p class="max-w-[52ch] text-body text-pretty text-ink-muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+
+  {
+    hasContact && (
+      <section class="bg-band text-on-band" id="talk" slot="end">
+        <div class="wrap pt-[clamp(72px,8vw,120px)] pb-8">
+          <div class="grid grid-cols-12 gap-x-6 gap-y-10">
+            <h2 class="col-span-full text-heading text-balance lg:col-span-6">Which process is too slow?</h2>
+            <div class="col-span-full grid justify-items-start gap-10 lg:col-[7/-1]">
+              <p class="max-w-[31em] text-lead text-pretty text-band-muted">
+                Tell me what it is and how long it takes today. I will tell you whether AI is a good fit, including when it is not.
+              </p>
+              <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+                {email && <Button href={`mailto:${email}`} onBand>Book a conversation</Button>}
+                {linkedin && <TextLink href={linkedin} rel="noopener" onBand>LinkedIn</TextLink>}
+              </div>
+            </div>
+          </div>
+          <footer class="mt-[clamp(72px,8vw,120px)] flex flex-wrap items-center justify-between gap-x-10 gap-y-2 text-caption text-band-quiet">
+            <span>&copy; {year} {site.owner}, {site.name}</span>
+            <a class="inline-flex min-h-11 items-center text-on-band" href="#main">Back to top</a>
+          </footer>
+        </div>
+      </section>
+    )
+  }
 </Base>

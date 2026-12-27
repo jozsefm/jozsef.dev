@@ -1,6 +1,6 @@
 # jozsef.dev
 
-The source of [jozsef.dev](https://jozsef.dev), a static site built with [Astro](https://astro.build) and served by Cloudflare Workers.
+The source of [jozsef.dev](https://jozsef.dev), a static site built with [Astro](https://astro.build), styled with [Tailwind CSS 4](https://tailwindcss.com) and served by Cloudflare Workers.
 
 ## Work on it
 
@@ -28,11 +28,22 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 
 | Path | Holds |
 | --- | --- |
-| `src/pages` | Pages |
-| `src/layouts` | The shared page frame |
-| `src/styles` | Brand tokens and site layout |
-| `src/brand` | The brand kit's drawing code and component styles, and the build step that uses them |
+| `src/pages` | Pages, the RSS feed and the homepage's animation values |
+| `src/layouts`, `src/components` | The shared page frame, button and text link |
+| `src/content/articles` | Articles, one Markdown file each |
+| `src/styles/app.css` | The Tailwind theme: the brand's colors, type styles, spacing and breakpoints |
+| `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
+| `src/brand` | The brand kit's drawing code and the build step that uses it |
+| `src/site.js` | Name, slogan and contact details |
 | `public` | Files served as they are: logo, favicon, headers |
+
+## Styling
+
+Pages are styled with Tailwind utilities. Only the brand's values exist: `bg-paper`, `text-ink`, `text-blue`, the type styles `text-title`, `text-heading`, `text-subheading`, `text-lead`, `text-body`, `text-label`, `text-caption`, and the page column `wrap`. The dark theme follows the visitor's system setting through the color variables, so pages rarely need `dark:`.
+
+## Writing an article
+
+Add a Markdown file to `src/content/articles`. Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
 
 ## This repository is public
 

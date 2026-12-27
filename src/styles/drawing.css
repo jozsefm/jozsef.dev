@@ -1,0 +1,116 @@
+/* Rules for the classes that the brand kit's generator (src/brand/kit/headlines.cjs)
+   writes into its drawings. The markup is generated, so it cannot carry
+   utilities; these rules are the kit's, with the site's theme values. */
+@layer components {
+  /* The sentence for screen readers. The generator also uses this class name
+     on a group inside the drawing, which must stay visible. */
+  span.jz-sr {
+    @apply sr-only;
+  }
+
+  /* Headline: words, buildings and links. */
+  .jz-scene,
+  .jz-compact {
+    @apply block h-auto w-full overflow-visible;
+  }
+  .jz-headline .jz-scene {
+    @apply max-xl:hidden;
+  }
+  .jz-headline .jz-compact {
+    @apply mt-10 hidden max-w-[560px] max-xl:block;
+  }
+  .jz-words {
+    @apply hidden flex-wrap gap-1 font-medium max-xl:flex;
+    font-size: clamp(46px, 12.6vw, 88px);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+  .jz-words i {
+    @apply bg-word not-italic;
+    padding: 0.02em 0.16em 0.07em;
+  }
+  .jz-words .jz-k1 {
+    @apply bg-blue-pale;
+  }
+  .jz-words .jz-k2 {
+    @apply bg-ink text-paper;
+  }
+  .jz-words .jz-k3 {
+    @apply bg-blue text-on-blue;
+  }
+  .jz-tower {
+    @apply self-end;
+  }
+
+  /* Motion: AI takes its floors, a person approves, the result gets shorter. */
+  .jz-was,
+  .jz-run {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Written as separate properties on purpose. As the shorthand
+       `animation: 14s ...`, which names no keyframes, CSS minifiers have
+       rewritten it to `animation: none` and stopped the drawing. */
+    .jz-live :is(.jz-on, .jz-who, .jz-was, .jz-sq, .jz-sr, .jz-gap, .jz-run, .jz-dia) {
+      animation-duration: 14s;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+      animation-iteration-count: infinite;
+      animation-fill-mode: both;
+    }
+    .jz-live :is(.jz-on1, .jz-who.jz-w1) { animation-name: jz-on1; }
+    .jz-live :is(.jz-on2, .jz-who.jz-w2) { animation-name: jz-on2; }
+    .jz-live :is(.jz-on5, .jz-who.jz-w5) { animation-name: jz-on5; }
+    .jz-live .jz-was.jz-w1 { animation-name: jz-of1; }
+    .jz-live .jz-was.jz-w2 { animation-name: jz-of2; }
+    .jz-live .jz-was.jz-w5 { animation-name: jz-of5; }
+    .jz-live .jz-sq {
+      animation-name: jz-sq;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    .jz-live .jz-sr { animation-name: jz-sr; }
+    .jz-live .jz-gap { animation-name: jz-gap; }
+    .jz-live .jz-run0 { animation-name: jz-r0; }
+    .jz-live .jz-run1 { animation-name: jz-r1; }
+    .jz-live .jz-dia { animation-name: jz-dia; }
+    .jz:has(.jz-hold:checked) .jz-live * {
+      animation-play-state: paused !important;
+    }
+  }
+}
+
+@keyframes jz-on1 { 0%, 8% { opacity: 0 } 11%, 97% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes jz-on2 { 0%, 14% { opacity: 0 } 17%, 97% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes jz-on5 { 0%, 20% { opacity: 0 } 23%, 97% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes jz-of1 { 0%, 8% { opacity: 1 } 11%, 97% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes jz-of2 { 0%, 14% { opacity: 1 } 17%, 97% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes jz-of5 { 0%, 20% { opacity: 1 } 23%, 97% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes jz-r0 {
+  0%, 2% { opacity: 1; stroke-dashoffset: 4 }
+  14% { opacity: 1; stroke-dashoffset: -100 }
+  15%, 100% { opacity: 0; stroke-dashoffset: -100 }
+}
+@keyframes jz-r1 {
+  0%, 24% { opacity: 0; stroke-dashoffset: 4 }
+  25% { opacity: 1; stroke-dashoffset: 4 }
+  31%, 38% { opacity: 1; stroke-dashoffset: -48 }
+  47% { opacity: 1; stroke-dashoffset: -100 }
+  48%, 100% { opacity: 0; stroke-dashoffset: -100 }
+}
+@keyframes jz-dia {
+  0%, 35% { fill: var(--paper) }
+  38%, 97% { fill: var(--blue) }
+  100% { fill: var(--paper) }
+}
+@keyframes jz-sq {
+  0%, 50% { transform: translateY(var(--d)) scaleY(var(--k)) }
+  62%, 97% { transform: none }
+  100% { transform: translateY(var(--d)) scaleY(var(--k)) }
+}
+@keyframes jz-sr {
+  0%, 50% { transform: translateY(var(--d)) }
+  62%, 97% { transform: none }
+  100% { transform: translateY(var(--d)) }
+}
+@keyframes jz-gap { 0%, 60% { opacity: 0 } 66%, 97% { opacity: 1 } 100% { opacity: 0 } }

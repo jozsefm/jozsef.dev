@@ -19,7 +19,7 @@ for (const page of pages) {
 
 // The homepage drawing only moves if the animation timing survives minification.
 const css = readdirSync(new URL('../dist/_astro/', import.meta.url)).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('');
-if (!/animation:\s*14s/.test(css)) fail('the animation timing of the homepage drawing is missing from the stylesheet');
+if (!/animation(-duration)?:\s*14s/.test(css)) fail('the animation timing of the homepage drawing is missing from the stylesheet');
 if (!/--k:/.test(read('home-motion.css'))) fail('home-motion.css has no animation values');
 if (!read('_headers').includes('Content-Security-Policy')) fail('_headers has no content security policy');
 

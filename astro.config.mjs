@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://jozsef.dev',
@@ -10,12 +11,12 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   integrations: [sitemap()],
+  markdown: {
+    // The highlighter colors code with style attributes, which the content
+    // security policy forbids. Code blocks are set plain, in Geist Mono.
+    syntaxHighlight: false,
+  },
   vite: {
-    build: {
-      // The default minifier rewrites the brand kit's `animation: 14s ...`
-      // shorthand, which names no keyframes, to `animation: none`. That
-      // drops the timing and the homepage drawing stops moving.
-      cssMinify: 'esbuild',
-    },
+    plugins: [tailwindcss()],
   },
 });
