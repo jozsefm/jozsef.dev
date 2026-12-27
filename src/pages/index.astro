@@ -49,9 +49,9 @@ const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
 <Base title={`${site.owner} · ${site.slogan}`} description={site.lead}>
   <link slot="head" rel="stylesheet" href="/home-motion.css" />
 
-  <section class="wrap pt-[clamp(8px,2vw,32px)]">
+  <section class="wrap pt-[clamp(0.5rem,2vw,2rem)]">
     <h1 class="jz-headline font-medium" set:html={home.html} />
-    <ol class="mt-7 grid gap-3.5 text-[17px] leading-[1.45] text-ink-muted xl:hidden">
+    <ol class="mt-7 grid gap-3.5 text-body leading-[1.45] text-ink-muted story:hidden">
       <li><b class="font-medium text-ink">Fits.</b> Find the steps that suit AI.</li>
       <li><b class="font-medium text-ink">Work.</b> AI takes those steps. A person still decides.</li>
       <li><b class="font-medium text-ink">Proves.</b> Time the same process again, and show the gap.</li>
@@ -75,7 +75,7 @@ const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
     <section class={section} id="services">
       <h2 class={sectionTitle}>Three ways to work together</h2>
       <!-- From 800px the three services share rows, so the name blocks stay the same height when a name wraps. -->
-      <ul class="col-span-full md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[190px_auto_auto] md:gap-x-6">
+      <ul class="col-span-full md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[11.875rem_auto_auto] md:gap-x-6">
         {
           services.map((s) => (
             <li class="max-md:not-first:mt-14 md:contents">
@@ -94,7 +94,7 @@ const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
         {
           steps.map((s) => (
             <li class="relative pb-14 pl-16 last:pb-0 not-last:before:absolute not-last:before:top-4 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-0.5 not-last:before:bg-blue">
-              <svg class="absolute top-px left-0 size-[30px]" viewBox="0 0 30 30" aria-hidden="true" set:html={s.icon} />
+              <svg class="absolute top-px left-0 size-[1.875rem]" viewBox="0 0 30 30" aria-hidden="true" set:html={s.icon} />
               <h3 class="mb-2.5 text-subheading leading-[1.3]">{s.name}</h3>
               <p class="max-w-[52ch] text-body text-pretty text-ink-muted">{s.text}</p>
             </li>
@@ -107,7 +107,7 @@ const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
   {
     hasContact && (
       <section class="bg-band text-on-band" id="talk" slot="end">
-        <div class="wrap pt-[clamp(72px,8vw,120px)] pb-8">
+        <div class="wrap pt-[clamp(4.5rem,8vw,7.5rem)] pb-8">
           <div class="grid grid-cols-12 gap-x-6 gap-y-10">
             <h2 class="col-span-full text-heading text-balance lg:col-span-6">Which process is too slow?</h2>
             <div class="col-span-full grid justify-items-start gap-10 lg:col-[7/-1]">
@@ -120,7 +120,7 @@ const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
               </div>
             </div>
           </div>
-          <footer class="mt-[clamp(72px,8vw,120px)] flex flex-wrap items-center justify-between gap-x-10 gap-y-2 text-caption text-band-quiet">
+          <footer class="mt-[clamp(4.5rem,8vw,7.5rem)] flex flex-wrap items-center justify-between gap-x-10 gap-y-2 text-caption text-band-quiet">
             <span>&copy; {year} {site.owner}, {site.name}</span>
             <a class="inline-flex min-h-11 items-center text-on-band" href="#main">Back to top</a>
           </footer>

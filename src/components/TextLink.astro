@@ -12,7 +12,7 @@ const { href, onBand = false, rel } = Astro.props;
   href={href}
   rel={rel}
   class:list={[
-    'inline-flex min-h-11 items-center text-[17px] leading-tight font-medium underline decoration-1 underline-offset-[5px]',
+    'inline-flex min-h-11 items-center text-body leading-tight font-medium underline decoration-1 underline-offset-[0.3em]',
     onBand ? 'text-on-band hover:text-band-hover' : 'text-ink hover:text-blue',
   ]}
 >

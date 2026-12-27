@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { headline, home } from './headline.js';
+import { homeHeadline, articleHeadline, home } from './headline.js';
 
 test('the homepage headline has no style attributes', () => {
   assert.ok(!home.html.includes(' style='));
@@ -13,10 +13,28 @@ test('every moved style keeps a class on its element', () => {
   assert.deepEqual([...used].sort(), [...defined].sort());
 });
 
+test('every width gets a drawing with all three buildings and their links', () => {
+  const drawings = home.html.split('<svg').slice(1);
+  assert.equal(drawings.length, 3);
+  for (const d of drawings) {
+    assert.match(d, /jz-live/);
+    for (const word of ['fits', 'work,', 'proves']) assert.ok(d.includes(`>${word}<`), `${word} is drawn`);
+    assert.ok((d.match(/jz-run\d/g) || []).length >= 2, 'both workflow links are drawn');
+  }
+});
+
 test('a focus word that is not in the title is an error', () => {
-  assert.throws(() => headline('Hello world', ['mars']), /not in the title/);
+  assert.throws(() => homeHeadline('Hello world', ['mars']), /not in the title/);
 });
 
 test('titles are escaped', () => {
-  assert.ok(!headline('<img onerror=1> safe', ['safe']).html.includes('<img'));
+  assert.ok(!articleHeadline('<img onerror=1> safe', ['safe']).includes('<img'));
+});
+
+test('a title of 90 characters still draws', () => {
+  const title = 'A short guide to writing AI policy that engineers will actually read and then follow daily';
+  assert.equal(title.length, 90);
+  const html = articleHeadline(title, ['policy']);
+  assert.ok(html.includes('<svg'));
+  assert.ok(!/NaN|undefined|Infinity/.test(html));
 });

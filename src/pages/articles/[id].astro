@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { publishedArticles, day } from '../../articles.js';
-import { stillHeadline } from '../../brand/headline.js';
+import { articleHeadline } from '../../brand/headline.js';
 
 export async function getStaticPaths() {
   const articles = await publishedArticles();
@@ -15,8 +15,8 @@ const { Content } = await render(article);
 ---
 
 <Base title={`${title} · jozsef.dev`} description={description} noindex={draft} type="article">
-  <article class="wrap pt-[clamp(8px,2vw,32px)]">
-    <h1 class="jz-headline font-medium" set:html={stillHeadline(title, focus)} />
+  <article class="wrap pt-[clamp(0.5rem,2vw,2rem)]">
+    <h1 class="jz-headline font-medium" set:html={articleHeadline(title, focus)} />
     <p class="mt-10 text-caption text-ink-muted">
       <time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>
       {updated && <span> · Updated {day(updated)}</span>}
