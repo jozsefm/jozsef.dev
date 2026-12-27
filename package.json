@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "check:build": "node scripts/check-build.mjs",
+    "test": "node --test \"src/**/*.test.js\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
