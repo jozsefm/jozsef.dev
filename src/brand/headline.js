@@ -62,6 +62,20 @@ export function articleHeadline(title, focus) {
   return html;
 }
 
+// A small still drawing of an article's title, for the cards on the homepage.
+export function cardHeadline(title, focus) {
+  const options = { width: 1072, size: 92, height: 440, min: 60, vars: true };
+  let svg;
+  try {
+    svg = kit.scene(title, focus, options);
+  } catch {
+    svg = kit.scene(title, focus, { ...options, plain: true, min: 12 });
+  }
+  const { html, css } = withoutStyleAttributes(svg);
+  if (css) throw new Error('cardHeadline: a still drawing carried animation values');
+  return html;
+}
+
 // One building on its own. mode: map, run or result.
 export function tower(mode, width, height) {
   const html = kit.tower(mode, width, height);

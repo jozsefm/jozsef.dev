@@ -1,0 +1,19 @@
+---
+// The small capital label with a square that opens a section.
+// `onBand` is the version for the dark band.
+interface Props {
+  onBand?: boolean;
+  class?: string;
+}
+const { onBand = false, class: extra = '' } = Astro.props;
+---
+
+<p
+  class:list={[
+    'flex items-center gap-3 font-mono text-eyebrow uppercase before:size-2.5 before:flex-none max-xs:text-[0.75rem] max-xs:tracking-[0.06em]',
+    onBand ? 'text-band-quiet before:bg-band-accent' : 'text-ink-muted before:bg-blue',
+    extra,
+  ]}
+>
+  <slot />
+</p>

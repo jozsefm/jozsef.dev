@@ -1,9 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
 import TextLink from '../components/TextLink.astro';
-import { home, tower } from '../brand/headline.js';
+import { home, tower, cardHeadline } from '../brand/headline.js';
+import { publishedArticles, day } from '../articles.js';
 import { site, hasContact } from '../site.js';
+
+const rules = [
+  { name: 'No pilot without a baseline.', text: 'Before any tool is switched on, we time the process as it runs today.' },
+  { name: 'No rollout without an owner.', text: 'Every step has a named person who approves it and can switch it off.' },
+  { name: 'No claim without a measure.', text: 'We take the same number again. If it has not moved, we say so.' },
+];
 
 // The three buildings tell one story: the plan, the work, the result.
 const services = [
@@ -12,25 +20,29 @@ const services = [
     block: 'bg-blue-pale',
     name: 'AI adoption strategy and implementation',
     text: 'Choose the few use cases worth backing, set the baseline, and take them into daily use.',
+    results: ['A shortlist of use cases, ranked by value and risk', 'A baseline number for each one', 'A rollout plan with a named owner per step'],
   },
   {
     mode: 'run',
     block: 'bg-blue text-on-blue',
     name: 'Secure AI delivery and value alignment',
     text: 'Put policy, testing and evidence in the pipeline, and tie each release to the value it should deliver.',
+    results: ['Security and policy checks inside the pipeline', 'Evidence an auditor can read', 'A value measure on every release'],
   },
   {
     mode: 'result',
     block: 'bg-ink text-paper',
     name: 'Team enablement',
     text: 'Give engineers and leaders working habits that last after I leave.',
+    results: ['Working sessions on your own code and processes', 'Playbooks your teams keep and update', 'Leaders who can read the numbers'],
   },
 ];
 
 // Ring: a step begins. Diamond: a person decides or checks. Tick: the result is confirmed.
+// The open shapes are filled with the color of the band they sit on.
 const icon = {
-  ring: '<circle cx="15" cy="15" r="8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/>',
-  diamond: '<path d="M15 4L26 15L15 26L4 15Z" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/>',
+  ring: '<circle cx="15" cy="15" r="8" fill="var(--panel)" stroke="var(--blue)" stroke-width="2.5"/>',
+  diamond: '<path d="M15 4L26 15L15 26L4 15Z" fill="var(--panel)" stroke="var(--blue)" stroke-width="2.5"/>',
   tick: '<circle cx="15" cy="15" r="13" fill="var(--blue)"/><path d="M9.5 15.4l3.8 3.8l7.2-7.6" fill="none" stroke="var(--on-blue)" stroke-width="2.4"/>',
 };
 
@@ -40,30 +52,41 @@ const steps = [
   { icon: icon.tick, name: 'Compare, then decide', text: 'We take the same number again. If it has not moved, we change the approach or stop.' },
 ];
 
-const year = new Date().getFullYear();
+const exhibit = [
+  { mode: 'map', name: 'As it runs today', text: 'Every step timed. Pale floors suit AI.' },
+  { mode: 'run', name: 'With AI in place', text: 'Blue floors are AI. Black floors stay with a person.' },
+  { mode: 'result', name: 'Measured again', text: 'The same steps, timed again.' },
+];
+
+// Only published articles appear. With none, the section is left out.
+const articles = (await publishedArticles()).slice(0, 3);
+
 const { email, linkedin } = site.contact;
-const section = 'grid grid-cols-12 gap-x-6 gap-y-12 pt-section';
-const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
+const two = (n: number) => String(n + 1).padStart(2, '0');
+const grid = 'grid grid-cols-12 gap-x-6';
+const head = `${grid} items-end mb-[clamp(3rem,5vw,5rem)]`;
+const hair = 'border-t border-hairline';
 ---
 
 <Base title={`${site.owner} · ${site.slogan}`} description={site.lead}>
   <link slot="head" rel="stylesheet" href="/home-motion.css" />
 
-  <section class="wrap pt-[clamp(0.5rem,2vw,2rem)]">
+  <section class="wrap pt-[clamp(1.75rem,3vw,3rem)]">
+    <Eyebrow class="mb-[clamp(0.5rem,1.5vw,1.5rem)]">Enterprise AI adoption, delivered securely and measured</Eyebrow>
     <h1 class="jz-headline font-medium" set:html={home.html} />
     <ol class="mt-7 grid gap-3.5 text-body leading-[1.45] text-ink-muted story:hidden">
       <li><b class="font-medium text-ink">Fits.</b> Find the steps that suit AI.</li>
       <li><b class="font-medium text-ink">Work.</b> AI takes those steps. A person still decides.</li>
       <li><b class="font-medium text-ink">Proves.</b> Time the same process again, and show the gap.</li>
     </ol>
-    <div class="mt-9 grid grid-cols-12 items-end gap-6 xl:mt-14">
-      <p class="col-span-full max-w-[31em] text-lead text-pretty xl:col-span-7">{site.lead}</p>
-      <div class="col-span-full flex flex-wrap items-center justify-start gap-x-7 gap-y-3 xl:col-span-5 xl:justify-end">
-        <TextLink href="#measure">See how I measure</TextLink>
+    <div class:list={[grid, 'mt-10 items-end gap-y-8 xl:mt-16']}>
+      <p class="col-span-full max-w-[17em] text-statement text-balance xl:col-span-8">{site.lead}</p>
+      <div class="col-span-full flex flex-wrap items-center justify-start gap-x-7 gap-y-3 xl:col-span-4 xl:justify-end">
+        <TextLink href="#approach">See how I measure</TextLink>
         {hasContact && <Button href="#talk" class="max-xl:order-first">Book a conversation</Button>}
       </div>
     </div>
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 text-fine text-ink-muted">
+    <div class:list={[hair, 'mt-12 flex flex-wrap items-center justify-between gap-x-8 pt-5 text-fine text-ink-muted']}>
       <span>One floor is one step, and its height is the time it takes. An illustration, not a measurement.</span>
       <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 motion-reduce:hidden">
         <input class="jz-hold m-0 size-4 accent-blue" type="checkbox" />Pause the animation
@@ -71,61 +94,166 @@ const sectionTitle = 'col-span-full text-heading text-balance lg:col-span-5';
     </div>
   </section>
 
-  <div class="wrap">
-    <section class={section} id="services">
-      <h2 class={sectionTitle}>Three ways to work together</h2>
-      <!-- From 800px the three services share rows, so the name blocks stay the same height when a name wraps. -->
-      <ul class="col-span-full md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[11.875rem_auto_auto] md:gap-x-6">
+  <!-- Dark in both themes. -->
+  <section class="mt-[clamp(4.5rem,8vw,7.5rem)] bg-band py-band text-on-band [&_:focus-visible]:outline-on-band" id="principles">
+    <div class="wrap">
+      <Eyebrow onBand class="mb-7">How I work</Eyebrow>
+      <h2 class="text-heading text-balance">Three rules every engagement keeps.</h2>
+      <!-- Below 720px each number sits beside its rule. -->
+      <ol class="mt-[clamp(3rem,6vw,6rem)] grid gap-x-6 md:grid-cols-3">
         {
-          services.map((s) => (
-            <li class="max-md:not-first:mt-14 md:contents">
-              <Fragment set:html={tower(s.mode, 150, 168)} />
-              <h3 class:list={['mt-0 mb-3 px-4 pt-3.5 pb-4 text-subheading leading-tight text-balance', s.block]}>{s.name}</h3>
-              <p class="mt-2 max-w-[34ch] text-body text-pretty text-ink-muted">{s.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class={section} id="measure">
-      <h2 class={sectionTitle}>Measure before you automate</h2>
-      <ol class="col-span-full lg:col-[7/-1]">
-        {
-          steps.map((s) => (
-            <li class="relative pb-14 pl-16 last:pb-0 not-last:before:absolute not-last:before:top-4 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-0.5 not-last:before:bg-blue">
-              <svg class="absolute top-px left-0 size-[1.875rem]" viewBox="0 0 30 30" aria-hidden="true" set:html={s.icon} />
-              <h3 class="mb-2.5 text-subheading leading-[1.3]">{s.name}</h3>
-              <p class="max-w-[52ch] text-body text-pretty text-ink-muted">{s.text}</p>
+          rules.map((r, i) => (
+            <li class="border-t border-band-line pt-6 max-md:grid max-md:grid-cols-[minmax(5.5rem,26%)_1fr] max-md:gap-x-4 max-md:pb-9">
+              <span class="block text-numeral text-band-accent max-md:row-span-2 max-md:text-[4rem]" aria-hidden="true">{two(i)}</span>
+              <h3 class="mt-[clamp(2rem,4vw,3.5rem)] mb-3 max-md:mt-1.5 max-md:mb-2.5 text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.15] font-medium tracking-[-0.03em] text-balance">{r.name}</h3>
+              <p class="max-w-[30ch] text-body text-band-muted">{r.text}</p>
             </li>
           ))
         }
       </ol>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section class="wrap pt-section" id="services">
+    <div class={head}>
+      <Eyebrow class="col-span-full mb-7">Services</Eyebrow>
+      <h2 class="col-span-full text-heading text-balance lg:col-span-7">Three ways to work together</h2>
+      <p class="col-span-full text-lead text-ink-muted max-lg:mt-6 lg:col-[9/-1]">
+        Each one starts from a process you already run, and ends with a number you can check.
+      </p>
+    </div>
+    <!-- From 720px the three services share rows, so every part lines up across the columns when a name or text wraps. -->
+    <ul class="md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[auto_11.875rem_repeat(5,auto)] md:gap-x-4 lg:gap-x-6">
+      {
+        services.map((s, i) => (
+          <li class="max-md:not-first:mt-18 md:contents">
+            <span class="block border-t border-ink pt-4 pb-6 font-mono text-eyebrow leading-none text-ink-muted" aria-hidden="true">{two(i)}</span>
+            <Fragment set:html={tower(s.mode, 150, 168)} />
+            <h3 class:list={['px-4.5 pt-4 pb-5 text-card text-balance', s.block]}>{s.name}</h3>
+            <p class="mt-7 max-w-[36ch] text-body leading-[1.55] text-pretty lg:text-[1.125rem]">{s.text}</p>
+            <h4 class="mt-9 pb-3 font-mono text-eyebrow uppercase text-ink-muted">You end up with</h4>
+            <ul>
+              {s.results.map((r) => <li class:list={[hair, 'py-3.5 text-label leading-[1.45] font-normal last:border-b']}>{r}</li>)}
+            </ul>
+            {
+              hasContact && (
+                <a class="group mt-5 inline-flex min-h-11 items-center justify-self-start text-body leading-tight font-medium text-blue no-underline hover:text-blue-strong" href="#talk">
+                  Discuss this
+                  <span class="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
+                </a>
+              )
+            }
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-section bg-panel py-band" id="approach">
+    <div class="wrap">
+      <div class={head}>
+        <Eyebrow class="col-span-full mb-7">Approach</Eyebrow>
+        <h2 class="col-span-full text-heading text-balance lg:col-span-7">Measure before you automate</h2>
+      </div>
+      <div class:list={[grid, 'items-start gap-y-14']}>
+        <ol class="col-span-full lg:col-span-5">
+          {
+            steps.map((s) => (
+              <li class="relative pb-14 pl-16 last:pb-0 not-last:before:absolute not-last:before:top-4 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-0.5 not-last:before:bg-blue">
+                <svg class="absolute top-px left-0 size-[1.875rem]" viewBox="0 0 30 30" aria-hidden="true" set:html={s.icon} />
+                <h3 class="mb-2.5 text-subheading leading-[1.3]">{s.name}</h3>
+                <p class="max-w-[52ch] text-body text-pretty text-ink-muted">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <figure class="col-span-full border-t-3 border-blue bg-paper px-[clamp(1.25rem,2.5vw,2.25rem)] pt-7 pb-6 lg:col-[7/-1]">
+          <figcaption class="grid gap-1.5">
+            <span class="font-mono text-eyebrow uppercase text-blue">Exhibit 1</span>
+            <b class="text-subheading leading-[1.2] max-xs:text-[1.3125rem]">One process, three times</b>
+          </figcaption>
+          <!-- The three buildings stand on one line; the texts under them share rows. -->
+          <div class="mt-9 grid grid-cols-3 gap-x-5 max-sm:gap-x-2.5">
+            {
+              exhibit.map((e) => (
+                <div class="row-span-3 grid grid-rows-subgrid gap-y-0 [&_svg]:w-full">
+                  <Fragment set:html={tower(e.mode, 190, 300)} />
+                  <b class="mt-4 border-t border-ink pt-3.5 text-body leading-[1.3] font-medium max-sm:text-caption">{e.name}</b>
+                  <span class="mt-1.5 text-caption text-pretty text-ink-muted max-sm:hidden">{e.text}</span>
+                </div>
+              ))
+            }
+          </div>
+          <p class:list={[hair, 'mt-7 pt-3.5 text-fine text-ink-muted']}>An illustration of the method. It shows no client data.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   {
-    hasContact && (
-      <section class="bg-band text-on-band" id="talk" slot="end">
-        <div class="wrap pt-[clamp(4.5rem,8vw,7.5rem)] pb-8">
-          <div class="grid grid-cols-12 gap-x-6 gap-y-10">
-            <h2 class="col-span-full text-heading text-balance lg:col-span-6">Which process is too slow?</h2>
-            <div class="col-span-full grid justify-items-start gap-10 lg:col-[7/-1]">
-              <p class="max-w-[31em] text-lead text-pretty text-band-muted">
-                Tell me what it is and how long it takes today. I will tell you whether AI is a good fit, including when it is not.
-              </p>
-              <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
-                {email && <Button href={`mailto:${email}`} onBand>Book a conversation</Button>}
-                {linkedin && <TextLink href={linkedin} rel="noopener" onBand>LinkedIn</TextLink>}
-              </div>
+    articles.length > 0 && (
+      <section class="wrap pt-section" id="insights">
+        <div class={head}>
+          <Eyebrow class="col-span-full mb-7">Insights</Eyebrow>
+          <h2 class="col-span-full text-heading text-balance lg:col-span-7">Latest thinking</h2>
+          <div class="col-span-full max-lg:mt-3 lg:col-[9/-1] lg:justify-self-end">
+            <TextLink href="/articles">All articles</TextLink>
+          </div>
+        </div>
+        <!-- From 480 to 719px each picture lies beside its text. -->
+        <ul class="grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {articles.map((a) => (
+            <li>
+              <a class="group block text-ink no-underline xs:max-md:grid xs:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xs:max-md:grid-rows-[1fr_auto_auto_1fr] xs:max-md:gap-x-6" href={`/articles/${a.id}`}>
+                <span class="flex aspect-[16/10] xs:max-md:row-span-full items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue [&_svg]:max-h-full" aria-hidden="true" set:html={cardHeadline(a.data.title, a.data.focus)} />
+                <span class="mt-5 block font-mono text-eyebrow uppercase text-ink-muted xs:max-md:row-start-2 xs:max-md:mt-0">
+                  <time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>
+                  {a.data.draft && ' · Draft'}
+                </span>
+                <h3 class="mt-2.5 mb-2 text-card text-balance group-hover:text-blue xs:max-md:row-start-3">{a.data.title}</h3>
+                <p class="text-body leading-[1.55] text-ink-muted xs:max-md:row-start-4">{a.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    site.bio && (
+  <section class="wrap pt-section" id="about">
+    <div class:list={[grid, 'items-start gap-y-10 border-t border-ink pt-[clamp(2.5rem,4vw,4rem)]']}>
+      <img class="col-span-full h-auto w-full max-w-40 lg:col-span-4 lg:max-w-80" src="/brand/avatar.svg" alt="" width="120" height="120" loading="lazy" />
+      <div class="col-span-full lg:col-[6/-1]">
+        <Eyebrow class="mb-7">About</Eyebrow>
+        <h2 class="text-heading text-balance">One person, accountable from baseline to result.</h2>
+        <p class="mt-8 max-w-[34em] text-lead text-pretty text-ink-muted">{site.bio}</p>
+        {linkedin && <div class="mt-5"><TextLink href={linkedin} rel="noopener">LinkedIn</TextLink></div>}
+      </div>
+    </div>
+  </section>
+    )
+  }
+
+  {
+    hasContact ? (
+      <section class="mt-section bg-blue py-[clamp(5.5rem,10vw,10rem)] text-on-blue [&_:focus-visible]:outline-on-blue" id="talk">
+        <div class:list={['wrap', grid, 'items-end gap-y-10']}>
+          <h2 class="col-span-full text-display text-balance lg:col-span-7">Which process is too slow?</h2>
+          <div class="col-span-full lg:col-[9/-1]">
+            <p class="mb-8 text-[clamp(1.1875rem,1.5vw,1.375rem)] leading-[1.45] tracking-[-0.012em] text-pretty">
+              Tell me what it is and how long it takes today. I will tell you whether AI is a good fit, including when it is not.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              {email && <Button href={`mailto:${email}`} tone="blue">Book a conversation</Button>}
+              {linkedin && <TextLink href={linkedin} rel="noopener" tone="blue">LinkedIn</TextLink>}
             </div>
           </div>
-          <footer class="mt-[clamp(4.5rem,8vw,7.5rem)] flex flex-wrap items-center justify-between gap-x-10 gap-y-2 text-caption text-band-quiet">
-            <span>&copy; {year} {site.owner}, {site.name}</span>
-            <a class="inline-flex min-h-11 items-center text-on-band" href="#main">Back to top</a>
-          </footer>
         </div>
       </section>
+    ) : (
+      <div class="pb-section" />
     )
   }
 </Base>

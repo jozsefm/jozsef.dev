@@ -1,20 +1,22 @@
 ---
-// A quiet action beside a button.
+// A quiet action beside a button. `tone` matches the background it sits on.
 interface Props {
   href: string;
-  onBand?: boolean;
+  tone?: 'page' | 'band' | 'blue';
   rel?: string;
 }
-const { href, onBand = false, rel } = Astro.props;
+const { href, tone = 'page', rel } = Astro.props;
+const tones = {
+  page: 'text-ink hover:text-blue',
+  band: 'text-on-band hover:text-band-hover',
+  blue: 'text-on-blue hover:text-blue-pale',
+};
 ---
 
 <a
   href={href}
   rel={rel}
-  class:list={[
-    'inline-flex min-h-11 items-center text-body leading-tight font-medium underline decoration-1 underline-offset-[0.3em]',
-    onBand ? 'text-on-band hover:text-band-hover' : 'text-ink hover:text-blue',
-  ]}
+  class:list={['inline-flex min-h-11 items-center text-body leading-tight font-medium underline decoration-1 underline-offset-[0.3em]', tones[tone]]}
 >
   <slot />
 </a>
