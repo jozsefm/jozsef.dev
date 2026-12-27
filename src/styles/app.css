@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 @import './drawing.css';
 
-/* Brand tokens, from the brand kit. The drawings read these names directly,
-   and the dark values follow the visitor's system setting. */
+/* Brand tokens, from the brand kit. The drawings read these names directly.
+   public/theme.js sets data-theme on the page from the visitor's choice, or
+   from their system setting. Without scripts the system setting applies. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #ffffff;
   --ink: #10131a;
   --ink-muted: #4e5566;
@@ -20,8 +21,26 @@
   --hairline: #c9cfdc;
 }
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0c0f16;
+  --ink: #f4f6fb;
+  --ink-muted: #b4bbcb;
+  --blue: #8c9fff;
+  --blue-strong: #c2ccff;
+  --on-blue: #0c0f16;
+  --blue-pale: #22307a;
+  --blue-soft: #4c5a99;
+  --blue-light: #5c72e0;
+  --word: #171c27;
+  --panel: #171c27;
+  --edge: #7a8398;
+  --hairline: #2a3242;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --paper: #0c0f16;
     --ink: #f4f6fb;
     --ink-muted: #b4bbcb;
@@ -35,6 +54,18 @@
     --panel: #171c27;
     --edge: #7a8398;
     --hairline: #2a3242;
+  }
+}
+
+/* `dark:` follows the same rule as the tokens. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
   }
 }
 
@@ -67,65 +98,73 @@
   --font-mono: 'Geist Mono Variable', 'Geist Mono', Menlo, monospace;
 
   --radius-*: initial;
-  --radius-none: 0px;
+  --radius-none: 0;
 
   --breakpoint-*: initial;
   --breakpoint-sm: 600px;
   --breakpoint-md: 800px;
   --breakpoint-lg: 900px;
   --breakpoint-xl: 1080px;
+  /* From here the opening scene has room for its labels and captions. */
+  --breakpoint-story: 1200px;
+  /* From here the whole page grows with the screen. */
+  --breakpoint-wide: 1440px;
 
-  --spacing-section: clamp(96px, 11vw, 160px);
-  --spacing-edge: clamp(24px, 5.6vw, 80px);
+  --spacing-section: clamp(6rem, 11vw, 10rem);
+  --spacing-edge: clamp(1.5rem, 5.6vw, 5rem);
 
   --text-*: initial;
-  --text-title: clamp(40px, 6.2vw, 64px);
+  --text-title: clamp(2.5rem, 6.2vw, 4rem);
   --text-title--line-height: 1.05;
   --text-title--letter-spacing: -0.045em;
   --text-title--font-weight: 500;
-  --text-heading: clamp(34px, 3.9vw, 56px);
+  --text-heading: clamp(2.125rem, 3.9vw, 3.5rem);
   --text-heading--line-height: 1.06;
   --text-heading--letter-spacing: -0.042em;
   --text-heading--font-weight: 500;
-  --text-section: 32px;
+  --text-section: 2rem;
   --text-section--line-height: 1.2;
   --text-section--letter-spacing: -0.03em;
   --text-section--font-weight: 500;
-  --text-subheading: 24px;
+  --text-subheading: 1.5rem;
   --text-subheading--line-height: 1.28;
   --text-subheading--letter-spacing: -0.025em;
   --text-subheading--font-weight: 500;
-  --text-lead: clamp(20px, 1.6vw, 22px);
+  --text-lead: clamp(1.25rem, 1.6vw, 1.375rem);
   --text-lead--line-height: 1.45;
   --text-lead--letter-spacing: -0.015em;
-  --text-prose: 19px;
+  --text-prose: 1.1875rem;
   --text-prose--line-height: 1.65;
   --text-prose--letter-spacing: -0.003em;
-  --text-body: 17px;
+  --text-body: 1.0625rem;
   --text-body--line-height: 1.6;
-  --text-label: 16px;
+  --text-label: 1rem;
   --text-label--line-height: 1.25;
   --text-label--font-weight: 500;
-  --text-caption: 15px;
+  --text-caption: 0.9375rem;
   --text-caption--line-height: 1.45;
-  --text-fine: 14px;
+  --text-fine: 0.875rem;
   --text-fine--line-height: 1.45;
-  --text-code: 15px;
+  --text-code: 0.9375rem;
   --text-code--line-height: 1.65;
 }
 
-/* The page column: 1440px at most, with the brand's side margins. */
+/* The page column: 90rem at most, with the brand's side margins. */
 @utility wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--spacing-edge);
 }
 
 @layer base {
+  /* Sizes are in rem. Up to 1440px wide one rem is the visitor's own text
+     size. Beyond that it grows in step with the screen, up to 3840px, so a
+     large display shows the 1440px layout larger and not small in the middle. */
   html {
+    font-size: clamp(100%, 1.11111vw, 266.667%);
     scroll-behavior: smooth;
-    scroll-padding-top: 24px;
+    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -155,7 +194,7 @@
       @apply mt-6;
     }
     & h2 {
-      @apply mt-16 text-section text-balance max-sm:text-[26px];
+      @apply mt-16 text-section text-balance max-sm:text-[1.625rem];
     }
     & h3 {
       @apply mt-10 text-subheading;

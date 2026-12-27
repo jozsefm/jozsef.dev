@@ -2,44 +2,12 @@
    writes into its drawings. The markup is generated, so it cannot carry
    utilities; these rules are the kit's, with the site's theme values. */
 @layer components {
-  /* The sentence for screen readers. The generator also uses this class name
-     on a group inside the drawing, which must stay visible. */
-  span.jz-sr {
-    @apply sr-only;
-  }
-
-  /* Headline: words, buildings and links. */
-  .jz-scene,
-  .jz-compact {
+  .jz-scene {
     @apply block h-auto w-full overflow-visible;
   }
-  .jz-headline .jz-scene {
-    @apply max-xl:hidden;
-  }
-  .jz-headline .jz-compact {
-    @apply mt-10 hidden max-w-[560px] max-xl:block;
-  }
-  .jz-words {
-    @apply hidden flex-wrap gap-1 font-medium max-xl:flex;
-    font-size: clamp(46px, 12.6vw, 88px);
-    line-height: 1.12;
-    letter-spacing: -0.045em;
-  }
-  .jz-words i {
-    @apply bg-word not-italic;
-    padding: 0.02em 0.16em 0.07em;
-  }
-  .jz-words .jz-k1 {
-    @apply bg-blue-pale;
-  }
-  .jz-words .jz-k2 {
-    @apply bg-ink text-paper;
-  }
-  .jz-words .jz-k3 {
-    @apply bg-blue text-on-blue;
-  }
+  /* A building on its own keeps its proportions and grows with the page. */
   .jz-tower {
-    @apply self-end;
+    @apply h-auto w-[9.375rem] self-end;
   }
 
   /* Motion: AI takes its floors, a person approves, the result gets shorter. */
