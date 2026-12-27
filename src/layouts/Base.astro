@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0f16" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="jozsef.dev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="jz-skip" href="#main">Skip to content</a>
+    <header class="jz-header jz-wrap">
+      <a class="jz-logo" href="/" aria-label="jozsef.dev, home">
+        <img class="jz-logo-light" src="/brand/wordmark-small.svg" alt="" width="591" height="200" />
+        <img class="jz-logo-dark" src="/brand/wordmark-small-reversed.svg" alt="" width="591" height="200" />
+      </a>
+    </header>
+    <main id="main" class="jz-main jz-wrap">
+      <slot />
+    </main>
+    <footer class="jz-footer jz-wrap">
+      <p>&copy; {year} jozsef.dev</p>
+    </footer>
+  </body>
+</html>
