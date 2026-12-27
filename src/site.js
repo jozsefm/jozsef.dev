@@ -4,11 +4,11 @@ export const site = {
   owner: 'József',
   slogan: 'AI that fits the work, and proves it.',
   lead: 'I help enterprises put AI to work safely, one process at a time.',
-  // Contact details are not decided yet. While both are empty, the site shows
-  // no contact section, no "Book a conversation" button and no Contact link.
+  // If both are empty, the site shows no contact section, no "Book a
+  // conversation" button and no Contact link.
   contact: {
-    email: '',
-    linkedin: '',
+    email: 'support@fullcontextdevelopment.com',
+    linkedin: 'https://www.linkedin.com/in/jozsef-miskolczy/',
   },
 };
 
