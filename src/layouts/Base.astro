@@ -1,17 +1,24 @@
 ---
 import '@fontsource-variable/geist/wght.css';
-import '../styles/tokens.css';
-import '../styles/global.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/app.css';
+import { publishedArticles } from '../articles.js';
+import { site, hasContact } from '../site.js';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  type?: 'website' | 'article';
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
+const hasArticles = (await publishedArticles()).length > 0;
+const inArticles = Astro.url.pathname.startsWith('/articles');
+const navLink =
+  'inline-flex min-h-11 items-center text-label text-ink no-underline hover:text-blue aria-[current]:shadow-[inset_0_-2px_var(--blue)]';
 ---
 
 <!doctype html>
@@ -25,27 +32,41 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0f16" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="jozsef.dev" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <slot name="head" />
   </head>
-  <body>
-    <a class="jz-skip" href="#main">Skip to content</a>
-    <header class="jz-header jz-wrap">
-      <a class="jz-logo" href="/" aria-label="jozsef.dev, home">
-        <img class="jz-logo-light" src="/brand/wordmark-small.svg" alt="" width="591" height="200" />
-        <img class="jz-logo-dark" src="/brand/wordmark-small-reversed.svg" alt="" width="591" height="200" />
+  <!-- The class "jz" is what the drawing's pause checkbox looks for. -->
+  <body class="jz flex min-h-dvh flex-col overflow-x-clip bg-paper font-sans text-ink antialiased">
+    <a
+      class="absolute -top-24 left-(--spacing-edge) z-10 bg-ink px-4 py-2 text-label text-paper focus:top-4"
+      href="#main">Skip to content</a
+    >
+    <header class="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-2 pt-7 pb-5">
+      <a href="/" aria-label={`${site.owner}, home`}>
+        <img class="h-11 w-auto dark:hidden" src="/brand/wordmark-small.svg" alt="" width="591" height="200" />
+        <img class="hidden h-11 w-auto dark:block" src="/brand/wordmark-small-reversed.svg" alt="" width="591" height="200" />
       </a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-10">
+        <a class={navLink} href="/#services">Services</a>
+        <a class={navLink} href="/#measure">How I measure</a>
+        {hasArticles && <a class={navLink} href="/articles" aria-current={inArticles ? 'page' : undefined}>Articles</a>}
+        {hasContact && <a class={navLink} href="/#talk">Contact</a>}
+      </nav>
     </header>
-    <main id="main" class="jz-main jz-wrap">
+    <main id="main" class="flex-1 pb-section">
       <slot />
     </main>
-    <footer class="jz-footer jz-wrap">
-      <p>&copy; {year} jozsef.dev</p>
-    </footer>
+    <slot name="end">
+      <footer class="wrap border-t border-ink pt-6 pb-8 text-caption text-ink-muted">
+        <span>&copy; {year} {site.owner}, {site.name}</span>
+      </footer>
+    </slot>
   </body>
 </html>

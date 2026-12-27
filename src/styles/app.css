@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+@import './drawing.css';
+
+/* Brand tokens, from the brand kit. The drawings read these names directly,
+   and the dark values follow the visitor's system setting. */
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #10131a;
+  --ink-muted: #4e5566;
+  --blue: #1f3dff;
+  --blue-strong: #142bc4;
+  --on-blue: #ffffff;
+  --blue-pale: #dce3ff;
+  --blue-soft: #a9b6ee;
+  --blue-light: #6f86ff;
+  --word: #eef1f8;
+  --panel: #f3f5fa;
+  --edge: #7a8398;
+  --hairline: #c9cfdc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c0f16;
+    --ink: #f4f6fb;
+    --ink-muted: #b4bbcb;
+    --blue: #8c9fff;
+    --blue-strong: #c2ccff;
+    --on-blue: #0c0f16;
+    --blue-pale: #22307a;
+    --blue-soft: #4c5a99;
+    --blue-light: #5c72e0;
+    --word: #171c27;
+    --panel: #171c27;
+    --edge: #7a8398;
+    --hairline: #2a3242;
+  }
+}
+
+/* The Tailwind theme is the brand: only these colors, type styles and
+   breakpoints exist as utilities. */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-blue: var(--blue);
+  --color-blue-strong: var(--blue-strong);
+  --color-on-blue: var(--on-blue);
+  --color-blue-pale: var(--blue-pale);
+  --color-word: var(--word);
+  --color-panel: var(--panel);
+  --color-edge: var(--edge);
+  --color-hairline: var(--hairline);
+}
+
+@theme {
+  /* The closing band of a page is dark in both themes. */
+  --color-band: #10131a;
+  --color-on-band: #ffffff;
+  --color-band-muted: #c9cfdc;
+  --color-band-quiet: #a9b1c2;
+  --color-band-hover: #dce3ff;
+
+  --font-sans: 'Geist Variable', Geist, Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', Menlo, monospace;
+
+  --radius-*: initial;
+  --radius-none: 0px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 800px;
+  --breakpoint-lg: 900px;
+  --breakpoint-xl: 1080px;
+
+  --spacing-section: clamp(96px, 11vw, 160px);
+  --spacing-edge: clamp(24px, 5.6vw, 80px);
+
+  --text-*: initial;
+  --text-title: clamp(40px, 6.2vw, 64px);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.045em;
+  --text-title--font-weight: 500;
+  --text-heading: clamp(34px, 3.9vw, 56px);
+  --text-heading--line-height: 1.06;
+  --text-heading--letter-spacing: -0.042em;
+  --text-heading--font-weight: 500;
+  --text-section: 32px;
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 500;
+  --text-subheading: 24px;
+  --text-subheading--line-height: 1.28;
+  --text-subheading--letter-spacing: -0.025em;
+  --text-subheading--font-weight: 500;
+  --text-lead: clamp(20px, 1.6vw, 22px);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.015em;
+  --text-prose: 19px;
+  --text-prose--line-height: 1.65;
+  --text-prose--letter-spacing: -0.003em;
+  --text-body: 17px;
+  --text-body--line-height: 1.6;
+  --text-label: 16px;
+  --text-label--line-height: 1.25;
+  --text-label--font-weight: 500;
+  --text-caption: 15px;
+  --text-caption--line-height: 1.45;
+  --text-fine: 14px;
+  --text-fine--line-height: 1.45;
+  --text-code: 15px;
+  --text-code--line-height: 1.65;
+}
+
+/* The page column: 1440px at most, with the brand's side margins. */
+@utility wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-edge);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Article text comes from Markdown and carries no classes of its own. */
+  .article-text {
+    @apply max-w-[68ch] text-prose max-sm:text-body;
+
+    & > * + * {
+      @apply mt-6;
+    }
+    & h2 {
+      @apply mt-16 text-section text-balance max-sm:text-[26px];
+    }
+    & h3 {
+      @apply mt-10 text-subheading;
+    }
+    & a {
+      @apply text-blue underline decoration-1 underline-offset-[0.2em] hover:text-blue-strong;
+    }
+    & ul {
+      @apply list-disc pl-[1.2em];
+    }
+    & ol {
+      @apply list-decimal pl-[1.2em];
+    }
+    & li + li {
+      @apply mt-2;
+    }
+    & blockquote {
+      @apply border-l-2 border-blue pl-6 text-ink-muted;
+    }
+    & code {
+      @apply bg-panel px-[0.3em] py-[0.1em] font-mono text-[0.8em];
+    }
+    & pre {
+      @apply overflow-x-auto bg-panel p-6 font-mono text-code;
+    }
+    & pre code {
+      @apply bg-transparent p-0 text-[length:inherit];
+    }
+    & img {
+      @apply h-auto max-w-full;
+    }
+    & strong {
+      @apply font-medium;
+    }
+  }
+}
