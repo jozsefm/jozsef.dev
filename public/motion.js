@@ -17,6 +17,18 @@
     }, 100);
   });
 
+  // A link from another page to a part of this one opens on that part. The
+  // browser may draw the page once before it jumps there, which would show the
+  // top for a moment, so the jump is made just before that first drawing.
+  // Going back and reloading keep the place the visitor had.
+  window.addEventListener('pagereveal', function () {
+    var visit = performance.getEntriesByType('navigation')[0];
+    if (!location.hash || document.documentElement.classList.contains('settled')) return;
+    if (!visit || visit.type !== 'navigate') return;
+    var part = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (part) part.scrollIntoView();
+  });
+
   if (!('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('motion');
 
