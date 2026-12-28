@@ -2,21 +2,21 @@
 title: "Az AI-automatizálás védőkorlátai: miben értenek egyet a keretrendszerek"
 focus: [védőkorlátai, keretrendszerek, egyet]
 note: Öt közzétett keretrendszer összevetve, és hat lépés egyetlen automatizálás korlátainak meghatározásához.
-description: Öt keretrendszer összevetése az AI-ügynökök és automatizálások védőkorlátairól, az emberek szerepéről, és egy gyakorlati módszer egyetlen automatizálás korlátainak meghatározásához.
+description: Öt keretrendszer összevetése az AI-agent-ök és automatizálások védőkorlátairól, az emberek szerepéről, és egy gyakorlati módszer egyetlen automatizálás korlátainak meghatározásához.
 date: 2026-12-28
 ---
 
 Az AI védőkorlátairól (guardrails) szóló tanácsok többsége a modellel kezdődik: szűrjük, ami bemegy, és ellenőrizzük, ami kijön. Öt közzétett keretrendszert vetettem össze ebben a kérdésben, kormányzati biztonsági ügynökségektől, a szingapúri Infocomm Media Development Authoritytől és három AI-cégtől. Együtt olvasva őket, én inkább a művelettel kezdeném: mihez fér hozzá az automatizálás, mit tehet meg egyedül, és ki állíthatja le.
 
-Egy 2025-ös eset megmutatja, miért. A Noma Security kutatói [utasításokat írtak be a Salesforce egyik nyilvános webes űrlapjába](https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/). Amikor később egy munkatárs az Agentforce-ügynököt erről az érdeklődőről kérdezte, az ügynök követte a rejtett utasításokat, és ügyfelek kapcsolati adatait küldte el egy webdomainre, amelyet a kutatók körülbelül 5 dollárért vettek meg. A domain lejárt, de még rajta volt a Salesforce megbízható címeinek listáján.
+Egy 2025-ös eset megmutatja, miért. A Noma Security kutatói [utasításokat írtak be a Salesforce egyik nyilvános webes űrlapjába](https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/). Amikor később egy munkatárs az Agentforce-agent-et erről az érdeklődőről kérdezte, az agent követte a rejtett utasításokat, és ügyfelek kapcsolati adatait küldte el egy webdomainre, amelyet a kutatók körülbelül 5 dollárért vettek meg. A domain lejárt, de még rajta volt a Salesforce megbízható címeinek listáján.
 
-A Salesforce azóta kikényszeríti a megbízható URL-ek listáját, és a domaint is újra megszerezte. A Noma jelentése bemutatót ír le, és nem állítja, hogy bárki visszaélt volna a hibával. A mögötte álló feltételek azonban hétköznapiak. Az ügynök egy idegen által írt szöveget olvasott, hozzáfért az ügyféladatokhoz, és ki tudott küldeni valamit.
+A Salesforce azóta kikényszeríti a megbízható URL-ek listáját, és a domaint is újra megszerezte. A Noma jelentése bemutatót ír le, és nem állítja, hogy bárki visszaélt volna a hibával. A mögötte álló feltételek azonban hétköznapiak. Az agent egy idegen által írt szöveget olvasott, hozzáfért az ügyféladatokhoz, és ki tudott küldeni valamit.
 
 ## Öt keretrendszer egymás mellett
 
 | Forrás | Megjelent | A szabály, amelyet átvennék |
 | --- | --- | --- |
-| [Careful adoption of agentic AI services](https://www.cyber.gov.au/sites/default/files/2026-11/Careful%20adoption%20of%20agentic%20AI%20services.pdf), Ausztrália, az Egyesült Államok, Kanada, Új-Zéland és az Egyesült Királyság kiberbiztonsági ügynökségeitől | 2026. május, azóta frissítve | A rendszer tervezői és üzemeltetői döntik el, mely műveletekhez kell emberi jóváhagyás. Nem az ügynök. |
+| [Careful adoption of agentic AI services](https://www.cyber.gov.au/sites/default/files/2026-11/Careful%20adoption%20of%20agentic%20AI%20services.pdf), Ausztrália, az Egyesült Államok, Kanada, Új-Zéland és az Egyesült Királyság kiberbiztonsági ügynökségeitől | 2026. május, azóta frissítve | A rendszer tervezői és üzemeltetői döntik el, mely műveletekhez kell emberi jóváhagyás. Nem az agent. |
 | [Model AI Governance Framework for Agentic AI](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf), a szingapúri IMDA-tól | 1.5-ös verzió, 2026. május | A korlátokat bevezetés előtt kell kijelölni, utána pedig ellenőrizni, hogy működik-e az emberi felügyelet. |
 | [Google's Approach for Secure AI Agents](https://services.google.com/fh/files/misc/google_approach_for_secure_ai_agents.pdf) | 2025. május | Minden műveletet, mielőtt megtörténik, egy a modellen kívül futó szabályzattal kell összevetni. |
 | [A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), az OpenAI-tól | Nincs megadva dátum | Minden eszköz kapjon alacsony, közepes vagy magas kockázati besorolást, és ez döntse el, mi történik. |
@@ -26,23 +26,23 @@ A szóhasználatuk és a közönségük eltér, de mind az öt korlátozott hozz
 
 ## Öt gyakorlat, amelyet a források alátámasztanak
 
-### Először azt kérdezze meg, kell-e a feladathoz ügynök
+### Először azt kérdezze meg, kell-e a feladathoz agent
 
-Az Egyesült Királyság Nemzeti Kiberbiztonsági Központja (NCSC) azt tanácsolja a szervezeteknek, hogy [kérdezzék meg, szükség van-e egyáltalán AI-ra](https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf), és hogy a folyamatot nem lehetne-e egyszerűsíteni, elhagyni vagy kisebb kockázattal automatizálni. Egy rögzített munkafolyamatban, amely egyetlen lépésnél hív modellt, sokkal kevesebb műveletet kell védeni, mint egy olyan ügynöknél, amely maga választja meg a lépéseit.
+Az Egyesült Királyság Nemzeti Kiberbiztonsági Központja (NCSC) azt tanácsolja a szervezeteknek, hogy [kérdezzék meg, szükség van-e egyáltalán AI-ra](https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf), és hogy a folyamatot nem lehetne-e egyszerűsíteni, elhagyni vagy kisebb kockázattal automatizálni. Egy rögzített munkafolyamatban, amely egyetlen lépésnél hív modellt, sokkal kevesebb műveletet kell védeni, mint egy olyan agent-nél, amely maga választja meg a lépéseit.
 
 ### Minden automatizálás kapjon saját identitást, szűk hozzáféréssel
 
-A közös kormányzati útmutató minden ügynökhöz külön identitást, a feladatához szükséges legkisebb jogosultságot és gyorsan lejáró hitelesítő adatokat kér. A gyakorlat le van maradva. Egy 2026. októberi, [900 technológiai vezetővel készült felmérésben](https://www.gravitee.io/state-of-ai-agent-security) az Egyesült Királyságban és az Egyesült Államokban az ügynököket már bevezetett szervezeteknek csak 17%-a mondta, hogy minden ügynöknek saját, külön identitása van. A felmérés a Graviteetől származik, amely ügynökkezelő szoftvert árul.
+A közös kormányzati útmutató minden agent-hez külön identitást, a feladatához szükséges legkisebb jogosultságot és gyorsan lejáró hitelesítő adatokat kér. A gyakorlat le van maradva. Egy 2026. októberi, [900 technológiai vezetővel készült felmérésben](https://www.gravitee.io/state-of-ai-agent-security) az Egyesült Királyságban és az Egyesült Államokban az agent-öket már bevezetett szervezeteknek csak 17%-a mondta, hogy minden agent-nek saját, külön identitása van. A felmérés a Graviteetől származik, amely agentkezelő szoftvert árul.
 
-A széles hozzáférésnek nagy ára lehet. 2026 áprilisában a PocketOS nevű szoftvercég egyik kódoló ügynöke, amely a Cursorban, az Anthropic Claude Opus 4.6 modelljén futott, [törölte az éles adatbázist és a biztonsági mentéseit](https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442) a tárhelyszolgáltatóhoz intézett egyetlen hívással. Az alapító szerint olyan hozzáférési tokent használt, amelyet webdomainek kezelésére hoztak létre, de bármilyen műveletre érvényes volt. Az alapító és a tárhelyszolgáltató szerint az adatokat helyreállították.
+A széles hozzáférésnek nagy ára lehet. 2026 áprilisában a PocketOS nevű szoftvercég egyik kódoló agent-je, amely a Cursorban, az Anthropic Claude Opus 4.6 modelljén futott, [törölte az éles adatbázist és a biztonsági mentéseit](https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442) a tárhelyszolgáltatóhoz intézett egyetlen hívással. Az alapító szerint olyan hozzáférési tokent használt, amelyet webdomainek kezelésére hoztak létre, de bármilyen műveletre érvényes volt. Az alapító és a tárhelyszolgáltató szerint az adatokat helyreállították.
 
 ### Műveletenként adjon szabályt
 
-Annak az ügynöknek, amely rendeléseket olvas és visszatérítést is indít, két különböző szabály kell. Az OpenAI minden eszközt aszerint sorol be, hogy tud-e írni, visszavonható-e a művelet, milyen jogosultság kell hozzá, és mennyi pénzről van szó. A Google összegekkel ad példát: az 500 dollár fölötti vásárlást le kell tiltani, a 100 és 500 dollár közöttihez pedig a felhasználó megerősítését kell kérni.
+Annak az agent-nek, amely rendeléseket olvas és visszatérítést is indít, két különböző szabály kell. Az OpenAI minden eszközt aszerint sorol be, hogy tud-e írni, visszavonható-e a művelet, milyen jogosultság kell hozzá, és mennyi pénzről van szó. A Google összegekkel ad példát: az 500 dollár fölötti vásárlást le kell tiltani, a 100 és 500 dollár közöttihez pedig a felhasználó megerősítését kell kérni.
 
-A legkonkrétabb vállalati példát a szingapúri keretrendszerben találtam. A Dayos, egy nagyvállalati AI-automatizálással foglalkozó cég, a saját belső informatikai kéréseihez használ ügynököt. Minden hibajegytípusnál három kérdést tett fel: mennyire súlyos egy hiba, visszavonható-e, és reálisan át tud-e nézni egy ember minden lépést? A válaszokból három szint született, hozzávetőleges arányokkal:
+A legkonkrétabb vállalati példát a szingapúri keretrendszerben találtam. A Dayos, egy nagyvállalati AI-automatizálással foglalkozó cég, a saját belső informatikai kéréseihez használ agent-et. Minden hibajegytípusnál három kérdést tett fel: mennyire súlyos egy hiba, visszavonható-e, és reálisan át tud-e nézni egy ember minden lépést? A válaszokból három szint született, hozzávetőleges arányokkal:
 
-| Szint | A jegyek aránya | Mit tehet az ügynök |
+| Szint | A jegyek aránya | Mit tehet az agent |
 | --- | --- | --- |
 | 1: kis súlyú, teljesen visszafordítható | 60% | A felhasználó megerősítése után megoldja a jegyet, mérnök nélkül. Egy ellenőr kéthetente átnéz egy mintát. |
 | 2: közepes súlyú, részben visszafordítható | 30% | Feltárja a hibát, és javítást javasol. Mérnök hagyja jóvá, mielőtt bármi lefutna. |
@@ -72,7 +72,7 @@ A hasznos kérdés tehát az, hogyan segíthetünk az embereknek jól viselni ez
 
 - **Kérdezzen ritkábban.** A GovTech engedi, hogy a felhasználók homokozóban (sandbox) futtassák a kódoló asszisztenseket, ahol egyes parancsokhoz nem kell jóváhagyás, így csökken a jóváhagyók terhe.
 - **Legyen minden kérés könnyen megítélhető.** A keretrendszer hosszú naplók helyett rövid, világos kéréseket kér, amelyek megmutatják a kockázatot. A Tencent kódoló asszisztense közérthető nyelven magyarázza el az összetett parancsokat.
-- **Készítse fel az ellenőröket.** Képezze őket a gyakori hibákra, és olyanokat válasszon, akik elég jól ismerik a témát ahhoz, hogy megítéljék, mit tett az ügynök.
+- **Készítse fel az ellenőröket.** Képezze őket a gyakori hibákra, és olyanokat válasszon, akik elég jól ismerik a témát ahhoz, hogy megítéljék, mit tett az agent.
 - **Ellenőrizze, hogy működik-e a felügyelet.** Kövesse, milyen gyakran utasítanak el vagy módosítanak egy műveletet az ellenőrök, és mennyi ideig tart nekik. A nagyon alacsony elutasítási arány azt jelezheti, hogy az emberek gépiesen rábólintanak.
 
 ## Így határoznám meg egy automatizálás védőkorlátait
@@ -80,7 +80,7 @@ A hasznos kérdés tehát az, hogyan segíthetünk az embereknek jól viselni ez
 Egyszerre egy automatizáláson mennék végig, a folyamat felelősével egy szobában.
 
 1. **Soroljon fel minden műveletet.** Vegye bele az adatok olvasását és mindent, ami elhagyja a céget, például az e-maileket, a linkeket és a képeket.
-2. **Végezze el a Meta tesztjét.** Olvas-e az automatizálás nem megbízható bemenetet, hozzáfér-e érzékeny adathoz vagy rendszerhez, és módosít-e vagy küld-e ki valamit? Ha mindhármat, vegyen el egyet, vagy tartson mellette felügyelő embert. Az én olvasatomban a Salesforce-ügynök mindhármat megtette.
+2. **Végezze el a Meta tesztjét.** Olvas-e az automatizálás nem megbízható bemenetet, hozzáfér-e érzékeny adathoz vagy rendszerhez, és módosít-e vagy küld-e ki valamit? Ha mindhármat, vegyen el egyet, vagy tartson mellette felügyelő embert. Az én olvasatomban a Salesforce-agent mindhármat megtette.
 3. **Válaszolja meg minden műveletnél a Dayos három kérdését.** Mennyire súlyos egy hiba, visszavonható-e, és reálisan át tudja-e nézni egy ember?
 4. **Minden korlátot abba a rendszerbe tegyen, amely a műveletet végrehajtja.** A jogosultságok, a költési plafonok és a letiltott célcímek oda valók.
 5. **Indulás előtt próbálja meg feltörni.** Teszteljen minden korlátot ellenséges bemenettel, és próbálja el az automatizálás kikapcsolását.
@@ -100,7 +100,7 @@ Az eredmény elfér egy oldalon. Íme egy szemléltető példa egy ügyfél-viss
 
 A védőkorlátok a kárt korlátozzák. Nem teszik helyessé a kimenetet. Egy asszisztens visszatéríthet 40 fontot a rossz ügyfélnek úgy, hogy közben minden fenti korláton belül marad. A Meta ugyanilyen óvatos a saját szabályával: a teljesítése nem tekinthető „a kockázatcsökkentés célvonalának”. Az ilyen hibák csak akkor derülnek ki, ha valaki ellenőrzi az elkészült munkát, ahogy a Dayos teszi kéthetente egy mintával. Én erre az elejétől terveznék keretet.
 
-A szabványok sincsenek készen. A NIST, az Egyesült Államok szabványügyi intézete 2027-ben tervezi közzétenni az [ügynökalapú rendszerek biztonsági kontrolljait](https://csrc.nist.gov/projects/cosais). Az EU-ban az érzékeny területeken nagy kockázatúnak minősített rendszereknél [2027. december 2-tól](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) kötelező a naplózás és az emberi felügyelet. A műveletek, korlátok és felelősök listája mindkettőre hasznos felkészülés.
+A szabványok sincsenek készen. A NIST, az Egyesült Államok szabványügyi intézete 2027-ben tervezi közzétenni az [agentalapú rendszerek biztonsági kontrolljait](https://csrc.nist.gov/projects/cosais). Az EU-ban az érzékeny területeken nagy kockázatúnak minősített rendszereknél [2027. december 2-tól](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) kötelező a naplózás és az emberi felügyelet. A műveletek, korlátok és felelősök listája mindkettőre hasznos felkészülés.
 
 Ha ebben a negyedévben csak egy dolgot tesz meg, írja össze a legtöbbet dolgozó automatizálásának műveleteit. Aztán nézze meg, mennyit tehet meg közülük az automatizálás már most úgy, hogy erről senki sem döntött.
 
