@@ -36,7 +36,7 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 | `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
 | `src/brand` | The brand kit's drawing code and the build step that uses it |
 | `src/site.js` | Name and contact details |
-| `public` | Files served as they are: logo, favicon, headers, the theme and scroll motion scripts |
+| `public` | Files served as they are: logo, favicon, headers, the theme and scroll motion scripts, and the rules for fetching pages early |
 
 ## Styling
 
@@ -61,6 +61,16 @@ The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro'
 - A building (`.jz-tower`) goes up floor by floor on its own. The rules are in `src/styles/drawing.css`.
 - The approach section is the one place that follows the scroll: `data-story` holds steps (`data-step`), the buildings they raise (`data-plot`) and the figure that stays pinned (`data-pin`, with the `pin:` variant).
 - Without scripts, in print, and for visitors who ask their device for less motion, nothing waits and every part shows complete. `npm run check:build` fails if a waiting state does not depend on the `motion` class.
+
+## Page changes
+
+Every page is a separate file, and a link loads the next one in full. The browser hides that: it blends the old page into the new one while the header stays still. There is no client-side router, so scripts run once per page as usual.
+
+- The blend is the browser's own cross-document view transition, set under "Page changes" in `src/styles/app.css`. A browser without it, or a visitor who asks for less motion, gets a plain page change.
+- `public/speculation-rules.json`, named in a header in `public/_headers`, tells Chrome and Edge to fetch a page when the visitor points at its link. It only fetches; the page's scripts do not run until the visit, so it adds nothing to the analytics.
+- The logo, the theme and motion scripts and `home-motion.css` have fixed names and are cached for a short while. A change to them can take up to ten minutes (a day for the logo) to reach a returning visitor.
+- A link from another page to a part of the homepage lands there at once. Smooth scrolling starts after loading, when `public/motion.js` adds the class `settled`.
+- In the header, links to parts of the homepage stand together, and links to other pages stand apart after the thin line. Keep new entries on the right side of it.
 
 ## Writing an article
 
