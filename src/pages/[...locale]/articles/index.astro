@@ -1,35 +1,38 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { publishedArticles } from '../../../articles.js';
-import { day, localePaths, toLocale, useCopy } from '../../../i18n/index.ts';
-import { localUrl } from '../../../i18n/urls.ts';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Eyebrow from '../../../components/Eyebrow.astro';
+import { listedArticles } from '../../../articles.js';
+import { localePaths, toLocale, useCopy } from '../../../i18n/index.ts';
 import { site } from '../../../site.js';
 
 export const getStaticPaths = localePaths;
 
 const locale = toLocale(Astro.params.locale);
-const t = useCopy(locale).articles;
-const articles = await publishedArticles(locale);
+const copy = useCopy(locale);
+const t = copy.articles;
+// The newest article opens the page at full width; the others follow in three columns.
+const [latest, ...older] = await listedArticles(locale);
 ---
 
-<Base locale={locale} title={`${t.title} · ${site.name}`} description={t.description} noindex={articles.length === 0}>
-  <section class="wrap pt-[clamp(4.5rem,12vw,10rem)] pb-section">
-    <h1 class="text-title">{t.title}</h1>
+<Base locale={locale} title={`${t.title} · ${site.name}`} description={t.description} noindex={!latest}>
+  <section class="wrap pt-[clamp(3rem,6vw,6rem)] pb-section">
+    <Eyebrow class="mb-7">{copy.nav.insights}</Eyebrow>
+    <h1 class="text-heading">{t.title}</h1>
+    <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{latest ? t.description : t.empty}</p>
     {
-      articles.length === 0 ? (
-        <p class="mt-6 text-lead text-ink-muted">{t.empty}</p>
-      ) : (
-        <ul class="mt-14 max-w-[44em]">
-          {articles.map((a) => (
-            <li class="border-t border-hairline py-8">
-              <a class="text-ink no-underline hover:text-blue" href={localUrl(locale, `/articles/${a.slug}`)}>
-                <h2 class="text-subheading">{a.data.title}</h2>
-              </a>
-              <p class="mt-2.5 max-w-[60ch] text-body text-ink-muted">{a.data.description}</p>
-              <p class="mt-3 text-caption text-ink-muted">
-                <time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date, locale)}</time>
-                {a.data.draft && <span> · {t.draft}</span>}
-              </p>
+      latest && (
+        <div class="mt-[clamp(3rem,5vw,5rem)] border-t border-ink pt-[clamp(2rem,3vw,3rem)]">
+          <ArticleCard article={latest} locale={locale} lead level={2} />
+        </div>
+      )
+    }
+    {
+      older.length > 0 && (
+        <ul class="mt-[clamp(3rem,5vw,5rem)] grid gap-x-6 gap-y-10 border-t border-hairline pt-[clamp(2rem,3vw,3rem)] md:grid-cols-3">
+          {older.map((a) => (
+            <li>
+              <ArticleCard article={a} locale={locale} level={2} />
             </li>
           ))}
         </ul>

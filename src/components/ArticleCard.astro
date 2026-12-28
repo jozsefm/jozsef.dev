@@ -1,0 +1,58 @@
+---
+// An article as a card: the drawing of its title, the date, the title and the
+// summary. `lead` is the large version that opens the article list.
+// An article listed on a page of another language says which language it is in.
+import { cardHeadline } from '../brand/headline.js';
+import { day, toLocale, useCopy, type Locale } from '../i18n/index.ts';
+import { localUrl } from '../i18n/urls.ts';
+
+interface Props {
+  article: { slug: string; locale: string; data: { title: string; focus: string[]; description: string; date: Date; draft: boolean } };
+  // The language of the page the card is on.
+  locale: Locale;
+  lead?: boolean;
+  // The heading level of the title: 2 on the article list, 3 under a section heading.
+  level?: 2 | 3;
+}
+const { article, locale, lead = false, level = 3 } = Astro.props;
+const { title, focus, description, date, draft } = article.data;
+const written = toLocale(article.locale);
+const other = written !== locale;
+const Title = `h${level}` as 'h2' | 'h3';
+---
+
+<!-- From 480 to 719px the picture lies beside the text. The lead card does the same from 900px. -->
+<a
+  class:list={[
+    'group block text-ink no-underline xs:max-md:grid xs:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xs:max-md:grid-rows-[1fr_auto_auto_1fr] xs:max-md:gap-x-6',
+    lead && 'lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-12',
+  ]}
+  href={localUrl(written, `/articles/${article.slug}`)}
+  hreflang={other ? useCopy(written).lang : undefined}
+>
+  <span
+    class:list={[
+      'flex aspect-[16/10] items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue xs:max-md:row-span-full [&_svg]:max-h-full',
+      lead && 'lg:row-span-full',
+    ]}
+    aria-hidden="true"
+    set:html={cardHeadline(title, focus)}
+  />
+  <span class:list={['mt-5 block font-mono text-eyebrow uppercase text-ink-muted xs:max-md:row-start-2 xs:max-md:mt-0', lead && 'lg:row-start-2 lg:mt-0']}>
+    <time datetime={date.toISOString().slice(0, 10)}>{day(date, locale)}</time>
+    {other && ` · ${useCopy(written).name}`}
+    {draft && ` · ${useCopy(locale).home.insights.draft}`}
+  </span>
+  <Title
+    class:list={['mt-2.5 mb-2 text-balance group-hover:text-blue xs:max-md:row-start-3', lead ? 'text-card lg:row-start-3 lg:mt-4 lg:mb-4 lg:text-section' : 'text-card']}
+    lang={other ? useCopy(written).lang : undefined}
+  >
+    {title}
+  </Title>
+  <p
+    class:list={['text-body leading-[1.55] text-ink-muted xs:max-md:row-start-4', lead && 'lg:row-start-4 lg:max-w-[30em] lg:text-lead']}
+    lang={other ? useCopy(written).lang : undefined}
+  >
+    {description}
+  </p>
+</a>
