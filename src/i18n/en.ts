@@ -48,6 +48,8 @@ export default {
     site: 'Site',
     email: 'Email',
     top: 'Back to top',
+    // The disclaimer at the end of every page.
+    madeWithAi: 'This site is fully developed through AI automation.',
     book: 'Book a conversation',
     toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme',

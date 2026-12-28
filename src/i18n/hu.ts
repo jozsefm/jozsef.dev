@@ -43,6 +43,7 @@ const hu: typeof en = {
     site: 'Oldal',
     email: 'E-mail',
     top: 'Vissza a tetejére',
+    madeWithAi: 'Ez a weboldal teljes egészében AI-automatizálással készült.',
     book: 'Időpont egyeztetése',
     toLight: 'Váltás világos témára',
     toDark: 'Váltás sötét témára',
