@@ -32,6 +32,10 @@ const alt: Record<string, Record<Locale, string>> = {
     en: 'Architectural model: five terraces rise like steps. One blue line climbs them and passes through a black gate on each, with a blue tower standing behind. In front of three gates a white cube is set aside.',
     hu: 'Építészeti makett: öt terasz emelkedik lépcsőzetesen. Egyetlen kék vonal kapaszkodik fel rajtuk, és mindegyiken áthalad egy fekete kapun, amely mögött kék torony áll. Három kapu előtt egy-egy félretett fehér kocka látható.',
   },
+  'old-laws-new-systems': {
+    en: 'Architectural model: four blue towers stand on the roof of an old black colonnade. Beside it, a new hall of the same kind is only half built, with a few pale columns and two beams in place.',
+    hu: 'Építészeti makett: négy kék torony áll egy régi, fekete oszlopcsarnok tetején. Mellette egy ugyanilyen új csarnok még csak félig készült el, néhány halvány oszlop és két gerenda áll belőle.',
+  },
 };
 
 const files = import.meta.glob<ImageMetadata>('./*.avif', { eager: true, import: 'default' });
