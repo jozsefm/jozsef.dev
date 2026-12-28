@@ -173,6 +173,8 @@ const { email, linkedin } = site.contact;
         </div>
         <div class="mt-[clamp(3.5rem,6vw,5.5rem)] flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-t border-band-line pt-5 text-caption text-band-quiet">
           <span>&copy; {year} {site.owner}, {site.name}</span>
+          <!-- Between the two on a wide screen, on a line of its own below them on a narrow one. -->
+          <span class="max-lg:order-last max-lg:w-full lg:mr-auto">{t.madeWithAi}</span>
           <a class="inline-flex min-h-11 items-center text-on-band" href="#main">{t.top}</a>
         </div>
       </div>
