@@ -20,7 +20,16 @@ for (const page of pages) {
 // The homepage drawing only moves if the animation timing survives minification.
 const css = readdirSync(new URL('../dist/_astro/', import.meta.url)).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('');
 if (!/animation(-duration)?:\s*14s/.test(css)) fail('the animation timing of the homepage drawing is missing from the stylesheet');
-if (!/--k:/.test(read('home-motion.css'))) fail('home-motion.css has no animation values');
+// Every language has its own homepage, drawing and not-found page.
+const languages = { en: '', hu: 'hu/' };
+for (const [lang, at] of Object.entries(languages)) {
+  if (!/--k:/.test(read(`${at}home-motion.css`))) fail(`${at}home-motion.css has no animation values`);
+  const home = read(`${at}index.html`);
+  if (!home.includes(`<html lang="${lang}"`)) fail(`${at}index.html is not marked as ${lang}`);
+  if (!home.includes(`href="/${at}home-motion.css"`)) fail(`${at}index.html does not load its own drawing values`);
+  for (const other of Object.keys(languages)) if (!home.includes(`hreflang="${other}"`)) fail(`${at}index.html does not point to its ${other} version`);
+  if (!read(`${at}404.html`).includes(`<html lang="${lang}"`)) fail(`${at}404.html is not marked as ${lang}`);
+}
 // Scroll motion may only hide a part while public/motion.js is running: every
 // such rule has to sit behind the "motion" class that the script sets.
 if (!read('index.html').includes('src="/motion.js"')) fail('the homepage does not load motion.js');

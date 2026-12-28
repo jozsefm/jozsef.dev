@@ -7,7 +7,11 @@
 // The kit writes per-element animation values as style attributes. The site's
 // content security policy forbids inline styles, so they are moved into class
 // rules that the page serves from a stylesheet.
-import kit from './kit/headlines.cjs';
+import loaded from './kit/headlines.cjs';
+
+// The build and Node load the kit as a module. The local preview (`npm run dev`)
+// runs the file without a module around it, and the kit then sets its global name.
+const kit = loaded ?? globalThis.Jozsef;
 
 const STYLE = /(?: class="([^"]*)")? style="([^"]*)"/g;
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -31,8 +35,9 @@ const assemble = (title, drawings) =>
 //   from 1200px: one row, with the labels, the saved time and a caption under each building
 //   600 to 1199px: the same row without the small labels, which would be too small to read
 //   under 600px: one building to a row, stepping down the page
-export function homeHeadline(title, focus, steps) {
-  const base = { live: true, vars: true };
+// labels: the words inside the drawing ({ ai, person, saved }), in the page's language.
+export function homeHeadline(title, focus, steps, labels) {
+  const base = { live: true, vars: true, labels };
   return withoutStyleAttributes(
     assemble(title, [
       ['hidden story:block', kit.scene(title, focus, { ...base, fit: true, width: 1280, story: true, steps })],
@@ -83,8 +88,10 @@ export function tower(mode, width, height) {
   return html;
 }
 
-export const home = homeHeadline('AI that fits the work, and proves it.', ['work', 'proves', 'fits'], [
-  ['Find the steps', 'that suit AI.'],
-  ['AI takes those steps.', 'A person still decides.'],
-  ['Time the same process', 'again, and show the gap.'],
-]);
+// The homepage headline of one language, drawn once. `words` is the `site`
+// part of that language's file in src/i18n.
+const drawn = new Map();
+export function home(words) {
+  if (!drawn.has(words.slogan)) drawn.set(words.slogan, homeHeadline(words.slogan, words.focus, words.story, words.labels));
+  return drawn.get(words.slogan);
+}

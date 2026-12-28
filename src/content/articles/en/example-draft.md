@@ -11,7 +11,7 @@ This is an example. It is marked `draft: true`, so it appears while working on t
 
 ## How an article is written
 
-An article is one Markdown file in `src/content/articles`. The block at the top carries its fields:
+An article is one Markdown file in `src/content/articles/en`. Its Hungarian version has the same file name in the `hu` folder. The block at the top carries its fields:
 
 - `title`: up to 90 characters, best under 40.
 - `focus`: one to three words from the title, most important first. They become the buildings.

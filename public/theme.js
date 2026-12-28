@@ -28,7 +28,8 @@
 
     function describe() {
       var dark = root.getAttribute('data-theme') === 'dark';
-      button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      // The two labels are written on the button in the page's language.
+      button.setAttribute('aria-label', button.getAttribute(dark ? 'data-to-light' : 'data-to-dark') || '');
       button.setAttribute('aria-pressed', String(dark));
     }
 

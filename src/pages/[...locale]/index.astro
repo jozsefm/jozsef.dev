@@ -1,42 +1,32 @@
 ---
-import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
-import Eyebrow from '../components/Eyebrow.astro';
-import TextLink from '../components/TextLink.astro';
-import { home, tower, cardHeadline } from '../brand/headline.js';
-import { publishedArticles, day } from '../articles.js';
-import { site, hasContact } from '../site.js';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import TextLink from '../../components/TextLink.astro';
+import { home as drawHome, tower, cardHeadline } from '../../brand/headline.js';
+import { publishedArticles } from '../../articles.js';
+import { day, localePaths, toLocale, useCopy } from '../../i18n/index.ts';
+import { localUrl } from '../../i18n/urls.ts';
+import { site, hasContact } from '../../site.js';
 
-const rules = [
-  { name: 'No pilot without a baseline.', text: 'Before any tool is switched on, we time the process as it runs today.' },
-  { name: 'No rollout without an owner.', text: 'Every step has a named person who approves it and can switch it off.' },
-  { name: 'No claim without a measure.', text: 'We take the same number again. If it has not moved, we say so.' },
-];
+export const getStaticPaths = localePaths;
+
+// Every word on the page comes from the language's file in src/i18n.
+const locale = toLocale(Astro.params.locale);
+const copy = useCopy(locale);
+const t = copy.home;
+const words = copy.site;
+const home = drawHome(words);
+
+const rules = t.rules.items;
 
 // The three buildings tell one story: the plan, the work, the result.
-const services = [
-  {
-    mode: 'map',
-    block: 'bg-blue-pale',
-    name: 'AI adoption strategy and implementation',
-    text: 'Choose the few use cases worth backing, set the baseline, and take them into daily use.',
-    results: ['A shortlist of use cases, ranked by value and risk', 'A baseline number for each one', 'A rollout plan with a named owner per step'],
-  },
-  {
-    mode: 'run',
-    block: 'bg-blue text-on-blue',
-    name: 'Secure AI delivery and value alignment',
-    text: 'Put policy, testing and evidence in the pipeline, and tie each release to the value it should deliver.',
-    results: ['Security and policy checks inside the pipeline', 'Evidence an auditor can read', 'A value measure on every release'],
-  },
-  {
-    mode: 'result',
-    block: 'bg-ink text-paper',
-    name: 'Team enablement',
-    text: 'Give engineers and leaders working habits that last after I leave.',
-    results: ['Working sessions on your own code and processes', 'Playbooks your teams keep and update', 'Leaders who can read the numbers'],
-  },
+const looks = [
+  { mode: 'map', block: 'bg-blue-pale' },
+  { mode: 'run', block: 'bg-blue text-on-blue' },
+  { mode: 'result', block: 'bg-ink text-paper' },
 ];
+const services = t.services.items.map((s, i) => ({ ...looks[i], ...s }));
 
 // Ring: a step begins. Diamond: a person decides or checks. Tick: the result is confirmed.
 // The open shapes are filled with the color of the band they sit on.
@@ -46,20 +36,12 @@ const icon = {
   tick: '<circle cx="15" cy="15" r="13" fill="var(--blue)"/><path d="M9.5 15.4l3.8 3.8l7.2-7.6" fill="none" stroke="var(--on-blue)" stroke-width="2.4"/>',
 };
 
-const steps = [
-  { icon: icon.ring, name: 'Time the work as it is', text: 'We agree on one process and one number, and record it before any tool is switched on.' },
-  { icon: icon.diamond, name: 'Set where the tool stops', text: 'We write down which steps a person still owns, who approves, and how to turn the tool off.' },
-  { icon: icon.tick, name: 'Compare, then decide', text: 'We take the same number again. If it has not moved, we change the approach or stop.' },
-];
+const steps = [icon.ring, icon.diamond, icon.tick].map((shape, i) => ({ icon: shape, ...t.approach.steps[i] }));
 
-const exhibit = [
-  { mode: 'map', name: 'As it runs today', text: 'Every step timed. Pale floors suit AI.' },
-  { mode: 'run', name: 'With AI in place', text: 'Blue floors are AI. Black floors stay with a person.' },
-  { mode: 'result', name: 'Measured again', text: 'The same steps, timed again.' },
-];
+const exhibit = t.approach.plots.map((e, i) => ({ mode: looks[i].mode, ...e }));
 
 // Only published articles appear. With none, the section is left out.
-const articles = (await publishedArticles()).slice(0, 3);
+const articles = (await publishedArticles(locale)).slice(0, 3);
 
 const { email, linkedin } = site.contact;
 const two = (n: number) => String(n + 1).padStart(2, '0');
@@ -74,28 +56,26 @@ const riseIn = `${move} delay-200 duration-500 in-pre:translate-y-3 in-pre:opaci
 const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
 ---
 
-<Base title={`${site.owner} · ${site.slogan}`} description={site.lead}>
-  <link slot="head" rel="stylesheet" href="/home-motion.css" />
+<Base locale={locale} title={`${site.owner} · ${words.slogan}`} description={words.lead}>
+  <link slot="head" rel="stylesheet" href={localUrl(locale, '/home-motion.css')} />
 
   <section class="wrap pt-[clamp(1.75rem,3vw,3rem)]">
-    <Eyebrow class="mb-[clamp(0.5rem,1.5vw,1.5rem)]">Enterprise AI adoption, delivered securely and measured</Eyebrow>
+    <Eyebrow class="mb-[clamp(0.5rem,1.5vw,1.5rem)]">{t.eyebrow}</Eyebrow>
     <h1 class="jz-headline font-medium" set:html={home.html} />
     <ol class="mt-7 grid gap-3.5 text-body leading-[1.45] text-ink-muted story:hidden">
-      <li><b class="font-medium text-ink">Fits.</b> Find the steps that suit AI.</li>
-      <li><b class="font-medium text-ink">Work.</b> AI takes those steps. A person still decides.</li>
-      <li><b class="font-medium text-ink">Proves.</b> Time the same process again, and show the gap.</li>
+      {words.storyList.map((s) => <li><b class="font-medium text-ink">{s.word}</b> {s.text}</li>)}
     </ol>
     <div class:list={[grid, 'mt-10 items-end gap-y-8 xl:mt-16']}>
-      <p class="col-span-full max-w-[17em] text-statement text-balance xl:col-span-8">{site.lead}</p>
+      <p class="col-span-full max-w-[17em] text-statement text-balance xl:col-span-8">{words.lead}</p>
       <div class="col-span-full flex flex-wrap items-center justify-start gap-x-7 gap-y-3 xl:col-span-4 xl:justify-end">
-        <TextLink href="#approach">See how I measure</TextLink>
-        {hasContact && <Button href="#talk" class="max-xl:order-first">Book a conversation</Button>}
+        <TextLink href="#approach">{t.measure}</TextLink>
+        {hasContact && <Button href="#talk" class="max-xl:order-first">{copy.nav.book}</Button>}
       </div>
     </div>
     <div class:list={[hair, 'mt-12 flex flex-wrap items-center justify-between gap-x-8 pt-5 text-fine text-ink-muted']}>
-      <span>One floor is one step, and its height is the time it takes. An illustration, not a measurement.</span>
+      <span>{t.legend}</span>
       <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 motion-reduce:hidden">
-        <input class="jz-hold m-0 size-4 accent-blue" type="checkbox" />Pause the animation
+        <input class="jz-hold m-0 size-4 accent-blue" type="checkbox" />{t.pause}
       </label>
     </div>
   </section>
@@ -104,8 +84,8 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
   <section class="mt-[clamp(4.5rem,8vw,7.5rem)] bg-band py-band text-on-band [&_:focus-visible]:outline-on-band" id="principles">
     <div class="wrap">
       <div class={rise} data-reveal>
-        <Eyebrow onBand class="mb-7">How I work</Eyebrow>
-        <h2 class="text-heading text-balance">Three rules every engagement keeps.</h2>
+        <Eyebrow onBand class="mb-7">{t.rules.eyebrow}</Eyebrow>
+        <h2 class="text-heading text-balance">{t.rules.title}</h2>
       </div>
       <!-- Below 720px each number sits beside its rule. The line above a rule is drawn first, then the rule rises under it. -->
       <ol class="mt-[clamp(3rem,6vw,6rem)] grid gap-x-6 md:grid-cols-3">
@@ -127,10 +107,10 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
 
   <section class="wrap pt-section" id="services">
     <div class={head} data-reveal>
-      <Eyebrow class="col-span-full mb-7">Services</Eyebrow>
-      <h2 class="col-span-full text-heading text-balance lg:col-span-7">Three ways to work together</h2>
+      <Eyebrow class="col-span-full mb-7">{copy.nav.services}</Eyebrow>
+      <h2 class="col-span-full text-heading text-balance lg:col-span-7">{t.services.title}</h2>
       <p class="col-span-full text-lead text-ink-muted max-lg:mt-6 lg:col-[9/-1]">
-        Each one starts from a process you already run, and ends with a number you can check.
+        {t.services.lead}
       </p>
     </div>
     <!-- From 720px the three services share rows, so every part lines up across the columns when a name or text wraps. -->
@@ -142,14 +122,14 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
             <Fragment set:html={tower(s.mode, 150, 168)} />
             <h3 class:list={['px-4.5 pt-4 pb-5 text-card text-balance', s.block]}>{s.name}</h3>
             <p class="mt-7 max-w-[36ch] text-body leading-[1.55] text-pretty lg:text-[1.125rem]">{s.text}</p>
-            <h4 class="mt-9 pb-3 font-mono text-eyebrow uppercase text-ink-muted">You end up with</h4>
+            <h4 class="mt-9 pb-3 font-mono text-eyebrow uppercase text-ink-muted">{t.services.outcome}</h4>
             <ul>
               {s.results.map((r) => <li class:list={[hair, move, 'py-3.5 text-label leading-[1.45] font-normal duration-500 last:border-b pre:translate-y-2 pre:opacity-0']} data-reveal>{r}</li>)}
             </ul>
             {
               hasContact && (
                 <a class="group mt-5 inline-flex min-h-11 items-center justify-self-start text-body leading-tight font-medium text-blue no-underline hover:text-blue-strong" href="#talk">
-                  Discuss this
+                  {t.services.discuss}
                   <span class="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
                 </a>
               )
@@ -163,8 +143,8 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
   <section class="mt-section bg-panel py-band" id="approach">
     <div class="wrap">
       <div class={head} data-reveal>
-        <Eyebrow class="col-span-full mb-7">Approach</Eyebrow>
-        <h2 class="col-span-full text-heading text-balance lg:col-span-7">Measure before you automate</h2>
+        <Eyebrow class="col-span-full mb-7">{copy.nav.approach}</Eyebrow>
+        <h2 class="col-span-full text-heading text-balance lg:col-span-7">{t.approach.title}</h2>
       </div>
       <!-- Scrolling runs the method. The blue line is drawn down the steps as the visitor scrolls, and each step
            that is reached raises its building in the exhibit. On a screen with room for it the exhibit stays
@@ -184,8 +164,8 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
         </ol>
         <figure class="col-span-full border-t-3 border-blue bg-paper px-[clamp(1.25rem,2.5vw,2.25rem)] pt-7 pb-6 lg:col-[7/-1] pin:sticky pin:top-[max(1.5rem,calc(50vh-18.5rem))]" data-pin>
           <figcaption class="grid gap-1.5">
-            <span class="font-mono text-eyebrow uppercase text-blue">Exhibit 1</span>
-            <b class="text-subheading leading-[1.2] max-xs:text-[1.3125rem]">One process, three times</b>
+            <span class="font-mono text-eyebrow uppercase text-blue">{t.approach.exhibit}</span>
+            <b class="text-subheading leading-[1.2] max-xs:text-[1.3125rem]">{t.approach.exhibitTitle}</b>
           </figcaption>
           <!-- The three buildings stand on one line; the texts under them share rows. -->
           <div class="mt-9 grid grid-cols-3 gap-x-5 max-sm:gap-x-2.5">
@@ -199,7 +179,7 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
               ))
             }
           </div>
-          <p class:list={[hair, 'mt-7 pt-3.5 text-fine text-ink-muted']}>An illustration of the method. It shows no client data.</p>
+          <p class:list={[hair, 'mt-7 pt-3.5 text-fine text-ink-muted']}>{t.approach.note}</p>
         </figure>
       </div>
     </div>
@@ -209,21 +189,21 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
     articles.length > 0 && (
       <section class="wrap pt-section" id="insights">
         <div class={head} data-reveal>
-          <Eyebrow class="col-span-full mb-7">Insights</Eyebrow>
-          <h2 class="col-span-full text-heading text-balance lg:col-span-7">Latest thinking</h2>
+          <Eyebrow class="col-span-full mb-7">{copy.nav.insights}</Eyebrow>
+          <h2 class="col-span-full text-heading text-balance lg:col-span-7">{t.insights.title}</h2>
           <div class="col-span-full max-lg:mt-3 lg:col-[9/-1] lg:justify-self-end">
-            <TextLink href="/articles">All articles</TextLink>
+            <TextLink href={localUrl(locale, '/articles')}>{t.insights.all}</TextLink>
           </div>
         </div>
         <!-- From 480 to 719px each picture lies beside its text. -->
         <ul class="grid gap-x-6 gap-y-10 md:grid-cols-3">
           {articles.map((a) => (
             <li class={rise} data-reveal>
-              <a class="group block text-ink no-underline xs:max-md:grid xs:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xs:max-md:grid-rows-[1fr_auto_auto_1fr] xs:max-md:gap-x-6" href={`/articles/${a.id}`}>
+              <a class="group block text-ink no-underline xs:max-md:grid xs:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xs:max-md:grid-rows-[1fr_auto_auto_1fr] xs:max-md:gap-x-6" href={localUrl(locale, `/articles/${a.slug}`)}>
                 <span class="flex aspect-[16/10] xs:max-md:row-span-full items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue [&_svg]:max-h-full" aria-hidden="true" set:html={cardHeadline(a.data.title, a.data.focus)} />
                 <span class="mt-5 block font-mono text-eyebrow uppercase text-ink-muted xs:max-md:row-start-2 xs:max-md:mt-0">
-                  <time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>
-                  {a.data.draft && ' · Draft'}
+                  <time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date, locale)}</time>
+                  {a.data.draft && ` · ${t.insights.draft}`}
                 </span>
                 <h3 class="mt-2.5 mb-2 text-card text-balance group-hover:text-blue xs:max-md:row-start-3">{a.data.title}</h3>
                 <p class="text-body leading-[1.55] text-ink-muted xs:max-md:row-start-4">{a.data.description}</p>
@@ -236,14 +216,14 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
   }
 
   {
-    site.bio && (
+    words.bio && (
   <section class="wrap pt-section" id="about">
     <div class:list={[grid, 'items-start gap-y-10 border-t border-ink pt-[clamp(2.5rem,4vw,4rem)]']}>
       <img class="col-span-full h-auto w-full max-w-40 lg:col-span-4 lg:max-w-80" src="/brand/avatar.svg" alt="" width="120" height="120" loading="lazy" />
       <div class:list={[rise, 'col-span-full lg:col-[6/-1]']} data-reveal>
-        <Eyebrow class="mb-7">About</Eyebrow>
-        <h2 class="text-heading text-balance">One person, accountable from baseline to result.</h2>
-        <p class="mt-8 max-w-[34em] text-lead text-pretty text-ink-muted">{site.bio}</p>
+        <Eyebrow class="mb-7">{copy.nav.about}</Eyebrow>
+        <h2 class="text-heading text-balance">{t.about.title}</h2>
+        <p class="mt-8 max-w-[34em] text-lead text-pretty text-ink-muted">{words.bio}</p>
         {linkedin && <div class="mt-5"><TextLink href={linkedin} rel="noopener">LinkedIn</TextLink></div>}
       </div>
     </div>
@@ -255,13 +235,13 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
     hasContact ? (
       <section class="mt-section bg-blue py-[clamp(5.5rem,10vw,10rem)] text-on-blue [&_:focus-visible]:outline-on-blue" id="talk">
         <div class:list={['wrap', grid, 'items-end gap-y-10']}>
-          <h2 class:list={[rise, 'col-span-full text-display text-balance lg:col-span-7']} data-reveal>Which process is too slow?</h2>
+          <h2 class:list={[rise, 'col-span-full text-display text-balance lg:col-span-7']} data-reveal>{t.talk.title}</h2>
           <div class:list={[rise, 'col-span-full lg:col-[9/-1]']} data-reveal>
             <p class="mb-8 text-[clamp(1.1875rem,1.5vw,1.375rem)] leading-[1.45] tracking-[-0.012em] text-pretty">
-              Tell me what it is and how long it takes today. I will tell you whether AI is a good fit, including when it is not.
+              {t.talk.text}
             </p>
             <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
-              {email && <Button href={`mailto:${email}`} tone="blue">Book a conversation</Button>}
+              {email && <Button href={`mailto:${email}`} tone="blue">{copy.nav.book}</Button>}
               {linkedin && <TextLink href={linkedin} rel="noopener" tone="blue">LinkedIn</TextLink>}
             </div>
           </div>
