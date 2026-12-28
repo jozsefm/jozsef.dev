@@ -51,7 +51,7 @@ The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro'
 - The words are in `src/i18n/en.ts` and `src/i18n/hu.ts`. English sets the shape; `npm run check` fails when the Hungarian file misses an entry. Pages read them with `useCopy(locale)` and build links with `localUrl(locale, '/articles')`.
 - A page in `src/pages/[...locale]` is built once per language. Each page names its other language to search engines (`hreflang`, also in the sitemap), and the header carries the switch.
 - The slogan is not translated word for word. Each language names its own `focus` words, in the order plan, work, result, with its own captions and labels for the drawing. `npm test` draws both.
-- A hyphenated word such as "AI-t" never breaks across lines: `src/i18n/index.ts` adds an invisible joiner.
+- A hyphenated word such as "AI-t" never breaks across lines: `src/i18n/index.ts` adds an invisible joiner. `astro.config.mjs` does the same for the short endings in Hungarian articles.
 - An article is written per language: `src/content/articles/en/name.md` and `src/content/articles/hu/name.md` with the same file name are one article. An article in one language only is fine: the Hungarian article list and homepage also list an article written only in English, marked "English", and link to its English page. The language switch on such an article leads to the other language's article list.
 - To add a language: add its code to `languages` in `astro.config.mjs`, to the sitemap options there, to `src/i18n/index.ts` and to `scripts/check-build.mjs`, and write its file in `src/i18n`.
 
