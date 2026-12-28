@@ -34,6 +34,11 @@ for (const [lang, at] of Object.entries(languages)) {
 // such rule has to sit behind the "motion" class that the script sets.
 if (!read('index.html').includes('src="/motion.js"')) fail('the homepage does not load motion.js');
 if (/\[data-reveal\]:not\(\.is-in\)/.test(css.replace(/html\.motion \[data-reveal\]:not\(\.is-in\)/g, ''))) fail('a waiting state does not depend on the motion class');
+// Every link in an article's table of contents leads to a heading that exists.
+for (const page of pages) {
+  const html = read(page);
+  for (const [, id] of html.matchAll(/data-section="([^"]+)"/g)) if (!html.includes(`<h2 id="${id}"`)) fail(`${page} has no section "${id}"`);
+}
 // The blend between pages, and the header that stays still during it.
 if (!/@view-transition\s*{\s*navigation:\s*auto/.test(css)) fail('the stylesheet does not turn on the transition between pages');
 if (!/view-transition-name:\s*site-header/.test(css)) fail('the header is not kept still during a page change');

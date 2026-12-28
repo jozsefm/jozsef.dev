@@ -24,6 +24,8 @@
   Cache-Control: public, max-age=600
 /motion.js
   Cache-Control: public, max-age=600
+/reading.js
+  Cache-Control: public, max-age=600
 /home-motion.css
   Cache-Control: public, max-age=600
 /hu/home-motion.css
