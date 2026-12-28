@@ -121,6 +121,9 @@ export default {
     empty: 'The first articles are being written.',
     draft: 'Draft, not published',
     updated: 'Updated',
+    // After the number of minutes: "9 min read".
+    minutes: 'min read',
+    all: 'All articles',
   },
 
   notFound: {

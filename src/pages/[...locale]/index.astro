@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
 import TextLink from '../../components/TextLink.astro';
-import { home as drawHome, tower, cardHeadline } from '../../brand/headline.js';
-import { publishedArticles } from '../../articles.js';
-import { day, localePaths, toLocale, useCopy } from '../../i18n/index.ts';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { home as drawHome, tower } from '../../brand/headline.js';
+import { listedArticles } from '../../articles.js';
+import { localePaths, toLocale, useCopy } from '../../i18n/index.ts';
 import { localUrl } from '../../i18n/urls.ts';
 import { site, hasContact } from '../../site.js';
 
@@ -41,7 +42,7 @@ const steps = [icon.ring, icon.diamond, icon.tick].map((shape, i) => ({ icon: sh
 const exhibit = t.approach.plots.map((e, i) => ({ mode: looks[i].mode, ...e }));
 
 // Only published articles appear. With none, the section is left out.
-const articles = (await publishedArticles(locale)).slice(0, 3);
+const articles = (await listedArticles(locale)).slice(0, 3);
 
 const { email, linkedin } = site.contact;
 const two = (n: number) => String(n + 1).padStart(2, '0');
@@ -195,19 +196,10 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
             <TextLink href={localUrl(locale, '/articles')}>{t.insights.all}</TextLink>
           </div>
         </div>
-        <!-- From 480 to 719px each picture lies beside its text. -->
         <ul class="grid gap-x-6 gap-y-10 md:grid-cols-3">
           {articles.map((a) => (
             <li class={rise} data-reveal>
-              <a class="group block text-ink no-underline xs:max-md:grid xs:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xs:max-md:grid-rows-[1fr_auto_auto_1fr] xs:max-md:gap-x-6" href={localUrl(locale, `/articles/${a.slug}`)}>
-                <span class="flex aspect-[16/10] xs:max-md:row-span-full items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue [&_svg]:max-h-full" aria-hidden="true" set:html={cardHeadline(a.data.title, a.data.focus)} />
-                <span class="mt-5 block font-mono text-eyebrow uppercase text-ink-muted xs:max-md:row-start-2 xs:max-md:mt-0">
-                  <time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date, locale)}</time>
-                  {a.data.draft && ` · ${t.insights.draft}`}
-                </span>
-                <h3 class="mt-2.5 mb-2 text-card text-balance group-hover:text-blue xs:max-md:row-start-3">{a.data.title}</h3>
-                <p class="text-body leading-[1.55] text-ink-muted xs:max-md:row-start-4">{a.data.description}</p>
-              </a>
+              <ArticleCard article={a} locale={locale} />
             </li>
           ))}
         </ul>

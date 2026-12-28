@@ -2,7 +2,7 @@
 import '@fontsource-variable/geist/wght.css';
 import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/app.css';
-import { publishedArticles } from '../articles.js';
+import { listedArticles } from '../articles.js';
 import Button from '../components/Button.astro';
 import { defaultLocale, locales, plain, toLocale, useCopy, type Locale } from '../i18n/index.ts';
 import { localUrl, routeOf } from '../i18n/urls.ts';
@@ -37,7 +37,7 @@ const other = locales.filter((l) => l !== locale).map((l) => ({ ...useCopy(l), h
 const services = copy.home.services.items.map((s) => s.name);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
-const hasArticles = (await publishedArticles(locale)).length > 0;
+const hasArticles = (await listedArticles(locale)).length > 0;
 const inArticles = route.startsWith('/articles');
 const navLink = 'inline-flex min-h-11 items-center text-label max-md:text-caption max-[25rem]:text-[0.8125rem] max-md:font-medium text-ink no-underline hover:text-blue aria-[current]:shadow-[inset_0_-2px_var(--blue)]';
 const footLink = 'flex min-h-10 items-center py-1.5 text-label leading-snug font-normal text-on-band no-underline hover:text-band-hover hover:underline';

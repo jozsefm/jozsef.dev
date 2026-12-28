@@ -1,10 +1,13 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { publishedArticles, languagesOf } from '../../../articles.js';
+import Button from '../../../components/Button.astro';
+import TextLink from '../../../components/TextLink.astro';
+import { publishedArticles, languagesOf, minutesToRead } from '../../../articles.js';
 import { articleHeadline } from '../../../brand/headline.js';
 import { day, defaultLocale, locales, toLocale, useCopy } from '../../../i18n/index.ts';
-import { site } from '../../../site.js';
+import { localUrl } from '../../../i18n/urls.ts';
+import { site, hasContact } from '../../../site.js';
 
 // An article has a page in each language it is written in.
 export async function getStaticPaths() {
@@ -21,7 +24,8 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const locale = toLocale(article.locale);
-const t = useCopy(locale).articles;
+const copy = useCopy(locale);
+const t = copy.articles;
 const { title, focus, description, date, updated, draft } = article.data;
 const { Content } = await render(article);
 const languages = (await languagesOf(article.slug)).map(toLocale);
@@ -30,13 +34,19 @@ const languages = (await languagesOf(article.slug)).map(toLocale);
 <Base locale={locale} title={`${title} · ${site.name}`} description={description} noindex={draft} type="article" languages={languages} elsewhere="/articles">
   <article class="wrap pt-[clamp(1.75rem,3vw,3rem)] pb-section">
     <h1 class="jz-headline font-medium" set:html={articleHeadline(title, focus)} />
-    <p class="mt-10 text-caption text-ink-muted">
+    <p class="mt-10 font-mono text-eyebrow uppercase text-ink-muted">
       <time datetime={date.toISOString().slice(0, 10)}>{day(date, locale)}</time>
+      <span> · {minutesToRead(article)} {t.minutes}</span>
       {updated && <span> · {t.updated} {day(updated, locale)}</span>}
       {draft && <span> · {t.draft}</span>}
     </p>
-    <div class="article-text mt-10">
+    <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{description}</p>
+    <div class="article-text mt-12">
       <Content />
+    </div>
+    <div class="mt-16 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-hairline pt-8">
+      {hasContact && <Button href={localUrl(locale, '/#talk')}>{copy.nav.book}</Button>}
+      <TextLink href={localUrl(locale, '/articles')}>{t.all}</TextLink>
     </div>
   </article>
 </Base>

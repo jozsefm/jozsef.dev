@@ -282,8 +282,13 @@
 @layer components {
   /* Article text comes from Markdown and carries no classes of its own. */
   .article-text {
-    @apply max-w-[68ch] text-prose max-sm:text-body;
+    @apply text-prose max-sm:text-body;
 
+    /* The text keeps to a reading width of about 68 characters. A table may
+       use the whole column. */
+    & > :not(table) {
+      @apply max-w-[53.5rem];
+    }
     & > * + * {
       @apply mt-6;
     }
@@ -322,6 +327,24 @@
     }
     & strong {
       @apply font-medium;
+    }
+    /* A table is as wide as its content needs. Where that is wider than the
+       screen, the table scrolls sideways on its own and the page stays still. */
+    & table {
+      @apply my-10 block w-fit max-w-full border-collapse overflow-x-auto text-body tabular-nums max-sm:text-caption;
+    }
+    & th {
+      @apply border-b border-ink py-3 pr-8 text-left align-bottom text-caption font-medium;
+    }
+    & td {
+      @apply min-w-[5.5rem] border-b border-hairline py-3.5 pr-8 align-top;
+    }
+    & td:first-child {
+      @apply min-w-[13rem] max-sm:min-w-[10rem];
+    }
+    & th:last-child,
+    & td:last-child {
+      @apply pr-0;
     }
   }
 }

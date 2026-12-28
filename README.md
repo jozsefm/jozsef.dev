@@ -50,7 +50,7 @@ The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro'
 - A page in `src/pages/[...locale]` is built once per language. Each page names its other language to search engines (`hreflang`, also in the sitemap), and the header carries the switch.
 - The slogan is not translated word for word. Each language names its own `focus` words, in the order plan, work, result, with its own captions and labels for the drawing. `npm test` draws both.
 - A hyphenated word such as "AI-t" never breaks across lines: `src/i18n/index.ts` adds an invisible joiner.
-- An article is written per language: `src/content/articles/en/name.md` and `src/content/articles/hu/name.md` with the same file name are one article. An article in one language only is fine; the switch then leads to the other language's article list.
+- An article is written per language: `src/content/articles/en/name.md` and `src/content/articles/hu/name.md` with the same file name are one article. An article in one language only is fine: the Hungarian article list and homepage also list an article written only in English, marked "English", and link to its English page. The language switch on such an article leads to the other language's article list.
 - To add a language: add its code to `languages` in `astro.config.mjs`, to the sitemap options there, to `src/i18n/index.ts` and to `scripts/check-build.mjs`, and write its file in `src/i18n`.
 
 ## Scroll motion
@@ -65,6 +65,10 @@ The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro'
 ## Writing an article
 
 Add a Markdown file to `src/content/articles/en` (and, for Hungarian, one with the same name to `src/content/articles/hu`). Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
+
+The article list at `/articles` opens with the newest article and shows the others in three columns; the homepage shows the newest three. Both use `src/components/ArticleCard.astro`. The menu entry and the homepage block appear once one article is published.
+
+A Markdown table needs no extra markup. It may be wider than the text, and on a narrow screen it scrolls sideways on its own. The reading time is counted from the text at 220 words a minute.
 
 ## This repository is public
 

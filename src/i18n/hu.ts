@@ -115,6 +115,8 @@ const hu: typeof en = {
     empty: 'Az első cikkek most készülnek.',
     draft: 'Vázlat, nincs közzétéve',
     updated: 'Frissítve:',
+    minutes: 'perc olvasás',
+    all: 'Minden cikk',
   },
 
   notFound: {
