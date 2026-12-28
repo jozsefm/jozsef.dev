@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { localePaths, toLocale, useCopy } from '../../i18n/index.ts';
+import { localUrl } from '../../i18n/urls.ts';
+import { site } from '../../site.js';
+
+export const getStaticPaths = localePaths;
+
+const locale = toLocale(Astro.params.locale);
+const t = useCopy(locale).notFound;
+---
+
+<Base locale={locale} title={`${t.title} · ${site.name}`} description={t.heading} noindex>
+  <section class="wrap pt-[clamp(4.5rem,12vw,10rem)] pb-section">
+    <h1 class="max-w-[14em] text-title text-balance">{t.heading}</h1>
+    <p class="mt-6 max-w-[31em] text-lead text-ink-muted">
+      {t.text}
+      <a class="text-blue underline decoration-1 underline-offset-[0.2em] hover:text-blue-strong" href={localUrl(locale)}>{t.link}</a>.
+    </p>
+  </section>
+</Base>

@@ -28,18 +28,30 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 
 | Path | Holds |
 | --- | --- |
-| `src/pages` | Pages, the RSS feed and the homepage's animation values |
+| `src/pages/[...locale]` | Pages, the RSS feed and the homepage's animation values, built once per language |
+| `src/i18n` | Every word the site shows, one file per language |
 | `src/layouts`, `src/components` | The shared page frame, button and text link |
-| `src/content/articles` | Articles, one Markdown file each |
+| `src/content/articles` | Articles, one Markdown file each, in a folder per language |
 | `src/styles/app.css` | The Tailwind theme: the brand's colors, type styles, spacing and breakpoints |
 | `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
 | `src/brand` | The brand kit's drawing code and the build step that uses it |
-| `src/site.js` | Name, slogan and contact details |
+| `src/site.js` | Name and contact details |
 | `public` | Files served as they are: logo, favicon, headers, the theme and scroll motion scripts |
 
 ## Styling
 
 Pages are styled with Tailwind utilities. Only the brand's values exist: `bg-paper`, `text-ink`, `text-blue`, the type styles `text-title`, `text-heading`, `text-subheading`, `text-lead`, `text-body`, `text-label`, `text-caption`, and the page column `wrap`. The dark theme follows the visitor's system setting through the color variables, so pages rarely need `dark:`.
+
+## Languages
+
+The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro's own i18n routing, set in `astro.config.mjs`, with no extra package.
+
+- The words are in `src/i18n/en.ts` and `src/i18n/hu.ts`. English sets the shape; `npm run check` fails when the Hungarian file misses an entry. Pages read them with `useCopy(locale)` and build links with `localUrl(locale, '/articles')`.
+- A page in `src/pages/[...locale]` is built once per language. Each page names its other language to search engines (`hreflang`, also in the sitemap), and the header carries the switch.
+- The slogan is not translated word for word. Each language names its own `focus` words, in the order plan, work, result, with its own captions and labels for the drawing. `npm test` draws both.
+- A hyphenated word such as "AI-t" never breaks across lines: `src/i18n/index.ts` adds an invisible joiner.
+- An article is written per language: `src/content/articles/en/name.md` and `src/content/articles/hu/name.md` with the same file name are one article. An article in one language only is fine; the switch then leads to the other language's article list.
+- To add a language: add its code to `languages` in `astro.config.mjs`, to the sitemap options there, to `src/i18n/index.ts` and to `scripts/check-build.mjs`, and write its file in `src/i18n`.
 
 ## Scroll motion
 
@@ -52,7 +64,7 @@ Pages are styled with Tailwind utilities. Only the brand's values exist: `bg-pap
 
 ## Writing an article
 
-Add a Markdown file to `src/content/articles`. Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
+Add a Markdown file to `src/content/articles/en` (and, for Hungarian, one with the same name to `src/content/articles/hu`). Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
 
 ## This repository is public
 
