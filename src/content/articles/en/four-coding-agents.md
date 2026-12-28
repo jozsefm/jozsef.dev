@@ -10,8 +10,8 @@ Choosing a coding agent looks like a product comparison between Claude Code, Git
 
 The evidence supports three statements.
 
-1. **The ranking is unstable.** In JetBrains' data, Claude Code went from 18% of developers in January to about 39% by mid-year and passed Copilot. Every other survey gives a different order, depending on whom it asked.
-2. **Nobody has measured the gain cleanly.** The best-known controlled trial declared its own 2026 data unreliable, and the most quoted return figure comes from a model.
+1. **The ranking is unstable.** In JetBrains' data, Claude Code went from 18% of developers in January to about 39% by mid-year and passed Copilot. Other surveys give other shares, and some a different order, depending on whom they asked.
+2. **Nobody has measured the gain cleanly.** METR, which ran a controlled trial, calls its own 2026 data unreliable, and the return figure published by DORA comes from a model.
 3. **The weaknesses are shared.** Prompt injection, review load and cost per engineer apply to all four agents.
 
 My conclusion is that the choice of agent matters less than the tasks it is given, and the review and controls around it.
@@ -35,7 +35,7 @@ The surveys agree on direction.
 - **Codex climbed late and steeply.** It moved from 3% to 16% between the two JetBrains waves.
 - **Cursor lost share** in the JetBrains data, from 18% to 12%.
 
-They disagree on levels. Copilot stands at 21% in one mid-year survey and 59% in another. The reasons are the audience and the question. JetBrains asks about use at work and reweights its sample. The Pragmatic Engineer surveys its own subscribers, who are senior and mostly in Europe and the United States. Stack Overflow's summary does not state the base of its two figures.
+They disagree on levels. Copilot stands at 21% in the JetBrains survey of mid-2026 and at 59% in the Stack Overflow survey published in October. The reasons are the audience and the question. JetBrains asks about use at work and reweights its sample. The Pragmatic Engineer surveys its own subscribers, who are senior and mostly in Europe and the United States. Stack Overflow's summary does not state the base of its two figures.
 
 Two further cautions apply. JetBrains sells its own coding tools, which about 9% of its respondents use, and its report does not address that position. The shares also overlap: in the mid-year JetBrains data they add up to more than the 90% who use any agent, so many developers use several.
 
@@ -83,7 +83,7 @@ The one study that compares the agents on the same measure finds that the type o
 
 The authors note that the gap between task types exceeds the typical gap between agents. Documentation changes were accepted 82.1% of the time and new features 66.1%. No agent led everywhere: Claude Code led on documentation and features, Cursor on fixes, and Codex was consistently high across all nine task types.
 
-Three limits apply, and the authors state them. Acceptance is not quality, since merged code can still contain defects. The data covers eight months ending in 2025, before the current versions. The Claude Code sample of 139 is too small to rely on.
+The authors state three limits. Acceptance is not quality, since merged code can still contain defects. The data covers only eight months. The Claude Code sample, 139 pull requests, is too sparse to be reliable. I would add a fourth: the agents have changed since the data was collected.
 
 The JetBrains data adds a difference in how the tools are used. 42% of Codex users report that agents generate more than 80% of their code, against 32% for Claude Code and 28% for Cursor.
 

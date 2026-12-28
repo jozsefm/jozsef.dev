@@ -342,6 +342,11 @@
     & td:first-child {
       @apply min-w-[13rem] max-sm:min-w-[10rem];
     }
+    /* On a phone, the text columns of a four-column table would shrink to two
+       words a line. Wider cells keep the rows short, for a little more scrolling. */
+    & td:first-child:nth-last-child(4) ~ td {
+      @apply max-sm:min-w-[10rem];
+    }
     & th:last-child,
     & td:last-child {
       @apply pr-0;
