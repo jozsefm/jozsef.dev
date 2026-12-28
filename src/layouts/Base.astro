@@ -63,6 +63,8 @@ const { email, linkedin } = site.contact;
     <script is:inline src="/theme.js"></script>
     <!-- Scroll motion. Without it, or with reduced motion, every part shows complete and still. -->
     <script is:inline src="/motion.js"></script>
+    <!-- A page change is animated (see "Page changes" in app.css). The new page is first drawn once everything down to the footer is there: a link to a part of the page then opens on that part, and not on the top first. -->
+    <link rel="expect" href="#footer" blocking="render" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={copy.openGraph} />
@@ -77,58 +79,68 @@ const { email, linkedin } = site.contact;
       class="absolute -top-24 left-(--spacing-edge) z-10 bg-ink px-4 py-2 text-label text-paper focus:top-4"
       href="#main">{t.skip}</a
     >
-    <!-- Below 720px the links take the row under the logo. The button joins from 900px.
+    <!-- The links to parts of the homepage stand together with the button. What leads to another page
+         (Insights, the other language) and the theme switch stand apart, after a thin line; on small
+         screens they share the top row with the logo.
+         Below 900px the homepage links take the row under the logo. From 1080px the button replaces the contact link.
          Below 400px the links are a little smaller, so the longer Hungarian names keep to one row from 360px. -->
-    <header class="border-b border-hairline">
-      <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-1 py-5 max-xl:gap-x-7 max-md:gap-x-6 max-md:pt-4 max-md:pb-2">
+    <header class="site-header border-b border-hairline">
+      <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-1 py-5 max-xl:gap-x-7 max-lg:gap-x-6 max-lg:pt-4 max-lg:pb-2">
         <a class="mr-auto" href={url('/')} aria-label={`${site.owner}, ${t.home}`}>
           <img class="h-12 w-auto max-sm:h-10 dark:hidden" src="/brand/wordmark-small.svg" alt="" width="265" height="116" />
           <img class="hidden h-12 w-auto max-sm:h-10 dark:block" src="/brand/wordmark-small-reversed.svg" alt="" width="265" height="116" />
         </a>
-        <nav aria-label={t.main} class="flex flex-wrap gap-x-10 max-xl:gap-x-7 max-md:order-last max-md:w-full max-md:justify-between max-md:gap-x-3 max-md:text-caption">
+        <nav aria-label={t.main} class="flex flex-wrap gap-x-10 max-xl:gap-x-7 max-lg:order-last max-lg:w-full max-sm:justify-between max-sm:gap-x-3 max-[22.5rem]:gap-x-2">
           <a class={navLink} href={url('/#services')}>{t.services}</a>
           <a class={navLink} href={url('/#approach')}>{t.approach}</a>
-          {hasArticles && <a class={navLink} href={url('/articles')} aria-current={inArticles ? 'page' : undefined}>{t.insights}</a>}
           {copy.site.bio && <a class={navLink} href={url('/#about')}>{t.about}</a>}
-          {hasContact && <a class:list={[navLink, 'lg:hidden']} href={url('/#talk')}>{t.contact}</a>}
+          {hasContact && <a class:list={[navLink, 'xl:hidden']} href={url('/#talk')}>{t.contact}</a>}
         </nav>
-        {hasContact && <Button href={url('/#talk')} small class="max-lg:hidden">{t.book}</Button>}
-        <!-- The language switch: the same page in the other language, named in that language. -->
-        {
-          other.map((o) => (
-            <a
-              class="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-eyebrow text-ink no-underline hover:text-blue"
-              href={o.href}
-              hreflang={o.lang}
-              lang={o.lang}
-              aria-label={o.name}
-              title={o.name}
-            >
-              {o.short}
-            </a>
-          ))
-        }
-        <!-- Shown by theme.js. Without scripts the theme follows the system setting and no switch is offered. -->
-        <button
-          type="button"
-          hidden
-          data-theme-switch
-          data-to-light={t.toLight}
-          data-to-dark={t.toDark}
-          class="-mx-3 inline-flex size-11 cursor-pointer items-center justify-center text-ink hover:text-blue"
-        >
-          <svg class="size-5" viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
-            <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path>
-          </svg>
-        </button>
+        {hasContact && <Button href={url('/#talk')} small class="max-xl:hidden">{t.book}</Button>}
+        <div class="flex items-center gap-x-6 lg:before:h-6 lg:before:w-px lg:before:bg-hairline max-sm:gap-x-4">
+          {
+            hasArticles && (
+              <nav aria-label={t.pages}>
+                <a class={navLink} href={url('/articles')} aria-current={inArticles ? 'page' : undefined}>{t.insights}</a>
+              </nav>
+            )
+          }
+          <!-- The language switch: the same page in the other language, named in that language. -->
+          {
+            other.map((o) => (
+              <a
+                class="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-eyebrow text-ink no-underline hover:text-blue"
+                href={o.href}
+                hreflang={o.lang}
+                lang={o.lang}
+                aria-label={o.name}
+                title={o.name}
+              >
+                {o.short}
+              </a>
+            ))
+          }
+          <!-- Shown once theme.js has set a theme, so it is there from the first frame. Without scripts the theme follows the system setting and no switch is offered. -->
+          <button
+            type="button"
+            data-theme-switch
+            data-to-light={t.toLight}
+            data-to-dark={t.toDark}
+            class="-mx-3 hidden size-11 cursor-pointer items-center justify-center text-ink hover:text-blue [[data-theme]_&]:inline-flex"
+          >
+            <svg class="size-5" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <main id="main" class="flex-1">
       <slot />
     </main>
     <!-- The footer is dark in both themes. -->
-    <footer class="bg-band text-band-muted [&_:focus-visible]:outline-on-band">
+    <footer id="footer" class="bg-band text-band-muted [&_:focus-visible]:outline-on-band">
       <div class="wrap pt-[clamp(3.5rem,6vw,5.5rem)] pb-7">
         <div class="grid grid-cols-2 gap-x-6 gap-y-10 xs:grid-cols-[2fr_1fr_1fr] lg:grid-cols-[5fr_3fr_2fr_2fr]">
           <div class="col-span-full lg:col-span-1">
@@ -142,9 +154,12 @@ const { email, linkedin } = site.contact;
           <nav aria-label={t.site}>
             <h2 class={footTitle}>{t.site}</h2>
             <a class={footLink} href={url('/#approach')}>{t.approach}</a>
-            {hasArticles && <a class={footLink} href={url('/articles')}>{t.insights}</a>}
             {copy.site.bio && <a class={footLink} href={url('/#about')}>{t.about}</a>}
-            {other.map((o) => <a class={footLink} href={o.href} hreflang={o.lang} lang={o.lang}>{o.name}</a>)}
+            <!-- Other pages, apart from the parts of the homepage. -->
+            <div class="mt-2.5 border-t border-band-line pt-2.5">
+              {hasArticles && <a class={footLink} href={url('/articles')}>{t.insights}</a>}
+              {other.map((o) => <a class={footLink} href={o.href} hreflang={o.lang} lang={o.lang}>{o.name}</a>)}
+            </div>
           </nav>
           {
             hasContact && (

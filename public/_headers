@@ -9,10 +9,27 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  Speculation-Rules: "/speculation-rules.json"
+
+# Tells browsers that support it to fetch a page of this site as soon as a visitor points at its link.
+/speculation-rules.json
+  Content-Type: application/speculationrules+json
 
 # Fingerprinted build files never change, so browsers may keep them.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Files every page loads under a fixed name. Kept for a short while, so a page change does not wait for them.
+/theme.js
+  Cache-Control: public, max-age=600
+/motion.js
+  Cache-Control: public, max-age=600
+/home-motion.css
+  Cache-Control: public, max-age=600
+/hu/home-motion.css
+  Cache-Control: public, max-age=600
+/brand/*
+  Cache-Control: public, max-age=86400
 
 # Preview addresses stay out of search engines.
 https://:version.jozsef-dev.:account.workers.dev/*

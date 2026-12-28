@@ -34,6 +34,10 @@ for (const [lang, at] of Object.entries(languages)) {
 // such rule has to sit behind the "motion" class that the script sets.
 if (!read('index.html').includes('src="/motion.js"')) fail('the homepage does not load motion.js');
 if (/\[data-reveal\]:not\(\.is-in\)/.test(css.replace(/html\.motion \[data-reveal\]:not\(\.is-in\)/g, ''))) fail('a waiting state does not depend on the motion class');
+// The blend between pages, and the header that stays still during it.
+if (!/@view-transition\s*{\s*navigation:\s*auto/.test(css)) fail('the stylesheet does not turn on the transition between pages');
+if (!/view-transition-name:\s*site-header/.test(css)) fail('the header is not kept still during a page change');
+if (!read('_headers').includes('/speculation-rules.json') || !JSON.parse(read('speculation-rules.json')).prefetch) fail('the rules for fetching pages early are missing');
 if (!read('_headers').includes('Content-Security-Policy')) fail('_headers has no content security policy');
 
 if (!process.exitCode) console.log(`check-build: ${pages.length} pages pass`);

@@ -2,6 +2,7 @@
 // page is drawn. It only ever adds and removes classes; the movement itself is
 // in the stylesheet, and stays off for visitors who ask for less motion.
 //
+//   html.settled      the page has loaded, so links within it may scroll smoothly
 //   html.motion       this script runs, so parts may wait out of sight
 //   [data-reveal]     gets "is-in" the first time it scrolls into view
 //   .jz-tower         a building: gets "is-in" the same way, and goes up
@@ -9,6 +10,13 @@
 //                     in a figure ([data-pin]) as each step is reached
 //   .jz-live          the looping drawing: gets "is-away" while off screen
 (function () {
+  // Not sooner: the jump to the part named in the address would scroll as well.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      document.documentElement.classList.add('settled');
+    }, 100);
+  });
+
   if (!('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('motion');
 

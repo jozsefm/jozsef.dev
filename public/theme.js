@@ -33,7 +33,6 @@
       button.setAttribute('aria-pressed', String(dark));
     }
 
-    button.hidden = false;
     describe();
     system.addEventListener('change', describe);
     button.addEventListener('click', function () {
