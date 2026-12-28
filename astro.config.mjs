@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { existsSync, renameSync, rmdirSync } from 'node:fs';
@@ -19,6 +20,19 @@ const localNotFoundPages = {
         rmdirSync(folder);
       }
     },
+  },
+};
+
+// In a Hungarian article a line may not break before a short ending, as in
+// "AI-t" or "81%-a". An invisible word joiner after the hyphen does that, like
+// `unbroken` in src/i18n/index.ts. Longer second parts, as in
+// "AI-rendszer", may still move to the next line.
+const unbrokenEndings = {
+  name: 'unbroken-endings',
+  text(node, ctx) {
+    if (!ctx.fileURL?.pathname.includes('/articles/hu/')) return;
+    const value = node.value.replace(/(?<=[\p{L}\p{N}%])-(?=\p{L}{1,5}(?![\p{L}-]))/gu, '-\u2060');
+    if (value !== node.value) ctx.replaceNode(node, { type: 'text', value });
   },
 };
 
@@ -43,6 +57,7 @@ export default defineConfig({
     // The highlighter colors code with style attributes, which the content
     // security policy forbids. Code blocks are set plain, in Geist Mono.
     syntaxHighlight: false,
+    processor: satteri({ hastPlugins: [unbrokenEndings] }),
   },
   vite: {
     plugins: [tailwindcss()],
