@@ -20,6 +20,7 @@ npm run check:build   # checks the built pages against the security policy
 - A pull request runs the checks in `.github/workflows/checks.yml`, and Cloudflare builds a preview address for it.
 - A merge to `main` is built and published by Cloudflare's Git integration (Workers Builds). No deploy secret is stored in this repository.
 - `wrangler.jsonc` tells Cloudflare to serve the `dist/` folder as static files.
+- `worker/index.js` answers only when no file matches the address. It sends the not-found page marked as not to be kept, so a file asked for in the moment of a deploy does not stay missing in browsers and in Cloudflare's cache.
 - `public/_headers` sets the security headers, including the content security policy. The policy allows no inline styles or scripts and nothing from other origins, so fonts and images are served from the site itself.
 
 In the Cloudflare dashboard the build command is `npm run build` and the deploy command is `npx wrangler deploy`.
