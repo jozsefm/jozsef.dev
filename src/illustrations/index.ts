@@ -24,6 +24,10 @@ const alt: Record<string, Record<Locale, string>> = {
     en: 'Architectural model: a raised road with guardrails between two towers. Blue cubes travel along it and wait at a closed barrier, in front of a black gatehouse that stands over the road.',
     hu: 'Építészeti makett: korláttal szegélyezett magasút két torony között. Kék kockák haladnak rajta, és egy zárt sorompónál várnak az út fölé épített fekete kapuház előtt.',
   },
+  'measuring-what-enterprise-ai-tools-deliver': {
+    en: 'Architectural model: the same blue tower four times in a row. Beside each stands a black measuring post with a scale, and each post holds its pointer at a different height in front of its tower.',
+    hu: 'Építészeti makett: ugyanaz a kék torony négyszer egymás mellett. Mindegyik mellett fekete mérőoszlop áll beosztással, és a mutatója minden toronynál más magasságban van.',
+  },
 };
 
 const files = import.meta.glob<ImageMetadata>('./*.avif', { eager: true, import: 'default' });
