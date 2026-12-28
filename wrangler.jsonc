@@ -2,9 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jozsef-dev",
   "compatibility_date": "2026-12-27",
-  // Static files only. There is no Worker script, so requests are free.
+  // Without this, Cloudflare answers a missing address opened in a tab itself,
+  // and that answer could be kept for a year (see worker/index.js).
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
+  // Requests for files are served without the Worker, and are free. The Worker
+  // only answers for addresses that match no file.
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
