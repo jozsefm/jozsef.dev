@@ -2,13 +2,13 @@
 title: Adoption is up. Profit impact is not.
 focus: [Profit, Adoption]
 note: Four studies compared, and why their success figures run from 81% to 6%.
-description: Four 2026 studies on enterprise AI compared. People feel the gain, but fewer companies can find it in their earnings. What the evidence supports, and what to measure.
+description: Four 2026 studies on enterprise AI compared. People feel the gain, but fewer companies can find it in their earnings. What the evidence supports, and what improves the odds.
 date: 2026-12-28
 ---
 
 Ask whether AI is working in companies and the 2026 research gives you several answers. In one survey, 81% of companies say it has made them faster. In another, about 6% of respondents credit it with a significant effect on earnings. Both can be true, because they answer different questions.
 
-I compared four studies published this year to see what holds up across all of them. The short version is that people feel the gain, companies can sometimes point to it, and fewer still can find it in their earnings.
+I compared four studies published this year to see what holds up across all of them. The short version is that people feel the gain, companies can sometimes point to it, and fewer still can find it in their earnings. The last section turns to what improves the odds.
 
 ## Four studies, six measures of success
 
@@ -64,11 +64,33 @@ This is a correlation in a small group. Companies that were already well run may
 
 If a pilot can't answer the first question, I wouldn't scale it yet. It may well be useful. You just won't be able to prove it.
 
+## What improves the odds
+
+No study I found offers a recipe for profit. Two randomised experiments and two large studies of firms and workers do show where results tend to appear. The steps below build on them, with my own judgement added.
+
+**Search for the right place before buying more AI.** In a [2026 experiment](https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2026/04/ssrn-6513481.pdf), 515 startups got the same AI tools, credits and technical training. Half, chosen at random, also worked through cases of firms that had reorganised around AI. That half found 44% more uses for AI and was 18% more likely to win paying customers. Its revenue was 1.9 times as high on average, but that figure is less certain and the gain sat mostly with about the top tenth of firms. These were young companies, typically with four people, followed for ten weeks. A large enterprise should borrow the method, not expect the numbers.
+
+**Start close to a result you already count.** A large online marketplace [tested AI in seven workflows](https://arxiv.org/abs/2510.12049) in 2023 and 2024, and measured sales in five of them. A chatbot answering questions before purchase raised sales by 16.3%, better search by 2.9% and better product descriptions by 2.1%. Marketing messages and advertising titles showed no reliable effect. One company, one technology, and the outcome depended on the place. Three of the five authors worked for the marketplace or advised it.
+
+**Pay for training and data along with the tool.** A [study of more than 12,000 firms](https://www.bis.org/publ/work1325.htm) in the EU and the US estimates that adopting AI raised labour productivity by about 4% on average in the EU, with the largest gains in medium and large firms. The [effect was stronger](https://cepr.org/voxeu/columns/how-ai-affecting-productivity-and-jobs-europe) where firms also invested more in training, or in software and data. I read that second finding as a link, not as proof that training causes the gain.
+
+**Support people, but don't mistake use for value.** In a [Danish survey of 25,000 workers](https://www.rfberlin.com/wp-content/uploads/2026/03/26078.pdf) in 11 occupations exposed to AI, 93% had used chatbots at work where the employer combined encouragement, its own chatbot and training. Where the employer did nothing, it was 41%. The authors don't claim that the support caused the whole difference. They also found no average effect on pay or working hours larger than 2% by the end of 2024. Wide use alone didn't show up there.
+
+**Expect some attempts to fail, and agree early when to stop.** Two of the five sales tests above found nothing reliable, at a company able to run them on millions of users. I would run a few small tests, each with a [decision rule written down in advance](/articles/measuring-what-enterprise-ai-tools-deliver), and move the money from those that miss it to those that pass.
+
+**Keep mistakes from eating the gain.** The more an automation does alone, the more an error costs. Set [limits for each action](/articles/guardrails-for-ai-automations) before widening its freedom, and for software, [build the checks into the pipeline](/articles/practical-ai-devsecops). This one is my judgement rather than a finding of the four studies.
+
+None of the results above is profit. They are sales, revenue, productivity, pay and use, and profit also depends on what they cost. So these steps improve the odds, and your own cost per completed case still has to show whether they paid off.
+
 ## Sources
 
 - McKinsey, [The state of AI in 2026: On the road to ROI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai), August 2026. Survey run from 4 May to 8 June 2026.
 - Deloitte, [State of AI in the Enterprise](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html), 2026, and its [press release](https://www.prnewswire.com/news-releases/enterprise-ai-enters-an-roi-reckoning-more-use-uneven-value-reveals-deloitte-survey-302923168.html). Survey run in May and June 2026.
 - KPMG, [AI Quarterly Pulse Survey, Q3 2026](https://kpmg.com/us/en/articles/2025/ai-quarterly-pulse-survey), and its [press release](https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html). Survey run from 24 July to 25 August 2026.
 - Yotzov and others, [Firm Data on AI](https://nber.org/papers/w34836), NBER Working Paper 34836, February 2026. Not yet peer reviewed.
+- Kim, Kim and Koning, [Mapping AI into Production](https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2026/04/ssrn-6513481.pdf), INSEAD Working Paper 2026/20/STR, March 2026. Randomised experiment.
+- Fang and others, [Generative AI and Firm Productivity: Field Experiments in Online Retail](https://arxiv.org/abs/2510.12049), version of June 2026. Randomised experiments run from September 2023 to June 2024.
+- Aldasoro and others, [AI adoption, productivity and employment: evidence from European firms](https://www.bis.org/publ/work1325.htm), BIS Working Paper 1325, January 2026, and the authors' [summary at CEPR](https://cepr.org/voxeu/columns/how-ai-affecting-productivity-and-jobs-europe). The summary partly describes its measure as big data analytics and AI.
+- Humlum and Vestergaard, [Still Waters, Rapid Currents](https://www.rfberlin.com/wp-content/uploads/2026/03/26078.pdf), RFBerlin Discussion Paper 078/26, March 2026. Survey of 2024, linked to official records up to December 2024.
 
 *Disclosure: this article was drafted with the help of Claude, an AI system made by Anthropic.*
