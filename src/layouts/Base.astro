@@ -63,8 +63,8 @@ const { email, linkedin } = site.contact;
     <script is:inline src="/theme.js"></script>
     <!-- Scroll motion. Without it, or with reduced motion, every part shows complete and still. -->
     <script is:inline src="/motion.js"></script>
-    <!-- A page change is animated (see "Page changes" in app.css). The new page is first drawn once its header is there. -->
-    <link rel="expect" href="#main" blocking="render" />
+    <!-- A page change is animated (see "Page changes" in app.css). The new page is first drawn once everything down to the footer is there: a link to a part of the page then opens on that part, and not on the top first. -->
+    <link rel="expect" href="#footer" blocking="render" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={copy.openGraph} />
@@ -140,7 +140,7 @@ const { email, linkedin } = site.contact;
       <slot />
     </main>
     <!-- The footer is dark in both themes. -->
-    <footer class="bg-band text-band-muted [&_:focus-visible]:outline-on-band">
+    <footer id="footer" class="bg-band text-band-muted [&_:focus-visible]:outline-on-band">
       <div class="wrap pt-[clamp(3.5rem,6vw,5.5rem)] pb-7">
         <div class="grid grid-cols-2 gap-x-6 gap-y-10 xs:grid-cols-[2fr_1fr_1fr] lg:grid-cols-[5fr_3fr_2fr_2fr]">
           <div class="col-span-full lg:col-span-1">
