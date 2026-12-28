@@ -2,13 +2,13 @@
 title: Measuring what enterprise AI tools deliver
 focus: [Measuring, deliver]
 note: One AI assistant, four evaluations, and what they teach about tracking results.
-description: Four evaluations of the same AI assistant compared, with lessons from coding tools and customer service agents, and a practical way to measure what enterprise AI delivers.
+description: Four evaluations of the same AI assistant, four experiments that measured real gains, and a practical way to track what enterprise AI delivers.
 date: 2026-12-28
 ---
 
 How much time does an AI assistant save? For Microsoft 365 Copilot, published evaluations give 26 minutes a day, 19 minutes a day, 1.4 hours a week on email alone, and no robust evidence that the time turned into productivity. The product is the same. What changes is who was asked, who they were compared with, and what was counted.
 
-I compared these four evaluations, then looked at how teams measure coding tools and customer service agents. My conclusion is that most of the work of measuring AI happens before the rollout, and that no single number is enough.
+I compared these four evaluations, added four experiments that measured gains elsewhere, then looked at how teams measure coding tools and customer service agents. My conclusion is that most of the work of measuring AI happens before the rollout, and that no single number is enough.
 
 ## One tool, four measurements
 
@@ -30,6 +30,27 @@ These results can't be ranked against each other. The workforces differ, and the
 **Unused output is a cost.** The Department for Business and Trade counted a task as extra work if the output was not used, or if the task was only done because the tool was there. With that adjustment, image generation went from 1.5 hours saved per task to half an hour lost. Drafting documents barely moved, from 1.5 hours to 1.3.
 
 **Random allocation gives the cleanest answer to the narrowest question.** In the Microsoft and Harvard study, chance decided who got a licence, so the drop in email time can be credited to the tool. The 1.4 hours are an average over everyone given a licence, and those who used it saved about two hours. The authors also state that they saw neither the content of the work nor any measure of productivity. Three of the four work at Microsoft, which sells the product.
+
+## Where gains were measured well
+
+Gains can be shown when the comparison is set up for it. I looked for studies that report positive results, compare groups chosen at random, and count something other than opinions. They are a selection of positive results, not an average of all AI projects.
+
+| Study | What was compared | Gain | What it leaves open |
+| --- | --- | --- | --- |
+| [Online retail platform](https://arxiv.org/abs/2510.12049), 44,614 customers | An AI chatbot for questions before a purchase, or an automatic notice that no help was available | 16.3% more sales | The cost of running the chatbot, and the effect after two months |
+| [Recruitment for customer service jobs](https://arxiv.org/abs/2607.28222), about 70,000 applicants | An interview led by an AI voice agent or by a recruiter | 12% more job offers, 18% more people starting the job | Whether it holds for other kinds of role |
+| [Software developers](https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf) at Microsoft, Accenture and a third company, 4,867 people | Access to GitHub Copilot now or later | 26% more completed tasks for those using it | The exact size, as the margin of error is wide |
+| [Physicians at UCLA Health](https://pubmed.ncbi.nlm.nih.gov/41497288/), 238 people | One of two AI scribes, or the usual way of writing notes | 9.5% less time per note with one scribe, no significant change with the other | Whether it holds beyond one centre and two months |
+
+**The comparison defines the gain.** The chatbot was measured against customers who got no help before buying, because the platform kept its human agents for questions after the sale. The 16.3% shows the value of filling that gap, not of replacing people. It was also the best of seven uses tested at the same company, and two of the others showed no significant effect on sales. Two of the authors were consultants to the platform, and a third worked there.
+
+**Quality was checked next to speed and volume.** In the recruitment study, human recruiters made every hiring decision. More of the applicants interviewed by AI were still in the job after 30 days, 5.9% against 5.0% of all applicants, and those hired did the work no less productively. One of the two authors has since accepted an unpaid role at the recruitment company.
+
+**An average can hide a wide range.** The 26% combines three experiments that began in 2022 and 2023, and only the one at Microsoft was statistically significant on its own. The share of successful builds showed no significant change. Two of the six authors work at Microsoft, which owns GitHub.
+
+**The product matters as well as the method.** The UCLA trial turns the Copilot comparison around: the method was the same, and the product changed. One scribe saved time and the other showed no significant saving. Both may also ease the strain on physicians, but the authors want larger trials to confirm that.
+
+In all four, the comparison group was part of the rollout and not an afterthought.
 
 ## Where tracking goes wrong
 
@@ -105,6 +126,10 @@ All sources are public. Links and figures are as of 28 December 2026.
 - [Department for Business and Trade, Evaluation of the M365 Copilot pilot](https://assets.publishing.service.gov.uk/media/68adbe409e1cebdd2c96a19d/dbt-microsoft-365-copilot-evaluation.pdf), August 2025. Pilot of October to December 2024, with 300 diaries and 11 people in the observed tasks.
 - [Dillon, Jaffe, Immorlica and Stanton, Shifting Work Patterns with Generative AI](https://arxiv.org/abs/2504.11436), version of November 2025. Field experiment of 2023 and 2024.
 - [Brynjolfsson, Li and Raymond, Generative AI at Work](https://arxiv.org/abs/2304.11771), version of November 2024. Research paper.
+- [Fang, Yuan, Zhang, Donati and Sarvary, Generative AI and Sales Productivity](https://arxiv.org/abs/2510.12049), version of June 2026, also published in Management Science. Seven field experiments of 2023 and 2024.
+- [Jabarian and Henkel, Voice AI in Firms](https://arxiv.org/abs/2607.28222), version of September 2026. Field experiment in the Philippines. The figures for starting and staying in the job are from [an earlier version](https://business.columbia.edu/sites/default/files-efs/imce-uploads/ai/images/Jabarian_Voice%20AI%20in%20Firms.pdf).
+- [Cui, Demirer, Jaffe, Musolff, Peng and Salz, The Effects of Generative AI on High-Skilled Work](https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf). Draft of a paper [published in Management Science](https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2025.00535).
+- [Ambient AI Scribes in Clinical Practice: A Randomized Trial](https://pubmed.ncbi.nlm.nih.gov/41497288/), NEJM AI, December 2025. Trial of November 2024 to January 2025, dates from [UCLA Health](https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time).
 - [METR, update on its developer productivity study](https://metr.org/blog/2026-02-24-uplift-update/), February 2026.
 - [Faros, AI Engineering Report Q2 2026](https://www.faros.ai/research/ai-acceleration-whiplash) and [takeaways from the Q3 edition](https://www.faros.ai/blog/ai-speed-trap-takeaways), September 2026. Vendor telemetry.
 - [DX, State of AI Impact in Engineering, Q3 2026](https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf). Vendor telemetry and surveys.
