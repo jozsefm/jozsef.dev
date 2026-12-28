@@ -15,7 +15,7 @@ const { Content } = await render(article);
 ---
 
 <Base title={`${title} · jozsef.dev`} description={description} noindex={draft} type="article">
-  <article class="wrap pt-[clamp(0.5rem,2vw,2rem)]">
+  <article class="wrap pt-[clamp(1.75rem,3vw,3rem)] pb-section">
     <h1 class="jz-headline font-medium" set:html={articleHeadline(title, focus)} />
     <p class="mt-10 text-caption text-ink-muted">
       <time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>

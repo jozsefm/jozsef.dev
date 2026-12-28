@@ -1,21 +1,26 @@
 ---
-// The main action. `onBand` is the version for the dark closing band.
+// The main action. `tone` picks the version for the background it sits on:
+// the page, the dark band or the blue band. `small` is the header size.
 interface Props {
   href: string;
-  onBand?: boolean;
+  tone?: 'page' | 'band' | 'blue';
+  small?: boolean;
   class?: string;
 }
-const { href, onBand = false, class: extra = '' } = Astro.props;
-const tone = onBand
-  ? 'border-on-band bg-on-band text-band hover:border-band-hover hover:bg-band-hover'
-  : 'border-blue bg-blue text-on-blue hover:border-blue-strong hover:bg-blue-strong';
+const { href, tone = 'page', small = false, class: extra = '' } = Astro.props;
+const tones = {
+  page: 'border-blue bg-blue text-on-blue hover:border-blue-strong hover:bg-blue-strong',
+  band: 'border-on-band bg-on-band text-band hover:border-band-hover hover:bg-band-hover',
+  blue: 'border-on-blue bg-on-blue text-blue hover:border-blue-pale hover:bg-blue-pale hover:text-ink',
+};
 ---
 
 <a
   href={href}
   class:list={[
-    'inline-flex min-h-14 items-center justify-center rounded-none border px-7 text-body leading-tight font-medium tracking-[-0.005em] no-underline transition-colors duration-150',
-    tone,
+    'inline-flex items-center justify-center rounded-none border leading-tight font-medium tracking-[-0.005em] no-underline transition-colors duration-150',
+    small ? 'min-h-11 px-5 text-label max-sm:px-4' : 'min-h-14 px-7 text-body',
+    tones[tone],
     extra,
   ]}
 >

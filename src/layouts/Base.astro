@@ -3,6 +3,7 @@ import '@fontsource-variable/geist/wght.css';
 import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/app.css';
 import { publishedArticles } from '../articles.js';
+import Button from '../components/Button.astro';
 import { site, hasContact } from '../site.js';
 
 interface Props {
@@ -12,13 +13,18 @@ interface Props {
   type?: 'website' | 'article';
 }
 
+// The footer lists the three services by name.
+const services = ['AI adoption strategy and implementation', 'Secure AI delivery and value alignment', 'Team enablement'];
+
 const { title, description, noindex = false, type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 const hasArticles = (await publishedArticles()).length > 0;
 const inArticles = Astro.url.pathname.startsWith('/articles');
-const navLink =
-  'inline-flex min-h-11 items-center text-label text-ink no-underline hover:text-blue aria-[current]:shadow-[inset_0_-2px_var(--blue)] max-sm:text-fine max-sm:font-medium';
+const navLink = 'inline-flex min-h-11 items-center text-label max-md:text-caption max-md:font-medium text-ink no-underline hover:text-blue aria-[current]:shadow-[inset_0_-2px_var(--blue)]';
+const footLink = 'flex min-h-10 items-center py-1.5 text-label leading-snug font-normal text-on-band no-underline hover:text-band-hover hover:underline';
+const footTitle = 'mb-3 font-mono text-eyebrow uppercase text-band-quiet';
+const { email, linkedin } = site.contact;
 ---
 
 <!doctype html>
@@ -48,38 +54,71 @@ const navLink =
       class="absolute -top-24 left-(--spacing-edge) z-10 bg-ink px-4 py-2 text-label text-paper focus:top-4"
       href="#main">Skip to content</a
     >
-    <!-- On phones the logo and the theme switch share the first row and the navigation takes the second. -->
-    <header class="wrap flex flex-wrap items-center gap-x-10 gap-y-1 pt-7 pb-5 max-sm:pt-5 max-sm:pb-3">
-      <a class="mr-auto" href="/" aria-label={`${site.owner}, home`}>
-        <img class="h-11 w-auto dark:hidden" src="/brand/wordmark-small.svg" alt="" width="591" height="200" />
-        <img class="hidden h-11 w-auto dark:block" src="/brand/wordmark-small-reversed.svg" alt="" width="591" height="200" />
-      </a>
-      <nav aria-label="Main" class="flex flex-wrap gap-x-10 max-sm:order-last max-sm:w-full max-sm:justify-between max-sm:gap-x-3">
-        <a class={navLink} href="/#services">Services</a>
-        <a class={navLink} href="/#measure">How I measure</a>
-        {hasArticles && <a class={navLink} href="/articles" aria-current={inArticles ? 'page' : undefined}>Articles</a>}
-        {hasContact && <a class={navLink} href="/#talk">Contact</a>}
-      </nav>
-      <!-- Shown by theme.js. Without scripts the theme follows the system setting and no switch is offered. -->
-      <button
-        type="button"
-        hidden
-        data-theme-switch
-        class="-mr-3 inline-flex size-11 cursor-pointer items-center justify-center text-ink hover:text-blue"
-      >
-        <svg class="size-5" viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
-          <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path>
-        </svg>
-      </button>
+    <!-- Below 720px the links take the row under the logo. The button joins from 900px. -->
+    <header class="border-b border-hairline">
+      <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-1 py-5 max-xl:gap-x-7 max-md:gap-x-6 max-md:pt-4 max-md:pb-2">
+        <a class="mr-auto" href="/" aria-label={`${site.owner}, home`}>
+          <img class="h-11 w-auto max-sm:h-9 dark:hidden" src="/brand/wordmark-small.svg" alt="" width="591" height="200" />
+          <img class="hidden h-11 w-auto max-sm:h-9 dark:block" src="/brand/wordmark-small-reversed.svg" alt="" width="591" height="200" />
+        </a>
+        <nav aria-label="Main" class="flex gap-x-10 max-xl:gap-x-7 max-md:order-last max-md:w-full max-md:justify-between max-md:gap-x-3 max-md:text-caption">
+          <a class={navLink} href="/#services">Services</a>
+          <a class={navLink} href="/#approach">Approach</a>
+          {hasArticles && <a class={navLink} href="/articles" aria-current={inArticles ? 'page' : undefined}>Insights</a>}
+          {site.bio && <a class={navLink} href="/#about">About</a>}
+          {hasContact && <a class:list={[navLink, 'lg:hidden']} href="/#talk">Contact</a>}
+        </nav>
+        {hasContact && <Button href="/#talk" small class="max-lg:hidden">Book a conversation</Button>}
+        <!-- Shown by theme.js. Without scripts the theme follows the system setting and no switch is offered. -->
+        <button
+          type="button"
+          hidden
+          data-theme-switch
+          class="-mx-3 inline-flex size-11 cursor-pointer items-center justify-center text-ink hover:text-blue"
+        >
+          <svg class="size-5" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </div>
     </header>
-    <main id="main" class="flex-1 pb-section">
+    <main id="main" class="flex-1">
       <slot />
     </main>
-    <slot name="end">
-      <footer class="wrap border-t border-ink pt-6 pb-8 text-caption text-ink-muted">
-        <span>&copy; {year} {site.owner}, {site.name}</span>
-      </footer>
-    </slot>
+    <!-- The footer is dark in both themes. -->
+    <footer class="bg-band text-band-muted [&_:focus-visible]:outline-on-band">
+      <div class="wrap pt-[clamp(3.5rem,6vw,5.5rem)] pb-7">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 xs:grid-cols-[2fr_1fr_1fr] lg:grid-cols-[5fr_3fr_2fr_2fr]">
+          <div class="col-span-full lg:col-span-1">
+            <img class="h-11 w-auto" src="/brand/wordmark-small-reversed.svg" alt={site.owner} width="591" height="200" loading="lazy" />
+            <p class="mt-5 text-body text-band-quiet">{site.slogan}</p>
+          </div>
+          <nav aria-label="Services" class="max-xs:col-span-full">
+            <h2 class={footTitle}>Services</h2>
+            {services.map((name) => <a class={footLink} href="/#services">{name}</a>)}
+          </nav>
+          <nav aria-label="Site">
+            <h2 class={footTitle}>Site</h2>
+            <a class={footLink} href="/#approach">Approach</a>
+            {hasArticles && <a class={footLink} href="/articles">Insights</a>}
+            {site.bio && <a class={footLink} href="/#about">About</a>}
+          </nav>
+          {
+            hasContact && (
+              <nav aria-label="Contact">
+                <h2 class={footTitle}>Contact</h2>
+                {email && <a class={footLink} href={`mailto:${email}`}>Email</a>}
+                {linkedin && <a class={footLink} href={linkedin} rel="noopener">LinkedIn</a>}
+              </nav>
+            )
+          }
+        </div>
+        <div class="mt-[clamp(3.5rem,6vw,5.5rem)] flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-t border-band-line pt-5 text-caption text-band-quiet">
+          <span>&copy; {year} {site.owner}, {site.name}</span>
+          <a class="inline-flex min-h-11 items-center text-on-band" href="#main">Back to top</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
