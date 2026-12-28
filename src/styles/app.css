@@ -69,6 +69,33 @@
   }
 }
 
+/* Scroll motion. public/motion.js puts "motion" on the page and "is-in" on a
+   part marked data-reveal the first time it scrolls into view.
+   `pre:` styles such a part while it waits, and `in-pre:` styles what is
+   inside it. Neither applies without the script, in print, or for visitors
+   who ask for less motion, so nothing can stay hidden for them. */
+@custom-variant pre {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &:where(html.motion [data-reveal]:not(.is-in)) {
+      @slot;
+    }
+  }
+}
+@custom-variant in-pre {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &:where(html.motion [data-reveal]:not(.is-in) *) {
+      @slot;
+    }
+  }
+}
+/* A screen wide enough for the exhibit to sit beside the steps, and tall
+   enough for all of it to stay in view while pinned there. */
+@custom-variant pin {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 40rem) and (max-aspect-ratio: 2/1) {
+    @slot;
+  }
+}
+
 /* The Tailwind theme is the brand: only these colors, type styles and
    breakpoints exist as utilities. */
 @theme inline {
@@ -98,6 +125,9 @@
 
   --font-sans: 'Geist Variable', Geist, Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', Menlo, monospace;
+
+  /* The easing of the opening scene, used for every movement. */
+  --ease-brand: cubic-bezier(0.6, 0, 0.2, 1);
 
   --radius-*: initial;
   --radius-none: 0;
@@ -185,6 +215,40 @@
   max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--spacing-edge);
+}
+
+/* The blue line between two steps. Where the browser can tie an animation to
+   scrolling, the tip of the line stays 60% down the screen while the visitor
+   scrolls. Elsewhere the line is drawn once, when its step is reached. */
+@utility step-track {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      view-timeline-name: --step;
+      view-timeline-axis: block;
+      view-timeline-inset: 59% 40%;
+    }
+  }
+}
+@utility step-line {
+  transform-origin: 50% 0;
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation-name: step-line;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --step;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes step-line {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
 }
 
 @layer base {

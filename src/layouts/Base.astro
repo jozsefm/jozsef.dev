@@ -41,6 +41,8 @@ const { email, linkedin } = site.contact;
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <!-- Runs before the page is drawn, so a chosen theme never flashes the other one. -->
     <script is:inline src="/theme.js"></script>
+    <!-- Scroll motion. Without it, or with reduced motion, every part shows complete and still. -->
+    <script is:inline src="/motion.js"></script>
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
