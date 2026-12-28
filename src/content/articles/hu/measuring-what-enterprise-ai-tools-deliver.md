@@ -2,13 +2,13 @@
 title: Hogyan mérjük, mit hoznak a nagyvállalati AI-eszközök
 focus: [mérjük, hoznak]
 note: Egy AI-asszisztens, négy értékelés, és amit az eredmények követéséről tanítanak.
-description: Ugyanannak az AI-asszisztensnek négy értékelése összevetve, a kódolóeszközök és az ügyfélszolgálati agent-ök tanulságaival, és egy gyakorlati módszer a nagyvállalati AI eredményeinek mérésére.
+description: Ugyanannak az AI-asszisztensnek négy értékelése, négy kísérlet mért javulással, és egy gyakorlati módszer a nagyvállalati AI eredményeinek követésére.
 date: 2026-12-28
 ---
 
 Mennyi időt takarít meg egy AI-asszisztens? A Microsoft 365 Copilotról közzétett értékelések szerint napi 26 percet, napi 19 percet, csak az e-maileken heti 1,4 órát, és nincs szilárd bizonyíték arra, hogy az időből nagyobb termelékenység lett. A termék ugyanaz. Az változik, hogy kit kérdeztek, kihez hasonlították, és mit számoltak bele.
 
-Ezt a négy értékelést vetettem össze, majd megnéztem, hogyan mérik a csapatok a kódolóeszközöket és az ügyfélszolgálati agent-öket. A következtetésem az, hogy az AI mérésének nagy része a bevezetés előtt történik, és hogy egyetlen szám sohasem elég.
+Ezt a négy értékelést vetettem össze, hozzátettem négy kísérletet, amely máshol mért javulást, majd megnéztem, hogyan mérik a csapatok a kódolóeszközöket és az ügyfélszolgálati agent-öket. A következtetésem az, hogy az AI mérésének nagy része a bevezetés előtt történik, és hogy egyetlen szám sohasem elég.
 
 ## Egy eszköz, négy mérés
 
@@ -30,6 +30,27 @@ Ezeket az eredményeket nem lehet sorba állítani. Más dolgozókról szólnak,
 **A fel nem használt kimenet költség.** Az üzleti és kereskedelmi minisztérium többletmunkának számította a feladatot, ha az eredményt nem használták fel, vagy ha csak azért végezték el, mert ott volt az eszköz. Ezzel a korrekcióval a képgenerálás feladatonként 1,5 óra megtakarításról fél óra veszteségre fordult. A dokumentumok írása alig mozdult, 1,5 óráról 1,3-ra.
 
 **A véletlenszerű kiosztás a legszűkebb kérdésre adja a legtisztább választ.** A Microsoft és a Harvard tanulmányában a véletlen döntötte el, ki kap licencet, ezért az e-mailezési idő csökkenése az eszköznek tulajdonítható. Az 1,4 óra mindenkinek az átlaga, aki licencet kapott, a tényleges használók körülbelül két órát takarítottak meg. A szerzők azt is leírják, hogy sem a munka tartalmát, sem a termelékenység bármilyen mérőszámát nem látták. A négy szerzőből három a Microsoftnál dolgozik, amely a terméket árulja.
+
+## Ahol jól mérték a javulást
+
+A javulás kimutatható, ha az összehasonlítást erre építik fel. Olyan tanulmányokat kerestem, amelyek pozitív eredményről számolnak be, véletlenszerűen kiválasztott csoportokat hasonlítanak össze, és nem véleményeket számolnak. Ez pozitív eredmények válogatása, nem az összes AI-projekt átlaga.
+
+| Tanulmány | Mit hasonlítottak össze | Javulás | Mi marad nyitva |
+| --- | --- | --- | --- |
+| [Online kereskedelmi platform](https://arxiv.org/abs/2510.12049), 44 614 vásárló | AI-chatbot a vásárlás előtti kérdésekre, vagy automatikus értesítés arról, hogy nincs elérhető segítség | 16,3%-kal több eladás | A chatbot működtetésének költsége, és a hatás két hónapon túl |
+| [Toborzás ügyfélszolgálati munkára](https://arxiv.org/abs/2607.28222), körülbelül 70 000 jelentkező | AI-hangagent vagy toborzó által vezetett interjú | 12%-kal több állásajánlat, 18%-kal több munkába álló | Más munkakörökre is igaz-e |
+| [Szoftverfejlesztők](https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf) a Microsoftnál, az Accenture-nél és egy harmadik cégnél, 4867 fő | Hozzáférés a GitHub Copilothoz most vagy később | 26%-kal több elvégzett feladat az eszközt használóknál | A pontos mérték, mert nagy a hibahatár |
+| [A UCLA Health orvosai](https://pubmed.ncbi.nlm.nih.gov/41497288/), 238 fő | Két AI-jegyzetelő egyike, vagy a szokásos dokumentálás | Az egyik jegyzetelővel 9,5%-kal kevesebb idő feljegyzésenként, a másikkal nincs szignifikáns változás | Egy intézményen és két hónapon túl is igaz-e |
+
+**Az összehasonlítás határozza meg, mit jelent a javulás.** A chatbotot olyan vásárlókhoz mérték, akik a vásárlás előtt semmilyen segítséget nem kaptak, mert a platform az emberi munkatársait az eladás utáni kérdésekre tartotta fenn. A 16,3% ennek a hiánynak a pótlását értékeli, nem az emberek kiváltását. Ez volt a legjobb is az ugyanannál a cégnél kipróbált hét felhasználás közül, és a többi közül kettőnek nem volt szignifikáns hatása az eladásokra. A szerzők közül ketten a platform tanácsadói voltak, egy harmadik pedig ott dolgozott.
+
+**A gyorsaság és a mennyiség mellett a minőséget is ellenőrizték.** A toborzási tanulmányban minden felvételi döntést emberi toborzó hozott. Az AI által interjúztatott jelentkezők közül többen dolgoztak még ott 30 nap után, az összes jelentkező 5,9%-a az 5,0%-kal szemben, és a felvettek nem dolgoztak kevésbé termelékenyen. A két szerző egyike azóta fizetés nélküli szerepet vállalt a toborzócégnél.
+
+**Az átlag széles szórást takarhat.** A 26% három, 2022-ben és 2023-ban indult kísérletet von össze, és önmagában csak a microsoftos volt statisztikailag szignifikáns. A sikeres buildek arányában nem volt szignifikáns változás. A hat szerzőből kettő a Microsoftnál dolgozik, amelyé a GitHub.
+
+**A módszer mellett a termék is számít.** A UCLA kísérlete megfordítja a Copilot-összevetést: a módszer azonos volt, és a termék változott. Az egyik jegyzetelő időt takarított meg, a másiknál nem volt szignifikáns megtakarítás. Mindkettő enyhítheti az orvosok megterhelését is, de ezt a szerzők szerint nagyobb kísérleteknek kell megerősíteniük.
+
+Az összehasonlító csoport mind a négy esetben a bevezetés része volt, nem utólagos ötlet.
 
 ## Hol csúszik félre a követés
 
@@ -105,6 +126,10 @@ Minden forrás nyilvános és angol nyelvű, az idézetek fordítások. A linkek
 - [Department for Business and Trade, Evaluation of the M365 Copilot pilot](https://assets.publishing.service.gov.uk/media/68adbe409e1cebdd2c96a19d/dbt-microsoft-365-copilot-evaluation.pdf), 2025. augusztus. Pilot 2024 októberétől decemberéig, 300 naplóval és 11 résztvevővel a megfigyelt feladatokban.
 - [Dillon, Jaffe, Immorlica és Stanton, Shifting Work Patterns with Generative AI](https://arxiv.org/abs/2504.11436), 2025. novemberi változat. Terepkísérlet 2023-ból és 2024-ből.
 - [Brynjolfsson, Li és Raymond, Generative AI at Work](https://arxiv.org/abs/2304.11771), 2024. novemberi változat. Kutatási tanulmány.
+- [Fang, Yuan, Zhang, Donati és Sarvary, Generative AI and Sales Productivity](https://arxiv.org/abs/2510.12049), 2026. júniusi változat, a Management Science folyóiratban is megjelent. Hét terepkísérlet 2023-ból és 2024-ből.
+- [Jabarian és Henkel, Voice AI in Firms](https://arxiv.org/abs/2607.28222), 2026. szeptemberi változat. Terepkísérlet a Fülöp-szigeteken. A munkába állás és a megtartás adatai [egy korábbi változatból](https://business.columbia.edu/sites/default/files-efs/imce-uploads/ai/images/Jabarian_Voice%20AI%20in%20Firms.pdf) származnak.
+- [Cui, Demirer, Jaffe, Musolff, Peng és Salz, The Effects of Generative AI on High-Skilled Work](https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf). A [Management Science folyóiratban megjelent](https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2025.00535) tanulmány kézirata.
+- [Ambient AI Scribes in Clinical Practice: A Randomized Trial](https://pubmed.ncbi.nlm.nih.gov/41497288/), NEJM AI, 2025. december. A kísérlet 2024 novemberétől 2025 januárjáig tartott, a dátumok forrása a [UCLA Health](https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time).
 - [METR, frissítés a fejlesztői termelékenységről szóló tanulmányhoz](https://metr.org/blog/2026-02-24-uplift-update/), 2026. február.
 - [Faros, AI Engineering Report Q2 2026](https://www.faros.ai/research/ai-acceleration-whiplash) és a [harmadik negyedéves kiadás tanulságai](https://www.faros.ai/blog/ai-speed-trap-takeaways), 2026. szeptember. Gyártói telemetria.
 - [DX, State of AI Impact in Engineering, Q3 2026](https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf). Gyártói telemetria és felmérések.
