@@ -76,7 +76,7 @@ Every page is a separate file, and a link loads the next one in full. The browse
 
 ## Writing an article
 
-Add a Markdown file to `src/content/articles/en` (and, for Hungarian, one with the same name to `src/content/articles/hu`). Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
+Add a Markdown file to `src/content/articles/en` (and, for Hungarian, one with the same name to `src/content/articles/hu`). Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. When two articles share a day, give the newer one a time as well (`2026-12-28T14:00:00Z`), so that it opens the list. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
 
 The article list at `/articles` opens with the newest article and shows the others in three columns; the homepage shows the newest three. Both use `src/components/ArticleCard.astro`. The menu entry and the homepage block appear once one article is published.
 

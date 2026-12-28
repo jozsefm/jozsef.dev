@@ -28,6 +28,10 @@ const alt: Record<string, Record<Locale, string>> = {
     en: 'Architectural model: the same blue tower four times in a row. Beside each stands a black measuring post with a scale, and each post holds its pointer at a different height in front of its tower.',
     hu: 'Építészeti makett: ugyanaz a kék torony négyszer egymás mellett. Mindegyik mellett fekete mérőoszlop áll beosztással, és a mutatója minden toronynál más magasságban van.',
   },
+  'practical-ai-devsecops': {
+    en: 'Architectural model: five terraces rise like steps. One blue line climbs them and passes through a black gate on each, with a blue tower standing behind. In front of three gates a white cube is set aside.',
+    hu: 'Építészeti makett: öt terasz emelkedik lépcsőzetesen. Egyetlen kék vonal kapaszkodik fel rajtuk, és mindegyiken áthalad egy fekete kapun, amely mögött kék torony áll. Három kapu előtt egy-egy félretett fehér kocka látható.',
+  },
 };
 
 const files = import.meta.glob<ImageMetadata>('./*.avif', { eager: true, import: 'default' });
