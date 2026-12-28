@@ -39,6 +39,10 @@ for (const page of pages) {
   const html = read(page);
   for (const [, id] of html.matchAll(/data-section="([^"]+)"/g)) if (!html.includes(`<h2 id="${id}"`)) fail(`${page} has no section "${id}"`);
 }
+// The blend between pages, and the header that stays still during it.
+if (!/@view-transition\s*{\s*navigation:\s*auto/.test(css)) fail('the stylesheet does not turn on the transition between pages');
+if (!/view-transition-name:\s*site-header/.test(css)) fail('the header is not kept still during a page change');
+if (!read('_headers').includes('/speculation-rules.json') || !JSON.parse(read('speculation-rules.json')).prefetch) fail('the rules for fetching pages early are missing');
 if (!read('_headers').includes('Content-Security-Policy')) fail('_headers has no content security policy');
 
 if (!process.exitCode) console.log(`check-build: ${pages.length} pages pass`);

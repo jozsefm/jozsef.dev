@@ -34,6 +34,7 @@ const hu: typeof en = {
     skip: 'Ugrás a tartalomhoz',
     home: 'kezdőlap',
     main: 'Fő menü',
+    pages: 'Oldalak',
     services: 'Szolgáltatások',
     approach: 'Módszer',
     insights: 'Elemzések',

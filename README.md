@@ -36,7 +36,7 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 | `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
 | `src/brand` | The brand kit's drawing code and the build step that uses it |
 | `src/site.js` | Name and contact details |
-| `public` | Files served as they are: logo, favicon, headers, the theme and scroll motion scripts |
+| `public` | Files served as they are: logo, favicon, headers, the theme, scroll motion and reading position scripts, and the rules for fetching pages early |
 
 ## Styling
 
@@ -62,13 +62,23 @@ The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro'
 - The approach section is the one place that follows the scroll: `data-story` holds steps (`data-step`), the buildings they raise (`data-plot`) and the figure that stays pinned (`data-pin`, with the `pin:` variant).
 - Without scripts, in print, and for visitors who ask their device for less motion, nothing waits and every part shows complete. `npm run check:build` fails if a waiting state does not depend on the `motion` class.
 
+## Page changes
+
+Every page is a separate file, and a link loads the next one in full. The browser hides that: it blends the old page into the new one while the header stays still. There is no client-side router, so scripts run once per page as usual.
+
+- The blend is the browser's own cross-document view transition, set under "Page changes" in `src/styles/app.css`. A browser without it, or a visitor who asks for less motion, gets a plain page change.
+- `public/speculation-rules.json`, named in a header in `public/_headers`, tells Chrome and Edge to fetch a page when the visitor points at its link. It only fetches; the page's scripts do not run until the visit, so it adds nothing to the analytics.
+- The logo, the theme, motion and reading scripts and `home-motion.css` have fixed names and are cached for a short while. A change to them can take up to ten minutes (a day for the logo) to reach a returning visitor.
+- A link from another page to a part of the homepage lands there at once. Smooth scrolling starts after loading, when `public/motion.js` adds the class `settled`.
+- In the header, links to parts of the homepage stand together, and links to other pages stand apart after the thin line. Keep new entries on the right side of it.
+
 ## Writing an article
 
 Add a Markdown file to `src/content/articles/en` (and, for Hungarian, one with the same name to `src/content/articles/hu`). Its fields are `title` (up to 90 characters), `focus` (one to three words from the title, most important first), `note` (up to 15 words), `description`, `date` and `draft`. The build stops if a field breaks a limit or a focus word is not in the title. A draft shows with `npm run dev` and is left out of the published site. Remember that a draft pushed to this repository is still public.
 
 The article list at `/articles` opens with the newest article and shows the others in three columns; the homepage shows the newest three. Both use `src/components/ArticleCard.astro`. The menu entry and the homepage block appear once one article is published.
 
-The table of contents and the reading line at the top of the window need no markup either. The contents list the `##` headings, from three up, so keep those short; deeper headings are left out. From 1200px wide the list stands beside the text (`src/components/TableOfContents.astro`), and below that it is a bar that opens. `public/reading.js` marks the section being read; without scripts the links still work.
+The table of contents and the reading line at the top of the window need no markup either. The contents list the `##` headings, from three up, so keep those short; deeper headings are left out. From 1280px wide the list stands beside the text (`src/components/TableOfContents.astro`), and below that it is a bar that opens. `public/reading.js` marks the section being read; without scripts the links still work.
 
 A Markdown table needs no extra markup. It may be wider than the text, and on a narrow screen it scrolls sideways on its own. The reading time is counted from the text at 220 words a minute.
 

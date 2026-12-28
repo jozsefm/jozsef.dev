@@ -21,7 +21,7 @@ const item =
 <!-- Not on paper: the links lead nowhere there. -->
 <details
   data-contents-bar
-  class="group/bar z-10 -mx-(--spacing-edge) mb-10 border-y border-hairline bg-paper scripted:sticky scripted:top-0 story:hidden print:hidden"
+  class="group/bar z-10 -mx-(--spacing-edge) mb-10 border-y border-hairline bg-paper scripted:sticky scripted:top-0 contents:hidden print:hidden"
 >
   <summary
     class="flex min-h-14 cursor-pointer list-none items-center gap-x-4 px-(--spacing-edge) text-label text-ink hover:text-blue focus-visible:-outline-offset-4 [&::-webkit-details-marker]:hidden"
@@ -44,7 +44,7 @@ const item =
 </details>
 <nav
   aria-label={t.contents}
-  class="sticky top-10 col-start-2 row-start-1 max-h-[calc(100dvh-5rem)] self-start overflow-y-auto overscroll-contain p-1 max-story:hidden print:hidden"
+  class="sticky top-10 col-start-2 row-start-1 max-h-[calc(100dvh-5rem)] self-start overflow-y-auto overscroll-contain p-1 max-contents:hidden print:hidden"
 >
   <p class="mb-4 font-mono text-eyebrow uppercase text-ink-muted" aria-hidden="true">{t.contents}</p>
   <ol>

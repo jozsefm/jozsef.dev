@@ -149,6 +149,8 @@
   --breakpoint-xl: 1080px;
   /* From here the opening scene has room for its labels and captions. */
   --breakpoint-story: 1200px;
+  /* From here an article's contents stand beside the text, which stays wide enough for its tables. */
+  --breakpoint-contents: 1280px;
   /* From here the whole page grows with the screen. */
   --breakpoint-wide: 1440px;
 
@@ -265,15 +267,16 @@
      large display shows the 1440px layout larger and not small in the middle. */
   html {
     font-size: clamp(100%, 1.11111vw, 266.667%);
-    scroll-behavior: smooth;
     scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+  /* A link to a part of the same page scrolls there. A visitor who comes from
+     another page lands on the part at once: motion.js adds "settled" after that. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.settled {
+      scroll-behavior: smooth;
     }
   }
 
@@ -290,10 +293,52 @@
 /* An article's contents bar covers the top of a narrow screen, so what is
    scrolled to, by a link or by the keyboard, stops below it. */
 @layer base {
-  @media (scripting: enabled) and (width < 1200px) {
+  @media (scripting: enabled) and (width < 1280px) {
     html:has([data-contents-bar]) {
       scroll-padding-top: 5.5rem;
     }
+  }
+}
+
+/* Page changes. The browser holds the old page until the new one is ready and
+   blends them, instead of clearing the screen. The header is its own layer, so
+   it stays still while the content under it changes. This needs no script; a
+   browser without it, or a visitor who asks for less motion, gets a plain page
+   change. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition {
+    background: var(--paper);
+  }
+  ::view-transition-group(*) {
+    animation-duration: 280ms;
+    animation-timing-function: var(--ease-brand);
+  }
+  /* It never travels, also when one of the two pages is scrolled away from it. */
+  ::view-transition-group(site-header) {
+    animation-name: none;
+  }
+  ::view-transition-old(root) {
+    animation-name: page-out;
+  }
+  ::view-transition-new(root) {
+    animation-name: page-in;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
   }
 }
 

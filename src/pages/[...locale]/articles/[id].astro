@@ -48,7 +48,7 @@ const languages = (await languagesOf(article.slug)).map(toLocale);
       {draft && <span> · {t.draft}</span>}
     </p>
     <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{description}</p>
-    <div class:list={['mt-12', hasContents && 'story:grid story:grid-cols-[minmax(0,53.5rem)_minmax(14rem,17rem)] story:justify-between story:gap-x-14']}>
+    <div class:list={['mt-12', hasContents && 'contents:grid contents:grid-cols-[minmax(0,53.5rem)_15rem] contents:justify-between contents:gap-x-14']}>
       {hasContents && <TableOfContents locale={locale} headings={sections} />}
       <div class="article-text" data-article>
         <Content />

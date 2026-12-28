@@ -39,6 +39,7 @@ export default {
     skip: 'Skip to content',
     home: 'home',
     main: 'Main',
+    pages: 'Pages',
     services: 'Services',
     approach: 'Approach',
     insights: 'Insights',
