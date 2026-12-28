@@ -35,11 +35,20 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 | `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
 | `src/brand` | The brand kit's drawing code and the build step that uses it |
 | `src/site.js` | Name, slogan and contact details |
-| `public` | Files served as they are: logo, favicon, headers |
+| `public` | Files served as they are: logo, favicon, headers, the theme and scroll motion scripts |
 
 ## Styling
 
 Pages are styled with Tailwind utilities. Only the brand's values exist: `bg-paper`, `text-ink`, `text-blue`, the type styles `text-title`, `text-heading`, `text-subheading`, `text-lead`, `text-body`, `text-label`, `text-caption`, and the page column `wrap`. The dark theme follows the visitor's system setting through the color variables, so pages rarely need `dark:`.
+
+## Scroll motion
+
+`public/motion.js` puts the class `motion` on the page and adds `is-in` to a part the first time it scrolls into view. It only changes classes, so it fits the security policy; the movement is in the stylesheet.
+
+- Mark a part with `data-reveal` and style its waiting state with the `pre:` variant, for example `pre:translate-y-4 pre:opacity-0` with a transition. `in-pre:` styles what is inside a waiting part.
+- A building (`.jz-tower`) goes up floor by floor on its own. The rules are in `src/styles/drawing.css`.
+- The approach section is the one place that follows the scroll: `data-story` holds steps (`data-step`), the buildings they raise (`data-plot`) and the figure that stays pinned (`data-pin`, with the `pin:` variant).
+- Without scripts, in print, and for visitors who ask their device for less motion, nothing waits and every part shows complete. `npm run check:build` fails if a waiting state does not depend on the `motion` class.
 
 ## Writing an article
 

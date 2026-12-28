@@ -21,6 +21,10 @@ for (const page of pages) {
 const css = readdirSync(new URL('../dist/_astro/', import.meta.url)).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('');
 if (!/animation(-duration)?:\s*14s/.test(css)) fail('the animation timing of the homepage drawing is missing from the stylesheet');
 if (!/--k:/.test(read('home-motion.css'))) fail('home-motion.css has no animation values');
+// Scroll motion may only hide a part while public/motion.js is running: every
+// such rule has to sit behind the "motion" class that the script sets.
+if (!read('index.html').includes('src="/motion.js"')) fail('the homepage does not load motion.js');
+if (/\[data-reveal\]:not\(\.is-in\)/.test(css.replace(/html\.motion \[data-reveal\]:not\(\.is-in\)/g, ''))) fail('a waiting state does not depend on the motion class');
 if (!read('_headers').includes('Content-Security-Policy')) fail('_headers has no content security policy');
 
 if (!process.exitCode) console.log(`check-build: ${pages.length} pages pass`);

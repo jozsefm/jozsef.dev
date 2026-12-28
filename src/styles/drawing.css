@@ -42,9 +42,33 @@
     .jz-live .jz-run0 { animation-name: jz-r0; }
     .jz-live .jz-run1 { animation-name: jz-r1; }
     .jz-live .jz-dia { animation-name: jz-dia; }
-    .jz:has(.jz-hold:checked) .jz-live * {
+    .jz:has(.jz-hold:checked) .jz-live *,
+    .jz-live.is-away * {
       animation-play-state: paused !important;
     }
+  }
+
+  /* A building goes up: its floors appear from the ground, one step after
+     the other, when public/motion.js marks it "is-in". */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .motion .jz-tower > :not(:first-child) {
+      transition-property: opacity, translate;
+      transition-duration: 0.5s;
+      transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+    }
+    .motion .jz-tower:not(.is-in) > :not(:first-child) {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    /* The roof and mast come last; the door comes with the ground floor. */
+    .jz-tower > :not(g) { transition-delay: 0.66s; }
+    .jz-tower > rect:last-child { transition-delay: 0s; }
+    .jz-tower > g:nth-of-type(2) { transition-delay: 0.11s; }
+    .jz-tower > g:nth-of-type(3) { transition-delay: 0.22s; }
+    .jz-tower > g:nth-of-type(4) { transition-delay: 0.33s; }
+    .jz-tower > g:nth-of-type(5) { transition-delay: 0.44s; }
+    .jz-tower > g:nth-of-type(6) { transition-delay: 0.55s; }
+    .jz-tower > g:nth-of-type(n + 7) { transition-delay: 0.6s; }
   }
 }
 

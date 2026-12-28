@@ -64,8 +64,14 @@ const articles = (await publishedArticles()).slice(0, 3);
 const { email, linkedin } = site.contact;
 const two = (n: number) => String(n + 1).padStart(2, '0');
 const grid = 'grid grid-cols-12 gap-x-6';
-const head = `${grid} items-end mb-[clamp(3rem,5vw,5rem)]`;
 const hair = 'border-t border-hairline';
+// Scroll motion: a part marked data-reveal waits a little lower and unseen, and
+// rises into place the first time it scrolls into view (public/motion.js).
+// `riseIn` is for the parts inside one, which follow it.
+const move = 'transition-[opacity,translate] ease-brand';
+const rise = `${move} duration-600 pre:translate-y-4 pre:opacity-0`;
+const riseIn = `${move} delay-200 duration-500 in-pre:translate-y-3 in-pre:opacity-0`;
+const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
 ---
 
 <Base title={`${site.owner} · ${site.slogan}`} description={site.lead}>
@@ -97,16 +103,21 @@ const hair = 'border-t border-hairline';
   <!-- Dark in both themes. -->
   <section class="mt-[clamp(4.5rem,8vw,7.5rem)] bg-band py-band text-on-band [&_:focus-visible]:outline-on-band" id="principles">
     <div class="wrap">
-      <Eyebrow onBand class="mb-7">How I work</Eyebrow>
-      <h2 class="text-heading text-balance">Three rules every engagement keeps.</h2>
-      <!-- Below 720px each number sits beside its rule. -->
+      <div class={rise} data-reveal>
+        <Eyebrow onBand class="mb-7">How I work</Eyebrow>
+        <h2 class="text-heading text-balance">Three rules every engagement keeps.</h2>
+      </div>
+      <!-- Below 720px each number sits beside its rule. The line above a rule is drawn first, then the rule rises under it. -->
       <ol class="mt-[clamp(3rem,6vw,6rem)] grid gap-x-6 md:grid-cols-3">
         {
           rules.map((r, i) => (
-            <li class="border-t border-band-line pt-6 max-md:grid max-md:grid-cols-[minmax(5.5rem,26%)_1fr] max-md:gap-x-4 max-md:pb-9">
-              <span class="block text-numeral text-band-accent max-md:row-span-2 max-md:text-[4rem]" aria-hidden="true">{two(i)}</span>
-              <h3 class="mt-[clamp(2rem,4vw,3.5rem)] mb-3 max-md:mt-1.5 max-md:mb-2.5 text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.15] font-medium tracking-[-0.03em] text-balance">{r.name}</h3>
-              <p class="max-w-[30ch] text-body text-band-muted">{r.text}</p>
+            <li
+              class="relative pt-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:bg-band-line before:transition-[scale] before:duration-700 before:ease-brand max-md:grid max-md:grid-cols-[minmax(5.5rem,26%)_1fr] max-md:gap-x-4 max-md:pb-9 pre:before:scale-x-0"
+              data-reveal
+            >
+              <span class:list={[riseIn, 'block text-numeral text-band-accent max-md:row-span-2 max-md:text-[4rem]']} aria-hidden="true">{two(i)}</span>
+              <h3 class:list={[riseIn, 'mt-[clamp(2rem,4vw,3.5rem)] mb-3 max-md:mt-1.5 max-md:mb-2.5 text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.15] font-medium tracking-[-0.03em] text-balance']}>{r.name}</h3>
+              <p class:list={[riseIn, 'max-w-[30ch] text-body text-band-muted']}>{r.text}</p>
             </li>
           ))
         }
@@ -115,7 +126,7 @@ const hair = 'border-t border-hairline';
   </section>
 
   <section class="wrap pt-section" id="services">
-    <div class={head}>
+    <div class={head} data-reveal>
       <Eyebrow class="col-span-full mb-7">Services</Eyebrow>
       <h2 class="col-span-full text-heading text-balance lg:col-span-7">Three ways to work together</h2>
       <p class="col-span-full text-lead text-ink-muted max-lg:mt-6 lg:col-[9/-1]">
@@ -133,7 +144,7 @@ const hair = 'border-t border-hairline';
             <p class="mt-7 max-w-[36ch] text-body leading-[1.55] text-pretty lg:text-[1.125rem]">{s.text}</p>
             <h4 class="mt-9 pb-3 font-mono text-eyebrow uppercase text-ink-muted">You end up with</h4>
             <ul>
-              {s.results.map((r) => <li class:list={[hair, 'py-3.5 text-label leading-[1.45] font-normal last:border-b']}>{r}</li>)}
+              {s.results.map((r) => <li class:list={[hair, move, 'py-3.5 text-label leading-[1.45] font-normal duration-500 last:border-b pre:translate-y-2 pre:opacity-0']} data-reveal>{r}</li>)}
             </ul>
             {
               hasContact && (
@@ -151,23 +162,27 @@ const hair = 'border-t border-hairline';
 
   <section class="mt-section bg-panel py-band" id="approach">
     <div class="wrap">
-      <div class={head}>
+      <div class={head} data-reveal>
         <Eyebrow class="col-span-full mb-7">Approach</Eyebrow>
         <h2 class="col-span-full text-heading text-balance lg:col-span-7">Measure before you automate</h2>
       </div>
-      <div class:list={[grid, 'items-start gap-y-14']}>
+      <!-- Scrolling runs the method. The blue line is drawn down the steps as the visitor scrolls, and each step
+           that is reached raises its building in the exhibit. On a screen with room for it the exhibit stays
+           pinned beside the steps, which stand further apart there; elsewhere its buildings go up in turn. -->
+      <div class:list={[grid, 'items-start gap-y-14']} data-story>
         <ol class="col-span-full lg:col-span-5">
           {
-            steps.map((s) => (
-              <li class="relative pb-14 pl-16 last:pb-0 not-last:before:absolute not-last:before:top-4 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-0.5 not-last:before:bg-blue">
+            steps.map((s, i) => (
+              <li class="step-track relative pb-14 pl-16 last:pb-0 pin:pb-[32vh] pin:last:pb-[26vh]" data-step data-reveal>
+                {i < steps.length - 1 && <span class="step-line absolute top-4 -bottom-4 left-3.5 w-0.5 bg-blue transition-[scale] duration-700 ease-brand in-pre:scale-y-0" aria-hidden="true" />}
                 <svg class="absolute top-px left-0 size-[1.875rem]" viewBox="0 0 30 30" aria-hidden="true" set:html={s.icon} />
-                <h3 class="mb-2.5 text-subheading leading-[1.3]">{s.name}</h3>
-                <p class="max-w-[52ch] text-body text-pretty text-ink-muted">{s.text}</p>
+                <h3 class="mb-2.5 text-subheading leading-[1.3] transition-opacity duration-500 in-pre:opacity-45">{s.name}</h3>
+                <p class="max-w-[52ch] text-body text-pretty text-ink-muted transition-opacity duration-500 in-pre:opacity-45">{s.text}</p>
               </li>
             ))
           }
         </ol>
-        <figure class="col-span-full border-t-3 border-blue bg-paper px-[clamp(1.25rem,2.5vw,2.25rem)] pt-7 pb-6 lg:col-[7/-1]">
+        <figure class="col-span-full border-t-3 border-blue bg-paper px-[clamp(1.25rem,2.5vw,2.25rem)] pt-7 pb-6 lg:col-[7/-1] pin:sticky pin:top-[max(1.5rem,calc(50vh-18.5rem))]" data-pin>
           <figcaption class="grid gap-1.5">
             <span class="font-mono text-eyebrow uppercase text-blue">Exhibit 1</span>
             <b class="text-subheading leading-[1.2] max-xs:text-[1.3125rem]">One process, three times</b>
@@ -176,10 +191,10 @@ const hair = 'border-t border-hairline';
           <div class="mt-9 grid grid-cols-3 gap-x-5 max-sm:gap-x-2.5">
             {
               exhibit.map((e) => (
-                <div class="row-span-3 grid grid-rows-subgrid gap-y-0 [&_svg]:w-full">
+                <div class="row-span-3 grid grid-rows-subgrid gap-y-0 [&_svg]:w-full" data-plot data-reveal>
                   <Fragment set:html={tower(e.mode, 190, 300)} />
-                  <b class="mt-4 border-t border-ink pt-3.5 text-body leading-[1.3] font-medium max-sm:text-caption">{e.name}</b>
-                  <span class="mt-1.5 text-caption text-pretty text-ink-muted max-sm:hidden">{e.text}</span>
+                  <b class="mt-4 border-t border-ink pt-3.5 text-body leading-[1.3] font-medium transition-opacity duration-500 max-sm:text-caption in-pre:opacity-45">{e.name}</b>
+                  <span class="mt-1.5 text-caption text-pretty text-ink-muted transition-opacity duration-500 max-sm:hidden in-pre:opacity-45">{e.text}</span>
                 </div>
               ))
             }
@@ -193,7 +208,7 @@ const hair = 'border-t border-hairline';
   {
     articles.length > 0 && (
       <section class="wrap pt-section" id="insights">
-        <div class={head}>
+        <div class={head} data-reveal>
           <Eyebrow class="col-span-full mb-7">Insights</Eyebrow>
           <h2 class="col-span-full text-heading text-balance lg:col-span-7">Latest thinking</h2>
           <div class="col-span-full max-lg:mt-3 lg:col-[9/-1] lg:justify-self-end">
@@ -203,7 +218,7 @@ const hair = 'border-t border-hairline';
         <!-- From 480 to 719px each picture lies beside its text. -->
         <ul class="grid gap-x-6 gap-y-10 md:grid-cols-3">
           {articles.map((a) => (
-            <li>
+            <li class={rise} data-reveal>
               <a class="group block text-ink no-underline xs:max-md:grid xs:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xs:max-md:grid-rows-[1fr_auto_auto_1fr] xs:max-md:gap-x-6" href={`/articles/${a.id}`}>
                 <span class="flex aspect-[16/10] xs:max-md:row-span-full items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue [&_svg]:max-h-full" aria-hidden="true" set:html={cardHeadline(a.data.title, a.data.focus)} />
                 <span class="mt-5 block font-mono text-eyebrow uppercase text-ink-muted xs:max-md:row-start-2 xs:max-md:mt-0">
@@ -225,7 +240,7 @@ const hair = 'border-t border-hairline';
   <section class="wrap pt-section" id="about">
     <div class:list={[grid, 'items-start gap-y-10 border-t border-ink pt-[clamp(2.5rem,4vw,4rem)]']}>
       <img class="col-span-full h-auto w-full max-w-40 lg:col-span-4 lg:max-w-80" src="/brand/avatar.svg" alt="" width="120" height="120" loading="lazy" />
-      <div class="col-span-full lg:col-[6/-1]">
+      <div class:list={[rise, 'col-span-full lg:col-[6/-1]']} data-reveal>
         <Eyebrow class="mb-7">About</Eyebrow>
         <h2 class="text-heading text-balance">One person, accountable from baseline to result.</h2>
         <p class="mt-8 max-w-[34em] text-lead text-pretty text-ink-muted">{site.bio}</p>
@@ -240,8 +255,8 @@ const hair = 'border-t border-hairline';
     hasContact ? (
       <section class="mt-section bg-blue py-[clamp(5.5rem,10vw,10rem)] text-on-blue [&_:focus-visible]:outline-on-blue" id="talk">
         <div class:list={['wrap', grid, 'items-end gap-y-10']}>
-          <h2 class="col-span-full text-display text-balance lg:col-span-7">Which process is too slow?</h2>
-          <div class="col-span-full lg:col-[9/-1]">
+          <h2 class:list={[rise, 'col-span-full text-display text-balance lg:col-span-7']} data-reveal>Which process is too slow?</h2>
+          <div class:list={[rise, 'col-span-full lg:col-[9/-1]']} data-reveal>
             <p class="mb-8 text-[clamp(1.1875rem,1.5vw,1.375rem)] leading-[1.45] tracking-[-0.012em] text-pretty">
               Tell me what it is and how long it takes today. I will tell you whether AI is a good fit, including when it is not.
             </p>
