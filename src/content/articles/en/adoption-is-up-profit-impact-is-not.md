@@ -2,13 +2,13 @@
 title: Adoption is up. Profit impact is not.
 focus: [Profit, Adoption]
 note: Four studies compared, and why their success figures run from 81% to 6%.
-description: Four 2026 studies on enterprise AI compared. People feel the gain, but few companies can find it in their earnings. What the evidence supports, and what to measure.
+description: Four 2026 studies on enterprise AI compared. People feel the gain, but fewer companies can find it in their earnings. What the evidence supports, and what to measure.
 date: 2026-12-28
 ---
 
-Ask whether AI is working in large companies and the 2026 research gives you several answers. In one survey, 81% of companies say it has made them faster. In another, about 6% of respondents credit it with a significant effect on earnings. Both can be true, because they answer different questions.
+Ask whether AI is working in companies and the 2026 research gives you several answers. In one survey, 81% of companies say it has made them faster. In another, about 6% of respondents credit it with a significant effect on earnings. Both can be true, because they answer different questions.
 
-I compared four studies published this year to see what holds up across all of them. The short version is that people feel the gain, companies can sometimes point to it, and few can find it in their earnings.
+I compared four studies published this year to see what holds up across all of them. The short version is that people feel the gain, companies can sometimes point to it, and fewer still can find it in their earnings.
 
 ## Four studies, six measures of success
 
@@ -21,9 +21,9 @@ I compared four studies published this year to see what holds up across all of t
 | Has AI increased revenue? | 28% | Deloitte |
 | Is AI's effect significant, and at least 5% of EBIT? | about 6% | McKinsey |
 
-The questions are my shorthand, and the rows can't be read as a funnel. The surveys asked different people in different places. Deloitte reached 3,500 leaders in 25 countries, and McKinsey 1,719 respondents in 97. KPMG spoke to 314 leaders of US organisations with at least $1 billion in revenue. The pattern is still hard to miss: the closer a question gets to the accounts, the fewer people say yes.
+The questions are my shorthand, and the rows can't be read as a funnel. The surveys asked different people in different places. Deloitte reached 3,500 leaders in 25 countries, and McKinsey 1,719 respondents in 97. KPMG surveyed 314 leaders of US organisations with at least $1 billion in revenue. The broad pattern is still visible: questions about speed and personal productivity get far more yes answers than questions about revenue or profit.
 
-The fourth study is the sober one. Economists surveyed nearly 6,000 senior executives in the US, the UK, Germany and Australia, mostly between November 2025 and January 2026. 69% of firms were using AI. On average, 89% reported no effect on productivity over the previous three years, with productivity defined as sales per employee.
+The fourth study is the sober one. Economists surveyed nearly 6,000 senior executives in the US, the UK, Germany and Australia, mostly between November 2025 and January 2026. 69% of firms were using AI. On average, 89% of all firms, including those not using AI, reported no effect on productivity over the previous three years. Productivity here means sales per employee.
 
 ## Where the studies agree
 
@@ -33,11 +33,11 @@ The fourth study is the sober one. Economists surveyed nearly 6,000 senior execu
 
 ## Where they conflict
 
-Deloitte sees movement where McKinsey doesn't. The share of companies reporting revenue gains rose from 20% to 28% between its January report and its survey in May and June. Revenue and operating profit are different lines, and higher sales can be absorbed by the cost of getting them. So the two findings can sit side by side, but neither report settles the matter.
+Deloitte sees movement where McKinsey doesn't. The share of companies reporting revenue gains rose from 20% to 28% between its January report and its survey in May and June, though it doesn't say how comparable the two samples are. Revenue and operating profit are different lines, and higher sales can be absorbed by the cost of getting them. So the two findings can sit side by side, but neither report settles the matter.
 
-The economists' result also looks harsher than KPMG's, and part of that is who was asked. KPMG interviewed only very large US companies, later in the year, and let "business value" cover a lot of ground. The economists used one defined measure of productivity.
+The economists' result also looks harsher than KPMG's, and part of that is who was asked. KPMG surveyed only very large US companies, later in the year, and its "business value" ranges from productivity gains to better customer experience. The economists used one defined measure of productivity, and about three in ten of their firms weren't using AI at all.
 
-All four rely on what leaders say. None of them audited the accounts.
+Two limits apply to all of this. The figures are what respondents report, not audited results. And McKinsey, Deloitte and KPMG all sell advice on AI, while Deloitte's respondents are directly involved in their companies' AI initiatives.
 
 ## Why the gain gets lost
 
@@ -49,9 +49,9 @@ None of these studies proves a cause. My reading is that three things get in the
 
 **The cost side is blurry.** Deloitte found that 71% of companies track their total spend on running AI models, but only 44% track what a single unit of use costs. Without that figure, you can't tell whether a process became cheaper or the cost just moved.
 
-## What the strongest companies do differently
+## What McKinsey's high performers do differently
 
-McKinsey's 6% stand out in two ways that matter here. Nearly three quarters of them have fundamentally redesigned workflows, compared with a quarter of everyone else. They are also about twice as likely to have a defined process for measuring what AI delivers.
+McKinsey calls the 6% in the last row of the table its high performers. They stand out in two ways that matter here. Nearly three quarters of them have fundamentally redesigned workflows, compared with a quarter of everyone else. They are also about twice as likely to have a defined process for measuring what AI delivers.
 
 This is a correlation in a small group. Companies that were already well run may simply be better at both. I would still start there, because redesign and measurement are worth doing even if the AI disappoints.
 
