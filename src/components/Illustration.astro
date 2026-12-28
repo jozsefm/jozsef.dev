@@ -1,0 +1,40 @@
+---
+// An article's illustration in the light and the dark version. The one that
+// does not fit the theme is not displayed, and because both load lazily the
+// browser does not download it.
+import { Picture } from 'astro:assets';
+import type { Pictures } from '../illustrations/index.ts';
+
+interface Props {
+  pictures: Pictures;
+  // How wide the picture is shown, for the browser to choose a file.
+  sizes: string;
+  // Left out where the picture stands beside the article's title and adds nothing to it.
+  alt?: string;
+  // The picture at the top of a page, which is the first thing to load.
+  first?: boolean;
+}
+const { pictures, sizes, alt = '', first = false } = Astro.props;
+const themes = [
+  { src: pictures.light, show: 'block dark:hidden' },
+  { src: pictures.dark, show: 'hidden dark:block' },
+];
+---
+
+{
+  themes.map(({ src, show }) => (
+    <Picture
+      src={src}
+      alt={alt}
+      widths={[480, 800, 1200, 1920]}
+      sizes={sizes}
+      formats={['avif']}
+      fallbackFormat="webp"
+      quality={80}
+      loading="lazy"
+      fetchpriority={first ? 'high' : 'auto'}
+      pictureAttributes={{ class: show }}
+      class="block aspect-[16/10] h-auto w-full object-cover"
+    />
+  ))
+}

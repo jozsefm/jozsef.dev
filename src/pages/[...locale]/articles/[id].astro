@@ -2,10 +2,12 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Button from '../../../components/Button.astro';
+import Illustration from '../../../components/Illustration.astro';
 import TableOfContents from '../../../components/TableOfContents.astro';
 import TextLink from '../../../components/TextLink.astro';
 import { publishedArticles, languagesOf, minutesToRead } from '../../../articles.js';
 import { articleHeadline } from '../../../brand/headline.js';
+import { illustrationOf } from '../../../illustrations/index.ts';
 import { day, defaultLocale, locales, toLocale, useCopy } from '../../../i18n/index.ts';
 import { localUrl } from '../../../i18n/urls.ts';
 import { site, hasContact } from '../../../site.js';
@@ -32,6 +34,7 @@ const { Content, headings } = await render(article);
 // Two sections or fewer need no table of contents.
 const sections = headings.filter((h) => h.depth === 2);
 const hasContents = sections.length > 2;
+const pictures = illustrationOf(article.slug);
 const languages = (await languagesOf(article.slug)).map(toLocale);
 ---
 
@@ -40,14 +43,27 @@ const languages = (await languagesOf(article.slug)).map(toLocale);
   <!-- How far the reader is. Grows with scrolling, see public/reading.js. -->
   <div data-progress aria-hidden="true" class="fixed inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-blue print:hidden"></div>
   <article class="wrap pt-[clamp(1.75rem,3vw,3rem)] pb-section">
-    <h1 class="jz-headline font-medium" set:html={articleHeadline(title, focus)} />
-    <p class="mt-10 font-mono text-eyebrow uppercase text-ink-muted">
-      <time datetime={date.toISOString().slice(0, 10)}>{day(date, locale)}</time>
-      <span> · {minutesToRead(article)} {t.minutes}</span>
-      {updated && <span> · {t.updated} {day(updated, locale)}</span>}
-      {draft && <span> · {t.draft}</span>}
-    </p>
-    <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{description}</p>
+    <!-- From 900px the title and summary stand beside the illustration; below that, above it.
+         An article without an illustration opens with the drawing of its title. -->
+    <header class:list={[pictures && 'grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center']}>
+      <div>
+        {
+          pictures ? (
+            <h1 class="text-statement text-balance">{title}</h1>
+          ) : (
+            <h1 class="jz-headline font-medium" set:html={articleHeadline(title, focus)} />
+          )
+        }
+        <p class:list={[pictures ? 'mt-6' : 'mt-10', 'font-mono text-eyebrow uppercase text-ink-muted']}>
+          <time datetime={date.toISOString().slice(0, 10)}>{day(date, locale)}</time>
+          <span> · {minutesToRead(article)} {t.minutes}</span>
+          {updated && <span> · {t.updated} {day(updated, locale)}</span>}
+          {draft && <span> · {t.draft}</span>}
+        </p>
+        <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{description}</p>
+      </div>
+      {pictures && <Illustration pictures={pictures} alt={pictures.alt[locale]} sizes="(min-width: 900px) 52vw, 90vw" first />}
+    </header>
     <div class:list={['mt-12', hasContents && 'contents:grid contents:grid-cols-[minmax(0,53.5rem)_15rem] contents:justify-between contents:gap-x-14']}>
       {hasContents && <TableOfContents locale={locale} headings={sections} />}
       <div class="article-text" data-article>
