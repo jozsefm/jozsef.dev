@@ -1,8 +1,10 @@
 ---
-// An article as a card: the drawing of its title, the date, the title and the
-// summary. `lead` is the large version that opens the article list.
+// An article as a card: its illustration, the date, the title and the summary.
+// An article without an illustration shows the drawing of its title. `lead` is the large version that opens the article list.
 // An article listed on a page of another language says which language it is in.
+import Illustration from './Illustration.astro';
 import { cardHeadline } from '../brand/headline.js';
+import { illustrationOf } from '../illustrations/index.ts';
 import { day, toLocale, useCopy, type Locale } from '../i18n/index.ts';
 import { localUrl } from '../i18n/urls.ts';
 
@@ -18,6 +20,7 @@ const { article, locale, lead = false, level = 3 } = Astro.props;
 const { title, focus, description, date, draft } = article.data;
 const written = toLocale(article.locale);
 const other = written !== locale;
+const pictures = illustrationOf(article.slug);
 const Title = `h${level}` as 'h2' | 'h3';
 ---
 
@@ -30,14 +33,26 @@ const Title = `h${level}` as 'h2' | 'h3';
   href={localUrl(written, `/articles/${article.slug}`)}
   hreflang={other ? useCopy(written).lang : undefined}
 >
-  <span
-    class:list={[
-      'flex aspect-[16/10] items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue xs:max-md:row-span-full [&_svg]:max-h-full',
-      lead && 'lg:row-span-full',
-    ]}
-    aria-hidden="true"
-    set:html={cardHeadline(title, focus)}
-  />
+  {
+    pictures ? (
+      <span class:list={['block self-start xs:max-md:row-span-full', lead && 'lg:row-span-full']}>
+        <Illustration
+          pictures={pictures}
+          first={lead}
+          sizes={lead ? '(min-width: 900px) 52vw, (min-width: 720px) 90vw, (min-width: 480px) 42vw, 90vw' : '(min-width: 720px) 29vw, (min-width: 480px) 42vw, 90vw'}
+        />
+      </span>
+    ) : (
+      <span
+        class:list={[
+          'flex aspect-[16/10] items-end border border-hairline bg-paper p-[7%] transition-colors duration-150 group-hover:border-blue xs:max-md:row-span-full [&_svg]:max-h-full',
+          lead && 'lg:row-span-full',
+        ]}
+        aria-hidden="true"
+        set:html={cardHeadline(title, focus)}
+      />
+    )
+  }
   <span class:list={['mt-5 block font-mono text-eyebrow uppercase text-ink-muted xs:max-md:row-start-2 xs:max-md:mt-0', lead && 'lg:row-start-2 lg:mt-0']}>
     <time datetime={date.toISOString().slice(0, 10)}>{day(date, locale)}</time>
     {other && ` · ${useCopy(written).name}`}

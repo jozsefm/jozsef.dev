@@ -32,6 +32,7 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 | `src/i18n` | Every word the site shows, one file per language |
 | `src/layouts`, `src/components` | The shared page frame, button and text link |
 | `src/content/articles` | Articles, one Markdown file each, in a folder per language |
+| `src/illustrations` | The illustrations of the articles, each in a light and a dark version, with their descriptions |
 | `src/styles/app.css` | The Tailwind theme: the brand's colors, type styles, spacing and breakpoints |
 | `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
 | `src/brand` | The brand kit's drawing code and the build step that uses it |
@@ -70,6 +71,10 @@ The article list at `/articles` opens with the newest article and shows the othe
 
 A Markdown table needs no extra markup. It may be wider than the text, and on a narrow screen it scrolls sideways on its own. The reading time is counted from the text at 220 words a minute.
 
+### Its illustration
+
+Each article has its own illustration, shown beside the title on its page and on every card. Add two pictures of 1920 by 1200 pixels to `src/illustrations`, named after the article's file: `name.light.avif` and `name.dark.avif`. Then describe the picture in each language in `src/illustrations/index.ts`. The build makes the smaller sizes, and stops if one of the three is missing. An article without an illustration shows the drawing of its title.
+
 ## This repository is public
 
 Do not commit secrets, client names, unpublished results or drafts that are not ready to be read by anyone.
@@ -78,4 +83,4 @@ Do not commit secrets, client names, unpublished results or drafts that are not 
 
 The code is licensed under Apache 2.0, see `LICENSE`.
 
-The logo, the brand drawings, and the articles and other written content are not covered by that license. They remain the property of the site owner, all rights reserved.
+The logo, the brand drawings, the illustrations, and the articles and other written content are not covered by that license. They remain the property of the site owner, all rights reserved.
