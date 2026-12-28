@@ -68,6 +68,8 @@ Add a Markdown file to `src/content/articles/en` (and, for Hungarian, one with t
 
 The article list at `/articles` opens with the newest article and shows the others in three columns; the homepage shows the newest three. Both use `src/components/ArticleCard.astro`. The menu entry and the homepage block appear once one article is published.
 
+The table of contents and the reading line at the top of the window need no markup either. The contents list the `##` headings, from three up, so keep those short; deeper headings are left out. From 1200px wide the list stands beside the text (`src/components/TableOfContents.astro`), and below that it is a bar that opens. `public/reading.js` marks the section being read; without scripts the links still work.
+
 A Markdown table needs no extra markup. It may be wider than the text, and on a narrow screen it scrolls sideways on its own. The reading time is counted from the text at 220 words a minute.
 
 ## This repository is public

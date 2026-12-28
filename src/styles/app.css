@@ -96,6 +96,14 @@
   }
 }
 
+/* For parts that only work with a script, such as the contents bar of an
+   article, which has to close again after a choice. */
+@custom-variant scripted {
+  @media (scripting: enabled) {
+    @slot;
+  }
+}
+
 /* The Tailwind theme is the brand: only these colors, type styles and
    breakpoints exist as utilities. */
 @theme inline {
@@ -276,6 +284,16 @@
   :focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 4px;
+  }
+}
+
+/* An article's contents bar covers the top of a narrow screen, so what is
+   scrolled to, by a link or by the keyboard, stops below it. */
+@layer base {
+  @media (scripting: enabled) and (width < 1200px) {
+    html:has([data-contents-bar]) {
+      scroll-padding-top: 5.5rem;
+    }
   }
 }
 

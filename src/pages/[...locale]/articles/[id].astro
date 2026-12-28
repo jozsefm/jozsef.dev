@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Button from '../../../components/Button.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
 import TextLink from '../../../components/TextLink.astro';
 import { publishedArticles, languagesOf, minutesToRead } from '../../../articles.js';
 import { articleHeadline } from '../../../brand/headline.js';
@@ -27,11 +28,17 @@ const locale = toLocale(article.locale);
 const copy = useCopy(locale);
 const t = copy.articles;
 const { title, focus, description, date, updated, draft } = article.data;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
+// Two sections or fewer need no table of contents.
+const sections = headings.filter((h) => h.depth === 2);
+const hasContents = sections.length > 2;
 const languages = (await languagesOf(article.slug)).map(toLocale);
 ---
 
 <Base locale={locale} title={`${title} · ${site.name}`} description={description} noindex={draft} type="article" languages={languages} elsewhere="/articles">
+  <script is:inline defer src="/reading.js" slot="head"></script>
+  <!-- How far the reader is. Grows with scrolling, see public/reading.js. -->
+  <div data-progress aria-hidden="true" class="fixed inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-blue print:hidden"></div>
   <article class="wrap pt-[clamp(1.75rem,3vw,3rem)] pb-section">
     <h1 class="jz-headline font-medium" set:html={articleHeadline(title, focus)} />
     <p class="mt-10 font-mono text-eyebrow uppercase text-ink-muted">
@@ -41,8 +48,11 @@ const languages = (await languagesOf(article.slug)).map(toLocale);
       {draft && <span> · {t.draft}</span>}
     </p>
     <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{description}</p>
-    <div class="article-text mt-12">
-      <Content />
+    <div class:list={['mt-12', hasContents && 'story:grid story:grid-cols-[minmax(0,53.5rem)_minmax(14rem,17rem)] story:justify-between story:gap-x-14']}>
+      {hasContents && <TableOfContents locale={locale} headings={sections} />}
+      <div class="article-text" data-article>
+        <Content />
+      </div>
     </div>
     <div class="mt-16 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-hairline pt-8">
       {hasContact && <Button href={localUrl(locale, '/#talk')}>{copy.nav.book}</Button>}

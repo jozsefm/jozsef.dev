@@ -123,6 +123,8 @@ export default {
     updated: 'Updated',
     // After the number of minutes: "9 min read".
     minutes: 'min read',
+    // Names the table of contents.
+    contents: 'In this article',
     all: 'All articles',
   },
 
