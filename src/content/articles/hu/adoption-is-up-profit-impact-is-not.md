@@ -2,13 +2,13 @@
 title: Az AI-használat nő. A profithatás nem.
 focus: [profithatás, AI-használat]
 note: Négy tanulmány összevetve, és hogy miért szórnak a sikermutatóik 81% és 6% között.
-description: Négy 2026-os tanulmány a nagyvállalati AI-ról. Az emberek érzik az előnyt, de kevesebb cég találja meg az eredményében. Mit támasztanak alá az adatok, és mit érdemes mérni.
+description: Négy 2026-os tanulmány a nagyvállalati AI-ról. Az emberek érzik az előnyt, de kevesebb cég találja meg az eredményében. Mit támasztanak alá az adatok, és mi javítja az esélyeket.
 date: 2026-12-28
 ---
 
 Működik-e az AI a vállalatoknál? A 2026-os kutatások több választ is adnak. Az egyik felmérésben a cégek 81%-a mondja, hogy az AI gyorsabbá tette. Egy másikban a válaszadóknak csak mintegy 6%-a tulajdonít neki jelentős hatást az üzemi eredményre. Mindkettő igaz lehet, mert más-más kérdésre válaszolnak.
 
-Négy idén megjelent tanulmányt vetettem össze, hogy lássam, mi állja meg a helyét mindegyikben. Röviden: az emberek érzik az előnyt, a vállalatok néha meg is tudják mutatni, és még kevesebben találják meg az eredményükben.
+Négy idén megjelent tanulmányt vetettem össze, hogy lássam, mi állja meg a helyét mindegyikben. Röviden: az emberek érzik az előnyt, a vállalatok néha meg is tudják mutatni, és még kevesebben találják meg az eredményükben. Az utolsó rész arról szól, mi javítja az esélyeket.
 
 ## Négy tanulmány, hat sikermutató
 
@@ -64,6 +64,24 @@ Ez egy kis csoportban mért együttjárás. Lehet, hogy az eleve jól működő 
 
 Ha egy pilot az első kérdésre nem tud válaszolni, én még nem terjeszteném ki. Attól még lehet hasznos. Csak éppen nem fogja tudni bizonyítani.
 
+## Mi javítja az esélyeket
+
+Nem találtam olyan tanulmányt, amely receptet adna a profithoz. Két véletlen besorolásos kísérlet, valamint két nagy, cégeket és munkavállalókat vizsgáló tanulmány viszont megmutatja, hol szoktak megjelenni az eredmények. Az alábbi lépések ezekre épülnek, kiegészítve a saját véleményemmel.
+
+**Keresse meg a megfelelő helyet, mielőtt több AI-t vesz.** Egy [2026-os kísérletben](https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2026/04/ssrn-6513481.pdf) 515 startup ugyanazokat az AI-eszközöket, krediteket és műszaki képzést kapta. A véletlenszerűen kiválasztott felük olyan cégek eseteit is feldolgozta, amelyek az AI köré szervezték át a működésüket. Ez a csoport 44%-kal több felhasználási módot talált, és 18%-kal nagyobb eséllyel szerzett fizető ügyfelet. Az árbevétele átlagosan 1,9-szer akkora volt, de ez a szám bizonytalanabb, és a többlet főként a cégek legjobb mintegy tizedénél jelent meg. Fiatal, jellemzően négyfős vállalkozásokról van szó, amelyeket tíz hétig követtek. Egy nagyvállalat a módszert vegye át, ne ezeket a számokat várja.
+
+**Kezdje olyan eredmény közelében, amelyet már ma is mér.** Egy nagy online piactér 2023-ban és 2024-ben [hét munkafolyamatban próbálta ki az AI-t](https://arxiv.org/abs/2510.12049), és ötben mérte az eladásokat. A vásárlás előtti kérdésekre válaszoló chatbot 16,3%-kal, a jobb keresés 2,9%-kal, a jobb termékleírás 2,1%-kal növelte az eladásokat. A marketingüzeneteknél és a hirdetéscímeknél nem látszott megbízható hatás. Egy cég, egy technológia, és az eredmény a helyen múlt. Az öt szerzőből három a piactérnél dolgozott, vagy tanácsadója volt.
+
+**Az eszközzel együtt a képzést és az adatokat is finanszírozza.** Egy [több mint 12 000 uniós és amerikai céget vizsgáló tanulmány](https://www.bis.org/publ/work1325.htm) becslése szerint az AI bevezetése az EU-ban átlagosan mintegy 4%-kal növelte a munkatermelékenységet, a legnagyobb mértékben a közepes és nagy cégeknél. A [hatás erősebb volt](https://cepr.org/voxeu/columns/how-ai-affecting-productivity-and-jobs-europe) ott, ahol a cég többet fektetett képzésbe, illetve szoftverbe és adatokba is. Ezt a második megállapítást együttjárásnak olvasom, nem annak bizonyítékának, hogy a képzés okozza a javulást.
+
+**Támogassa az embereket, de ne tévessze össze a használatot az értékkel.** Egy [25 000 dán munkavállalóra kiterjedő felmérésben](https://www.rfberlin.com/wp-content/uploads/2026/03/26078.pdf), amely 11, az AI-nak kitett foglalkozást vizsgált, a dolgozók 93%-a használt már chatbotot a munkájában ott, ahol a munkáltató egyszerre adott biztatást, saját chatbotot és képzést. Ahol a munkáltató semmit sem tett, ott 41%. A szerzők nem állítják, hogy a teljes különbséget a támogatás okozta. A bérekre és a munkaidőre 2024 végéig sem találtak 2%-nál nagyobb átlagos hatást. A széles körű használat önmagában ott nem látszott meg.
+
+**Számítson rá, hogy lesz, ami nem sikerül, és időben állapodjanak meg arról, mikor állnak le.** A fenti öt eladási tesztből kettő nem hozott megbízható eredményt, pedig a cég több millió felhasználón tudott mérni. Én néhány kis tesztet indítanék, mindegyiket [előre leírt döntési szabállyal](/hu/articles/measuring-what-enterprise-ai-tools-deliver), és a pénzt a szabályt nem teljesítőktől a teljesítőkhöz irányítanám át.
+
+**Ne hagyja, hogy a hibák felemésszék az előnyt.** Minél többet tesz egy automatizálás önállóan, annál többe kerül egy hiba. Szabjon [korlátot minden műveletnek](/hu/articles/guardrails-for-ai-automations), mielőtt nagyobb szabadságot ad neki, szoftverfejlesztésnél pedig [építse be az ellenőrzéseket a folyamatba](/hu/articles/practical-ai-devsecops). Ez az én véleményem, nem a négy tanulmány megállapítása.
+
+A fenti eredmények egyike sem profit. Eladásokról, árbevételről, termelékenységről, bérekről és használatról szólnak, a profit pedig attól is függ, mennyibe kerültek. Ezek a lépések tehát az esélyeket javítják, és továbbra is az egy lezárt ügyre jutó saját költsége mutatja meg, hogy megérte-e.
+
 ## Források
 
 A források angol nyelvűek.
@@ -72,5 +90,9 @@ A források angol nyelvűek.
 - Deloitte, [State of AI in the Enterprise](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html), 2026, és a hozzá tartozó [sajtóközlemény](https://www.prnewswire.com/news-releases/enterprise-ai-enters-an-roi-reckoning-more-use-uneven-value-reveals-deloitte-survey-302923168.html). A felmérés 2026 májusában és júniusában készült.
 - KPMG, [AI Quarterly Pulse Survey, Q3 2026](https://kpmg.com/us/en/articles/2025/ai-quarterly-pulse-survey), és a hozzá tartozó [sajtóközlemény](https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html). A felmérés 2026. július 24. és augusztus 25. között készült.
 - Yotzov és mások, [Firm Data on AI](https://nber.org/papers/w34836), NBER Working Paper 34836, 2026. február. Még nem esett át szakmai lektoráláson.
+- Kim, Kim és Koning, [Mapping AI into Production](https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2026/04/ssrn-6513481.pdf), INSEAD Working Paper 2026/20/STR, 2026. március. Véletlen besorolásos kísérlet.
+- Fang és mások, [Generative AI and Firm Productivity: Field Experiments in Online Retail](https://arxiv.org/abs/2510.12049), 2026. júniusi változat. Véletlen besorolásos kísérletek 2023 szeptemberétől 2024 júniusáig.
+- Aldasoro és mások, [AI adoption, productivity and employment: evidence from European firms](https://www.bis.org/publ/work1325.htm), BIS Working Paper 1325, 2026. január, és a szerzők [összefoglalója a CEPR oldalán](https://cepr.org/voxeu/columns/how-ai-affecting-productivity-and-jobs-europe). Az összefoglaló a mutatót részben big data-elemzésként és AI-ként írja le.
+- Humlum és Vestergaard, [Still Waters, Rapid Currents](https://www.rfberlin.com/wp-content/uploads/2026/03/26078.pdf), RFBerlin Discussion Paper 078/26, 2026. március. 2024-es felmérés, 2024 decemberéig tartó hivatalos nyilvántartásokkal összekapcsolva.
 
 *Tájékoztatás: a cikk megírásában és magyar fordításában a Claude, az Anthropic AI-rendszere segített.*
