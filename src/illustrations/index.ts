@@ -36,6 +36,10 @@ const alt: Record<string, Record<Locale, string>> = {
     en: 'Architectural model: four blue towers stand on the roof of an old black colonnade. Beside it, a new hall of the same kind is only half built, with a few pale columns and two beams in place.',
     hu: 'Építészeti makett: négy kék torony áll egy régi, fekete oszlopcsarnok tetején. Mellette egy ugyanilyen új csarnok még csak félig készült el, néhány halvány oszlop és két gerenda áll belőle.',
   },
+  'ai-wrote-the-code': {
+    en: 'Architectural model: a large arch of blue blocks with windows set like lines of code, held together by one black keystone at the top. Beside it, a smaller pale arch has no top stone and rests on a black prop.',
+    hu: 'Építészeti makett: kék tömbökből épült nagy boltív, a tömbökön kódsorokra emlékeztető ablakokkal, a tetején egyetlen fekete zárókővel. Mellette egy kisebb, halvány boltívnek hiányzik a zárókőve, és fekete állvány támasztja alá.',
+  },
 };
 
 const files = import.meta.glob<ImageMetadata>('./*.avif', { eager: true, import: 'default' });
