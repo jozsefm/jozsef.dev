@@ -2,8 +2,8 @@
 // file matches the address. The answer is the usual "not found" page, marked
 // as not to be kept. Without that, the year-long lifetime that public/_headers
 // gives /_astro/* also covers a missing file: a picture requested in the
-// moment a new version goes live would stay missing in browsers and in
-// Cloudflare's cache long after it is there.
+// moment a new version goes live would stay missing in browsers long after it
+// is there.
 export default {
   async fetch(request, env) {
     const page = await env.ASSETS.fetch(request);

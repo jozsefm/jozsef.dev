@@ -1,0 +1,29 @@
+---
+// The offer to download all three examples as one PDF, made by `npm run pdf`.
+import Button from '../Button.astro';
+import { useCopy, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useCopy(locale).cases.pdf;
+---
+
+<aside class="flex flex-wrap items-center gap-x-10 gap-y-7 border border-hairline bg-panel p-[clamp(1.5rem,3vw,2.5rem)]">
+  <!-- The booklet: its cover with the three buildings. -->
+  <svg class="h-28 w-auto flex-none max-xs:hidden" viewBox="0 0 90 120" aria-hidden="true">
+    <rect class="fill-blue-pale" x="9" y="9" width="80" height="110" />
+    <rect class="fill-paper stroke-ink" stroke-width="1.5" x="1" y="1" width="80" height="110" />
+    <path class="stroke-ink" stroke-width="3" d="M10 14H46M10 22H34" />
+    <rect class="fill-blue-pale" x="14" y="62" width="14" height="34" />
+    <rect class="fill-blue" x="33" y="46" width="14" height="50" />
+    <rect class="fill-ink" x="52" y="72" width="14" height="24" />
+    <path class="stroke-ink" stroke-width="1.5" d="M8 96.5H73" />
+  </svg>
+  <div class="min-w-0 flex-[1_1_18rem]">
+    <h2 class="text-card text-balance">{t.title}</h2>
+    <p class="mt-2.5 max-w-[34em] text-body leading-[1.5] text-pretty text-ink-muted">{t.text}</p>
+  </div>
+  <Button href={t.file} download>{t.link}</Button>
+</aside>

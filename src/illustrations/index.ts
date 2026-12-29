@@ -1,4 +1,4 @@
-// The illustrations of the articles. Each article has its own picture, in a
+// The illustrations of the articles and the example case studies. Each has its own picture, in a
 // light and a dark version: <article file name>.light.avif and .dark.avif in
 // this folder. An article without one keeps the drawing of its title.
 //
@@ -39,6 +39,23 @@ const alt: Record<string, Record<Locale, string>> = {
   'ai-wrote-the-code': {
     en: 'Architectural model: a large arch of blue blocks with windows set like lines of code, held together by one black keystone at the top. Beside it, a smaller pale arch has no top stone and rests on a black prop.',
     hu: 'Építészeti makett: kék tömbökből épült nagy boltív, a tömbökön kódsorokra emlékeztető ablakokkal, a tetején egyetlen fekete zárókővel. Mellette egy kisebb, halvány boltívnek hiányzik a zárókőve, és fekete állvány támasztja alá.',
+  },
+  // The example case studies, and the page that lists them.
+  'finding-the-cause-of-an-incident': {
+    en: 'Architectural model: a city block of pale cubes, with three blue towers among them joined by a thin blue line. The tallest stands inside a black gate, and a thick blue line leads from it out of the picture.',
+    hu: 'Építészeti makett: halvány kockákból álló városrész, benne három kék torony, amelyeket vékony kék vonal köt össze. A legmagasabb egy fekete kapu alatt áll, és vastag kék vonal vezet ki belőle a képből.',
+  },
+  'telling-the-right-people-about-maintenance': {
+    en: 'Architectural model of an airport: a control tower and a hall with ten check-in desks beside a baggage belt that is closed by a barrier. A blue line runs from the tower to three of the desks, and only those three are blue.',
+    hu: 'Egy repülőtér építészeti makettje: irányítótorony és egy csarnok tíz check-in pulttal, előtte sorompóval lezárt poggyászszalag. A toronyból kék vonal vezet három pulthoz, és csak ez a három pult kék.',
+  },
+  'answering-leave-requests-by-the-rules': {
+    en: 'Architectural model: piles of paper queue in front of a pale building with a grid of windows. Two blue lines leave it. One leads to a stack of blue floors, the other to a black office building with a white diamond on its front.',
+    hu: 'Építészeti makett: papírkötegek sorakoznak egy halvány, ablakrácsos épület előtt. Két kék vonal indul belőle: az egyik kék emeletek kötegéhez vezet, a másik egy fekete irodaházhoz, amelynek homlokzatán fehér rombusz látható.',
+  },
+  'case-studies': {
+    en: 'Architectural model: three buildings, a pale office block with three blue windows, a control tower and a blue tower under a black gate. One blue line comes in from the left and joins all three.',
+    hu: 'Építészeti makett három épülettel: halvány irodaház három kék ablakkal, irányítótorony, és egy kék torony fekete kapu alatt. Balról egyetlen kék vonal érkezik, és összeköti a hármat.',
   },
 };
 

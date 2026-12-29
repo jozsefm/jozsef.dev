@@ -1,0 +1,31 @@
+---
+// How an example keeps the three rules of the homepage: the baseline, the owner and the measure.
+import { useCopy, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  ledger: Record<'baseline' | 'owner' | 'measure', { value: string; text: string }>;
+  // Side by side from 720px, or always one under the other.
+  row?: boolean;
+}
+const { locale, ledger, row = false } = Astro.props;
+const t = useCopy(locale).cases;
+const rules = ['baseline', 'owner', 'measure'] as const;
+---
+
+<dl class:list={['border-b border-hairline', row && 'grid gap-x-6 md:grid-cols-3 md:border-0']}>
+  {
+    rules.map((r, i) => (
+      <div class:list={['grid grid-cols-[minmax(6.75rem,30%)_minmax(0,1fr)] gap-x-4 border-t py-3.5', i === 0 || row ? 'border-ink max-md:not-first:border-hairline' : 'border-hairline', row && 'md:block md:py-0 md:pt-4']}>
+        <dt class="font-mono text-eyebrow leading-[1.5] uppercase text-ink-muted max-xs:tracking-[0.03em]">
+          <span class="text-blue" aria-hidden="true">{`0${i + 1} `}</span>
+          {t.ledger[r]}
+        </dt>
+        <dd class:list={[row && 'md:mt-4']}>
+          <b class:list={['block font-medium text-balance', row ? 'text-card' : 'text-[1.1875rem] leading-[1.25] tracking-[-0.015em]']}>{ledger[r].value}</b>
+          <span class="mt-1 block text-caption text-pretty text-ink-muted">{ledger[r].text}</span>
+        </dd>
+      </div>
+    ))
+  }
+</dl>

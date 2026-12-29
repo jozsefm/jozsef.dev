@@ -1,0 +1,28 @@
+---
+// Real figures from published cases. This one has no "invented" label: each
+// number names its source and links to it.
+import Figure from './Figure.astro';
+import { useCopy, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  published: { value: string; text: string; source: string; url: string }[];
+}
+const { locale, published } = Astro.props;
+const t = useCopy(locale).cases;
+---
+
+<Figure locale={locale} title={t.publishedTitle} invented={false}>
+  <p class="-mt-4 mb-6 text-caption text-ink-muted">{t.publishedNote}</p>
+  <ul class="grid gap-x-6 gap-y-7 md:grid-cols-3">
+    {
+      published.map((p) => (
+        <li class="flex flex-col border-t border-ink pt-4">
+          <b class="text-[clamp(2rem,3.4vw,2.75rem)] leading-none font-medium tracking-[-0.045em]">{p.value}</b>
+          <p class="mt-3 mb-3 text-caption leading-[1.45] text-pretty text-ink-muted">{p.text}</p>
+          <a class="mt-auto text-caption font-medium text-blue underline decoration-1 underline-offset-[0.2em] hover:text-blue-strong" href={p.url}>{p.source}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Figure>

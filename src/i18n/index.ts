@@ -12,12 +12,13 @@ export type Copy = typeof en;
 // A line may not break at a hyphen inside a word: "AI-t" and "pipeline-ban"
 // stay whole. An invisible word joiner after the hyphen does that. The words
 // the brand kit draws are left alone, because the kit measures every character.
-const DRAWN = new Set(['slogan', 'focus', 'story', 'labels', 'lang', 'dates', 'openGraph']);
+// Addresses keep their hyphens too.
+const DRAWN = new Set(['slogan', 'focus', 'story', 'labels', 'lang', 'dates', 'openGraph', 'file', 'url']);
 const JOINER = '\u2060';
-function unbroken<T>(value: T): T {
-  if (typeof value === 'string') return value.replace(/(?<=\p{L})-(?=\p{L})/gu, `-${JOINER}`) as T;
+export function unbroken<T>(value: T): T {
+  if (typeof value === 'string') return value.replace(/(?<=[\p{L}\p{N}%])-(?=\p{L})/gu, `-${JOINER}`) as T;
   if (Array.isArray(value)) return value.map(unbroken) as T;
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, DRAWN.has(k) ? v : unbroken(v)])) as T;
+  if (value && typeof value === 'object' && !(value instanceof Date)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, DRAWN.has(k) ? v : unbroken(v)])) as T;
   return value;
 }
 // For text outside the page, such as a description for search engines.

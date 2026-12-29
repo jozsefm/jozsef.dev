@@ -39,6 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 const hasArticles = (await listedArticles(locale)).length > 0;
 const inArticles = route.startsWith('/articles');
+const inCases = route.startsWith('/case-studies');
 const navLink = 'inline-flex min-h-11 items-center text-label max-md:text-caption max-[25rem]:text-[0.8125rem] max-md:font-medium text-ink no-underline hover:text-blue aria-[current]:shadow-[inset_0_-2px_var(--blue)]';
 const footLink = 'flex min-h-10 items-center py-1.5 text-label leading-snug font-normal text-on-band no-underline hover:text-band-hover hover:underline';
 const footTitle = 'mb-3 font-mono text-eyebrow uppercase text-band-quiet';
@@ -83,16 +84,17 @@ const { email, linkedin } = site.contact;
          (Insights, the other language) and the theme switch stand apart, after a thin line; on small
          screens they share the top row with the logo.
          Below 900px the homepage links take the row under the logo. From 1080px the button replaces the contact link.
-         Below 400px the links are a little smaller, so the longer Hungarian names keep to one row from 360px. -->
+         Below 400px the links are a little smaller, so the longer Hungarian names keep to one row from 360px; the examples are left out there below 380px. -->
     <header class="site-header border-b border-hairline">
-      <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-1 py-5 max-xl:gap-x-7 max-lg:gap-x-6 max-lg:pt-4 max-lg:pb-2">
+      <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-1 py-5 max-story:gap-x-6 max-lg:gap-x-6 max-lg:pt-4 max-lg:pb-2">
         <a class="mr-auto" href={url('/')} aria-label={`${site.owner}, ${t.home}`}>
           <img class="h-12 w-auto max-sm:h-10 dark:hidden" src="/brand/wordmark-small.svg" alt="" width="265" height="116" />
           <img class="hidden h-12 w-auto max-sm:h-10 dark:block" src="/brand/wordmark-small-reversed.svg" alt="" width="265" height="116" />
         </a>
-        <nav aria-label={t.main} class="flex flex-wrap gap-x-10 max-xl:gap-x-7 max-lg:order-last max-lg:w-full max-sm:justify-between max-sm:gap-x-3 max-[22.5rem]:gap-x-2">
+        <nav aria-label={t.main} class="flex flex-wrap gap-x-10 max-story:gap-x-6 lg:max-xl:gap-x-4 max-lg:order-last max-lg:w-full max-sm:justify-between max-sm:gap-x-3 max-[22.5rem]:gap-x-2">
           <a class={navLink} href={url('/#services')}>{t.services}</a>
           <a class={navLink} href={url('/#approach')}>{t.approach}</a>
+          <a class:list={[navLink, 'max-[23.75rem]:hidden']} href={url('/#case-studies')} aria-current={inCases ? 'true' : undefined}>{copy.cases.nav}</a>
           {copy.site.bio && <a class={navLink} href={url('/#about')}>{t.about}</a>}
           {hasContact && <a class:list={[navLink, 'xl:hidden']} href={url('/#talk')}>{t.contact}</a>}
         </nav>
@@ -154,6 +156,7 @@ const { email, linkedin } = site.contact;
           <nav aria-label={t.site}>
             <h2 class={footTitle}>{t.site}</h2>
             <a class={footLink} href={url('/#approach')}>{t.approach}</a>
+            <a class={footLink} href={url('/#case-studies')}>{copy.cases.nav}</a>
             {copy.site.bio && <a class={footLink} href={url('/#about')}>{t.about}</a>}
             <!-- Other pages, apart from the parts of the homepage. -->
             <div class="mt-2.5 border-t border-band-line pt-2.5">

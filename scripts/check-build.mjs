@@ -1,5 +1,6 @@
 // Checks on the built site that the type check cannot see. Run after `npm run build`.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { fingerprint, pdfs } from './pdf-sources.mjs';
 
 const fail = (msg) => {
   console.error(`check-build: ${msg}`);
@@ -38,6 +39,18 @@ if (/\[data-reveal\]:not\(\.is-in\)/.test(css.replace(/html\.motion \[data-revea
 for (const page of pages) {
   const html = read(page);
   for (const [, id] of html.matchAll(/data-section="([^"]+)"/g)) if (!html.includes(`<h2 id="${id}"`)) fail(`${page} has no section "${id}"`);
+}
+// The PDF of the case studies is there in each language, is linked, and has the text of today's pages.
+const printed = JSON.parse(readFileSync(new URL('./pdf-sources.json', import.meta.url), 'utf8'));
+for (const [lang, now] of Object.entries(fingerprint())) {
+  if (!existsSync(new URL(`../dist/${pdfs[lang]}`, import.meta.url))) fail(`${pdfs[lang]} is missing`);
+  if (!read(`${languages[lang]}index.html`).includes(`href="/${pdfs[lang]}"`)) fail(`the ${lang} homepage does not link to ${pdfs[lang]}`);
+  if (printed[lang] !== now) fail(`the ${lang} case studies changed after their PDF was made: run "npm run pdf"`);
+}
+// The page the PDF is printed from is not published, and no figure is left out of the text.
+for (const page of pages) {
+  if (page.startsWith('print')) fail(`${page} must not be published`);
+  if (/\{\{\w+\}\}/.test(read(page))) fail(`${page} shows the mark of an infographic instead of the infographic`);
 }
 // The blend between pages, and the header that stays still during it.
 if (!/@view-transition\s*{\s*navigation:\s*auto/.test(css)) fail('the stylesheet does not turn on the transition between pages');

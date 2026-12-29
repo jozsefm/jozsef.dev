@@ -1,0 +1,25 @@
+---
+// The infographic a line such as {{steps}} in the text stands for.
+import Messages from './Messages.astro';
+import Published from './Published.astro';
+import Results from './Results.astro';
+import Steps from './Steps.astro';
+import Towers from './Towers.astro';
+import Windows from './Windows.astro';
+import type { Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  name: string;
+  data: any;
+}
+const { locale, name, data } = Astro.props;
+if (!['steps', 'messages', 'figures', 'results', 'published'].includes(name)) throw new Error(`case study: there is no infographic "${name}"`);
+if (!data[name]) throw new Error(`case study "${data.title}": the text asks for "${name}", which the fields do not have`);
+---
+
+{name === 'steps' && <Steps locale={locale} steps={data.steps} />}
+{name === 'messages' && <Messages locale={locale} {...data.messages} />}
+{name === 'results' && <Results locale={locale} results={data.results} />}
+{name === 'published' && <Published locale={locale} published={data.published} />}
+{name === 'figures' && data.figures.map((f: any) => (f.kind === 'windows' ? <Windows locale={locale} title={f.title} buildings={f.buildings} /> : <Towers locale={locale} title={f.title} rows={f.rows} />))}
