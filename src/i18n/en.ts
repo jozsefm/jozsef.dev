@@ -137,7 +137,7 @@ export default {
     eyebrow: 'Examples',
     home: {
       title: 'The same three rules, in three invented companies.',
-      lead: 'What the method looks like once it meets a real kind of problem. The companies and their figures are invented. The published cases behind them are real, and linked.',
+      lead: 'The companies and their figures are invented. What they build on is real: published cases, linked in each example, and my own hands-on experience, whose details stay confidential.',
       all: 'About the three examples',
     },
     title: 'Three example case studies',

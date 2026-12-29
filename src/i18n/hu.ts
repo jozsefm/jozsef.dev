@@ -127,7 +127,7 @@ const hu: typeof en = {
     eyebrow: 'Példák',
     home: {
       title: 'Ugyanaz a három szabály, három kitalált cégnél.',
-      lead: 'Így fest a módszer, amikor valós problémával találkozik. A cégek és a számaik kitaláltak. A mögöttük álló, publikált esetek valódiak, és hivatkozás vezet hozzájuk.',
+      lead: 'A cégek és a számaik kitaláltak. Amire épülnek, az valódi: publikált esetek, amelyekre minden példában hivatkozás vezet, és a saját gyakorlati tapasztalatom, amelynek részletei bizalmasak maradnak.',
       all: 'A három példáról',
     },
     title: 'Három szemléltető esettanulmány',
