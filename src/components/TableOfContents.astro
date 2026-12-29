@@ -8,10 +8,12 @@ import { useCopy, type Locale } from '../i18n/index.ts';
 interface Props {
   locale: Locale;
   headings: { slug: string; text: string }[];
+  // Its name, where the page is not an article.
+  title?: string;
 }
 
 const { locale, headings } = Astro.props;
-const t = useCopy(locale).articles;
+const contents = Astro.props.title ?? useCopy(locale).articles.contents;
 // Each section is a floor. It turns blue when the reader reaches it.
 const item =
   'group relative flex min-h-11 items-center py-2 pl-6 text-caption text-pretty text-ink-muted no-underline hover:text-blue aria-[current]:text-blue ' +
@@ -26,15 +28,15 @@ const item =
   <summary
     class="flex min-h-14 cursor-pointer list-none items-center gap-x-4 px-(--spacing-edge) text-label text-ink hover:text-blue focus-visible:-outline-offset-4 [&::-webkit-details-marker]:hidden"
   >
-    <span class="sr-only">{t.contents}</span>
-    <span class="min-w-0 flex-1 truncate" data-contents-now data-start={t.contents} aria-hidden="true">{t.contents}</span>
+    <span class="sr-only">{contents}</span>
+    <span class="min-w-0 flex-1 truncate" data-contents-now data-start={contents} aria-hidden="true">{contents}</span>
     <svg class="size-4 shrink-0 text-blue group-open/bar:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M2 5l6 6 6-6"></path>
     </svg>
   </summary>
   <!-- With scripts the list lies over the text, and closes once a section is chosen. -->
   <nav
-    aria-label={t.contents}
+    aria-label={contents}
     class="border-t border-hairline bg-paper px-(--spacing-edge) py-5 scripted:absolute scripted:inset-x-0 scripted:top-full scripted:max-h-[calc(100dvh-5rem)] scripted:overflow-y-auto scripted:overscroll-contain scripted:border-b"
   >
     <ol>
@@ -43,10 +45,10 @@ const item =
   </nav>
 </details>
 <nav
-  aria-label={t.contents}
+  aria-label={contents}
   class="sticky top-10 col-start-2 row-start-1 max-h-[calc(100dvh-5rem)] self-start overflow-y-auto overscroll-contain p-1 max-contents:hidden print:hidden"
 >
-  <p class="mb-4 font-mono text-eyebrow uppercase text-ink-muted" aria-hidden="true">{t.contents}</p>
+  <p class="mb-4 font-mono text-eyebrow uppercase text-ink-muted" aria-hidden="true">{contents}</p>
   <ol>
     {headings.map((h) => <li><a class={item} href={`#${h.slug}`} data-section={h.slug}>{h.text}</a></li>)}
   </ol>

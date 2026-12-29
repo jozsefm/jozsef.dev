@@ -131,6 +131,61 @@ export default {
     all: 'All articles',
   },
 
+  // The example case studies: their section on the homepage, their pages and their PDF.
+  cases: {
+    nav: 'Examples',
+    eyebrow: 'Examples',
+    home: {
+      title: 'The same three rules, in three invented companies.',
+      lead: 'The companies and their figures are invented. What they build on is real: published cases, linked in each example, and my own hands-on experience, whose details stay confidential.',
+      all: 'About the three examples',
+    },
+    title: 'Three example case studies',
+    description: 'Three invented companies, each with one process that AI could help with: incidents, maintenance notices and leave requests. Every example says who decides, what went wrong and what the numbers show.',
+    disclaimer:
+      'This is an illustrative example. The company and its figures are invented. The scenario draws on published cases and on lessons from my own work, and it does not describe any employer or client.',
+    disclaimerAll:
+      'These are illustrative examples. The companies and their figures are invented. The scenarios draw on published cases and on lessons from my own work, and they do not describe any employer or client.',
+    label: 'Illustrative example',
+    // Stands inside every infographic with invented figures, also when it is cut out and passed on.
+    invented: 'Invented for this example',
+    exhibit: (n: number) => `Exhibit ${n}`,
+    read: 'Read the case study',
+    all: 'All three examples',
+    next: 'Next example',
+    contents: 'In this case study',
+    // The three rules of the homepage, as the names of the three facts.
+    ledger: { baseline: 'Baseline', owner: 'Owner', measure: 'Measure' },
+    ledgerTitle: 'How it keeps the three rules',
+    who: { ai: 'AI', rule: 'Fixed rule', person: 'Person' },
+    whoShort: { ai: 'AI', rule: 'Rule', person: 'Person' },
+    stepsTitle: 'One floor is one step',
+    messagesTitle: 'The same job, told twice',
+    resultsTitle: 'After six months',
+    results: ['Measure', 'Before', 'After'],
+    publishedTitle: 'Published results',
+    publishedNote: 'Real organisations, as they or their researchers report it',
+    pdf: {
+      title: 'All three, as a PDF to keep or pass on',
+      text: 'The full text, every infographic and all the sources, on A4 pages.',
+      link: 'Download the PDF',
+      file: '/case-studies/three-ai-case-studies.pdf',
+    },
+    print: {
+      kind: 'Example case studies',
+      overview: 'Three companies, three rules',
+      overviewLead: 'Every engagement I take on keeps three rules: a baseline, an owner and a measure. Each example shows how a company could keep them.',
+      table: 'How they keep the three rules',
+      how: 'How to read the drawings',
+      howFloor: 'One floor of a building is one step of the work. Its colour shows who does it.',
+      howWindow: 'Where a building stands for a count, one window is one of the things counted.',
+      howInvented: 'This label marks every drawing with invented figures. Figures without it come from the published source named beside them.',
+      sources: 'Sources',
+      disclosure: 'These case studies were drafted with the help of Claude, an AI system made by Anthropic.',
+      case: 'Example',
+    },
+  },
+
   notFound: {
     title: 'Page not found',
     heading: 'This page does not exist.',

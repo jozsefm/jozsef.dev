@@ -1,0 +1,43 @@
+---
+// Numbers as buildings standing on one line: twice the number is twice the
+// height. The dashed outline above a lower building shows what was saved
+// against the first one.
+import Figure from './Figure.astro';
+import type { Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  rows: { look: 'ai' | 'person'; value: number; label: string; text: string }[];
+}
+const { locale, title, rows } = Astro.props;
+const FULL = 180;
+const WIDTH = 96;
+const first = rows[0].value;
+const drawn = rows.map((r) => {
+  const height = (r.value / first) * FULL;
+  // Rows of windows as decoration, all the same size, wherever a full row fits.
+  const windows = Array.from({ length: Math.max(0, Math.floor((height - 8) / 22)) }, (_, i) => FULL - 22 * (i + 1));
+  return { ...r, height, windows };
+});
+---
+
+<Figure locale={locale} title={title}>
+  <div class:list={['grid items-end gap-x-[clamp(0.75rem,3vw,2.5rem)]', drawn.length > 2 ? 'grid-cols-3' : 'grid-cols-2 sm:max-w-[26rem]']}>
+    {
+      drawn.map((r) => (
+        <div class="row-span-3 grid grid-cols-[minmax(0,1fr)] grid-rows-subgrid gap-y-0">
+          <svg class="towers block h-auto self-end w-full max-w-[9rem]" viewBox={`0 0 ${WIDTH} ${FULL + 2}`} aria-hidden="true">
+            {r.height < FULL && <rect class="fill-none stroke-edge" stroke-width="1" stroke-dasharray="4 4" x="0.5" y="0.5" width={WIDTH - 1} height={FULL - r.height} />}
+            <rect class={r.look === 'ai' ? 'fill-blue' : 'fill-ink'} x="0" y={FULL - r.height + 1} width={WIDTH} height={r.height} />
+            {r.windows.map((y) =>
+              [15, 34, 53, 72].map((x) => <rect class={r.look === 'ai' ? 'fill-on-blue' : 'fill-paper'} x={x} y={y + 2} width="9" height="12" opacity="0.85" />),
+            )}
+          </svg>
+          <b class="border-t-2 border-ink pt-3 text-[clamp(1.375rem,2.6vw,2rem)] leading-none font-medium tracking-[-0.03em]">{r.text}</b>
+          <span class="pt-1.5 text-caption max-sm:text-[0.8125rem] leading-[1.35] text-pretty text-ink-muted">{r.label}</span>
+        </div>
+      ))
+    }
+  </div>
+</Figure>

@@ -1,0 +1,26 @@
+---
+// One maintenance job as everyone used to read it, and as the affected colleague reads it now.
+import Figure from './Figure.astro';
+import { useCopy, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  before: { label: string; text: string };
+  after: { label: string; text: string };
+}
+const { locale, before, after } = Astro.props;
+const t = useCopy(locale).cases;
+---
+
+<Figure locale={locale} title={t.messagesTitle}>
+  <div class="grid gap-5 md:grid-cols-[5fr_7fr]">
+    <div class="border border-hairline bg-paper">
+      <p class="border-b border-hairline px-5 py-3 text-caption leading-[1.4] text-ink-muted">{before.label}</p>
+      <p class="px-5 py-5 font-mono text-fine leading-[1.7] text-ink-muted">{before.text}</p>
+    </div>
+    <div class="border-2 border-blue bg-paper">
+      <p class="bg-blue px-5 py-3 text-caption leading-[1.4] text-on-blue">{after.label}</p>
+      <p class="px-5 py-5 text-body leading-[1.55] text-pretty">{after.text}</p>
+    </div>
+  </div>
+</Figure>

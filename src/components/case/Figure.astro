@@ -1,0 +1,23 @@
+---
+// The frame of an infographic. `invented` puts the label on it that says its
+// figures are made up. The label stands inside the frame, so it stays with the
+// picture when someone cuts it out and passes it on.
+import { useCopy, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  invented?: boolean;
+  class?: string;
+}
+const { locale, title, invented = true, class: extra = '' } = Astro.props;
+const t = useCopy(locale).cases;
+---
+
+<figure class:list={['border-t-3 bg-panel px-[clamp(1.125rem,3vw,2rem)] pt-6 pb-7', invented ? 'border-blue' : 'border-ink', extra]}>
+  <figcaption class="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <b class="text-subheading leading-[1.25] max-sm:text-[1.3125rem]">{title}</b>
+    {invented && <span class="border border-dashed border-edge px-2.5 py-1.5 font-mono text-[0.75rem] leading-none text-ink-muted uppercase">{t.invented}</span>}
+  </figcaption>
+  <slot />
+</figure>

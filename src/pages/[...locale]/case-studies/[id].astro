@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Button from '../../../components/Button.astro';
+import Illustration from '../../../components/Illustration.astro';
+import Ledger from '../../../components/case/Ledger.astro';
+import PdfLink from '../../../components/case/PdfLink.astro';
+import Piece from '../../../components/case/Piece.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import TextLink from '../../../components/TextLink.astro';
+import { casesOf, piecesOf } from '../../../cases.js';
+import { illustrationOf } from '../../../illustrations/index.ts';
+import { defaultLocale, locales, useCopy } from '../../../i18n/index.ts';
+import { localUrl } from '../../../i18n/urls.ts';
+import { site, hasContact } from '../../../site.js';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    locales.map(async (locale) => {
+      const all = await casesOf(locale);
+      return all.map((study, i) => ({
+        params: { locale: locale === defaultLocale ? undefined : locale, id: study.slug },
+        props: { study, locale, next: all[(i + 1) % all.length] },
+      }));
+    }),
+  );
+  return pages.flat();
+}
+
+const { study, locale, next } = Astro.props;
+const copy = useCopy(locale);
+const t = copy.cases;
+const { title, industry, description, ledger } = study.data;
+const { headings } = await render(study);
+const pieces = piecesOf(study.rendered!.html);
+const pictures = illustrationOf(study.slug)!;
+---
+
+<Base locale={locale} title={`${title} · ${site.name}`} description={description} type="article">
+  <script is:inline defer src="/reading.js" slot="head"></script>
+  <!-- How far the reader is. Grows with scrolling, see public/reading.js. -->
+  <div data-progress aria-hidden="true" class="fixed inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-blue print:hidden"></div>
+  <article class="wrap pt-[clamp(1.75rem,3vw,3rem)] pb-section">
+    <header class="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <div>
+        <p class="font-mono text-eyebrow uppercase text-ink-muted"><span class="text-blue">{t.label}</span> · {industry}</p>
+        <h1 class="mt-6 text-statement text-balance">{title}</h1>
+        <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{description}</p>
+      </div>
+      <Illustration pictures={pictures} alt={pictures.alt[locale]} sizes="(min-width: 900px) 52vw, 90vw" first />
+    </header>
+    <p class="mt-10 max-w-[53.5rem] border-l-2 border-blue pl-6 text-body text-pretty text-ink-muted italic">{t.disclaimer}</p>
+    <section class="mt-12" aria-label={t.ledgerTitle}>
+      <Ledger locale={locale} ledger={ledger} row />
+    </section>
+    <div class="mt-12 contents:grid contents:grid-cols-[minmax(0,53.5rem)_15rem] contents:justify-between contents:gap-x-14">
+      <TableOfContents locale={locale} headings={headings.filter((h) => h.depth === 2)} title={t.contents} />
+      <div data-article>
+        {
+          pieces.map((p) =>
+            p.figure ? (
+              <div class="my-10 grid max-w-[53.5rem] gap-6">
+                <Piece locale={locale} name={p.figure} data={study.data} />
+              </div>
+            ) : (
+              <div class="article-text" set:html={p.html} />
+            ),
+          )
+        }
+      </div>
+    </div>
+    <div class="mt-16"><PdfLink locale={locale} /></div>
+    <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-hairline pt-8">
+      {hasContact && <Button href={localUrl(locale, '/#talk')}>{copy.nav.book}</Button>}
+      <TextLink href={localUrl(locale, `/case-studies/${next.slug}`)}>{`${t.next}: ${next.data.title}`}</TextLink>
+      <TextLink href={localUrl(locale, '/case-studies')}>{t.all}</TextLink>
+    </div>
+  </article>
+</Base>

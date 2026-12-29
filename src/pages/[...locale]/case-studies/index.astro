@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CaseRow from '../../../components/case/CaseRow.astro';
+import PdfLink from '../../../components/case/PdfLink.astro';
+import Eyebrow from '../../../components/Eyebrow.astro';
+import Illustration from '../../../components/Illustration.astro';
+import { casesOf } from '../../../cases.js';
+import { illustrationOf } from '../../../illustrations/index.ts';
+import { localePaths, toLocale, useCopy } from '../../../i18n/index.ts';
+import { site } from '../../../site.js';
+
+export const getStaticPaths = localePaths;
+
+const locale = toLocale(Astro.params.locale);
+const t = useCopy(locale).cases;
+const cases = await casesOf(locale);
+const pictures = illustrationOf('case-studies')!;
+---
+
+<Base locale={locale} title={`${t.title} · ${site.name}`} description={t.description}>
+  <div class="wrap pt-[clamp(1.75rem,3vw,3rem)] pb-section">
+    <header class="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <div>
+        <Eyebrow class="mb-7">{t.eyebrow}</Eyebrow>
+        <h1 class="text-heading text-balance">{t.title}</h1>
+        <p class="mt-6 max-w-[34em] text-lead text-pretty text-ink-muted">{t.description}</p>
+      </div>
+      <Illustration pictures={pictures} alt={pictures.alt[locale]} sizes="(min-width: 900px) 52vw, 90vw" first />
+    </header>
+    <p class="mt-[clamp(2rem,4vw,3.5rem)] max-w-[53.5rem] border-l-2 border-blue pl-6 text-body text-pretty text-ink-muted">{t.disclaimerAll}</p>
+    <ul class="mt-[clamp(3.5rem,6vw,6rem)] grid gap-y-[clamp(4rem,8vw,7.5rem)]">
+      {
+        cases.map((c, i) => (
+          <li>
+            <CaseRow locale={locale} study={c} place={i + 1} level={2} />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-[clamp(4rem,8vw,7.5rem)]"><PdfLink locale={locale} /></div>
+  </div>
+</Base>

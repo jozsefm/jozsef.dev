@@ -13,6 +13,7 @@ npm run check    # type and template checks
 npm test         # tests of the brand drawing
 npm run build    # writes the site to dist/
 npm run check:build   # checks the built pages against the security policy
+npm run pdf      # makes the PDFs of the case studies again
 ```
 
 ## How it is published
@@ -20,7 +21,7 @@ npm run check:build   # checks the built pages against the security policy
 - A pull request runs the checks in `.github/workflows/checks.yml`, and Cloudflare builds a preview address for it.
 - A merge to `main` is built and published by Cloudflare's Git integration (Workers Builds). No deploy secret is stored in this repository.
 - `wrangler.jsonc` tells Cloudflare to serve the `dist/` folder as static files.
-- `worker/index.js` answers only when no file matches the address. It sends the not-found page marked as not to be kept, so a file asked for in the moment of a deploy does not stay missing in browsers and in Cloudflare's cache.
+- `worker/index.js` answers only when no file matches the address. It sends the not-found page marked as not to be kept, so a file asked for in the moment of a deploy does not stay missing in browsers.
 - `public/_headers` sets the security headers, including the content security policy. The policy allows no inline styles or scripts and nothing from other origins, so fonts and images are served from the site itself.
 
 In the Cloudflare dashboard the build command is `npm run build` and the deploy command is `npx wrangler deploy`.
@@ -33,7 +34,10 @@ In the Cloudflare dashboard the build command is `npm run build` and the deploy 
 | `src/i18n` | Every word the site shows, one file per language |
 | `src/layouts`, `src/components` | The shared page frame, button and text link |
 | `src/content/articles` | Articles, one Markdown file each, in a folder per language |
-| `src/illustrations` | The illustrations of the articles, each in a light and a dark version, with their descriptions |
+| `src/content/cases` | The example case studies, one Markdown file each, in a folder per language |
+| `src/components/case` | The infographics of the case studies and their rows on the homepage |
+| `src/print` | The page the PDF of the case studies is printed from, not part of the site |
+| `src/illustrations` | The illustrations of the articles and case studies, each in a light and a dark version, with their descriptions |
 | `src/styles/app.css` | The Tailwind theme: the brand's colors, type styles, spacing and breakpoints |
 | `src/styles/drawing.css` | Rules for the classes inside the generated drawings, which cannot carry utilities |
 | `src/brand` | The brand kit's drawing code and the build step that uses it |
@@ -51,7 +55,7 @@ The site is in English (at the root) and Hungarian (under `/hu`). It uses Astro'
 - The words are in `src/i18n/en.ts` and `src/i18n/hu.ts`. English sets the shape; `npm run check` fails when the Hungarian file misses an entry. Pages read them with `useCopy(locale)` and build links with `localUrl(locale, '/articles')`.
 - A page in `src/pages/[...locale]` is built once per language. Each page names its other language to search engines (`hreflang`, also in the sitemap), and the header carries the switch.
 - The slogan is not translated word for word. Each language names its own `focus` words, in the order plan, work, result, with its own captions and labels for the drawing. `npm test` draws both.
-- A hyphenated word such as "AI-t" never breaks across lines: `src/i18n/index.ts` adds an invisible joiner. `astro.config.mjs` does the same for the short endings in Hungarian articles.
+- A hyphenated word such as "AI-t" never breaks across lines: `src/i18n/index.ts` adds an invisible joiner. `astro.config.mjs` does the same for the short endings in Hungarian articles and case studies.
 - An article is written per language: `src/content/articles/en/name.md` and `src/content/articles/hu/name.md` with the same file name are one article. An article in one language only is fine: the Hungarian article list and homepage also list an article written only in English, marked "English", and link to its English page. The language switch on such an article leads to the other language's article list.
 - To add a language: add its code to `languages` in `astro.config.mjs`, to the sitemap options there, to `src/i18n/index.ts` and to `scripts/check-build.mjs`, and write its file in `src/i18n`.
 
@@ -88,6 +92,15 @@ A Markdown table needs no extra markup. It may be wider than the text, and on a 
 
 Each article has its own illustration, shown beside the title on its page and on every card. Add two pictures of 1920 by 1200 pixels to `src/illustrations`, named after the article's file: `name.light.avif` and `name.dark.avif`. Then describe the picture in each language in `src/illustrations/index.ts`. The build makes the smaller sizes, and stops if one of the three is missing. An article without an illustration shows the drawing of its title.
 
+## The example case studies
+
+Three invented companies show how the method on the homepage works. They have a section on the homepage (`#case-studies`), a page that lists them (`/case-studies`), a page each, and one PDF per language with all three.
+
+- Each is a Markdown file in `src/content/cases/en` and one with the same name in `src/content/cases/hu`. The fields hold everything the infographics show, and `src/content.config.ts` says what each one means. The text says where an infographic stands with a line of its own: `{{steps}}`, `{{messages}}`, `{{figures}}`, `{{results}}` or `{{published}}`.
+- The companies and their figures are invented, and it has to stay visible. The disclaimer stands at the top of each page and in the PDF, and every infographic with invented figures carries the label "Invented for this example" inside its frame. Only `published` has no label: it holds real figures, each with its source.
+- Each needs an illustration, as an article does. The list page uses the pictures named `case-studies`.
+- After a change to the text or the infographics, run `npm run pdf` and commit the new files in `public`. It prints `src/print/case-studies.astro` with Chromium and needs Playwright (`npm install --no-save playwright && npx playwright install chromium`). `npm run check:build` fails when the text has changed since the PDF was made. It does not notice a change to the infographics alone.
+
 ## This repository is public
 
 Do not commit secrets, client names, unpublished results or drafts that are not ready to be read by anyone.
@@ -96,4 +109,4 @@ Do not commit secrets, client names, unpublished results or drafts that are not 
 
 The code is licensed under Apache 2.0, see `LICENSE`.
 
-The logo, the brand drawings, the illustrations, and the articles and other written content are not covered by that license. They remain the property of the site owner, all rights reserved.
+The logo, the brand drawings, the illustrations, and the articles, case studies, PDFs and other written content are not covered by that license. They remain the property of the site owner, all rights reserved.

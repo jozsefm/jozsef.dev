@@ -23,16 +23,23 @@ const localNotFoundPages = {
   },
 };
 
-// In a Hungarian article a line may not break before a short ending, as in
+// In a Hungarian article or case study a line may not break before a short ending, as in
 // "AI-t" or "81%-a". An invisible word joiner after the hyphen does that, like
 // `unbroken` in src/i18n/index.ts. Longer second parts, as in
 // "AI-rendszer", may still move to the next line.
 const unbrokenEndings = {
   name: 'unbroken-endings',
   text(node, ctx) {
-    if (!ctx.fileURL?.pathname.includes('/articles/hu/')) return;
+    if (!/\/(articles|cases)\/hu\//.test(ctx.fileURL?.pathname ?? '')) return;
     const value = node.value.replace(/(?<=[\p{L}\p{N}%])-(?=\p{L}{1,5}(?![\p{L}-]))/gu, '-\u2060');
     if (value !== node.value) ctx.replaceNode(node, { type: 'text', value });
+  },
+};
+
+const printPages = {
+  name: 'print-pages',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/print/[locale]', entrypoint: './src/print/case-studies.astro' }),
   },
 };
 
@@ -52,7 +59,9 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   // The sitemap tells search engines which pages are the same in two languages.
-  integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', hu: 'hu' } } }), localNotFoundPages],
+  // The page the PDF of the case studies is printed from exists only while
+  // `npm run pdf` runs.
+  integrations: [...(process.env.PRINT ? [printPages] : []), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', hu: 'hu' } } }), localNotFoundPages],
   markdown: {
     // The highlighter colors code with style attributes, which the content
     // security policy forbids. Code blocks are set plain, in Geist Mono.

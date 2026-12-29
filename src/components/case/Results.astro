@@ -1,0 +1,35 @@
+---
+// The figures of the example as a table, before and after.
+import Figure from './Figure.astro';
+import { useCopy, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  results: [string, string, string][];
+}
+const { locale, results } = Astro.props;
+const t = useCopy(locale).cases;
+---
+
+<Figure locale={locale} title={t.resultsTitle}>
+  <table class="w-full table-fixed border-collapse text-body leading-[1.4] tabular-nums max-sm:text-caption">
+    <thead>
+      <tr class="border-b border-ink text-left text-caption">
+        <th class="w-1/2 max-sm:w-[46%] py-2.5 pr-4 max-sm:pr-2 font-medium">{t.results[0]}</th>
+        <th class="py-2.5 pr-4 max-sm:pr-2 font-medium">{t.results[1]}</th>
+        <th class="py-2.5 font-medium">{t.results[2]}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        results.map(([what, before, after]) => (
+          <tr class="border-b border-hairline align-top last:border-0">
+            <th class="py-3 pr-4 max-sm:pr-2 text-left font-normal text-pretty hyphens-auto">{what}</th>
+            <td class="py-3 pr-4 max-sm:pr-2 text-ink-muted">{before}</td>
+            <td class="py-3 font-medium">{after}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Figure>

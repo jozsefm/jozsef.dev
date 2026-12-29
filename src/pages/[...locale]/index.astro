@@ -4,8 +4,11 @@ import Button from '../../components/Button.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
 import TextLink from '../../components/TextLink.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import CaseRow from '../../components/case/CaseRow.astro';
+import PdfLink from '../../components/case/PdfLink.astro';
 import { home as drawHome, tower } from '../../brand/headline.js';
 import { listedArticles } from '../../articles.js';
+import { casesOf } from '../../cases.js';
 import { localePaths, toLocale, useCopy } from '../../i18n/index.ts';
 import { localUrl } from '../../i18n/urls.ts';
 import { site, hasContact } from '../../site.js';
@@ -43,6 +46,9 @@ const exhibit = t.approach.plots.map((e, i) => ({ mode: looks[i].mode, ...e }));
 
 // Only published articles appear. With none, the section is left out.
 const articles = (await listedArticles(locale)).slice(0, 3);
+
+// The method again, in three invented companies.
+const cases = await casesOf(locale);
 
 const { email, linkedin } = site.contact;
 const two = (n: number) => String(n + 1).padStart(2, '0');
@@ -183,6 +189,31 @@ const head = `${grid} ${rise} items-end mb-[clamp(3rem,5vw,5rem)]`;
           <p class:list={[hair, 'mt-7 pt-3.5 text-fine text-ink-muted']}>{t.approach.note}</p>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- The method goes on here: the exhibits count on from the one above, and each example answers the
+       three rules from the top of the page with its own baseline, owner and measure. -->
+  <section class="wrap pt-section" id="case-studies">
+    <div class={head} data-reveal>
+      <Eyebrow class="col-span-full mb-7">{copy.cases.eyebrow}</Eyebrow>
+      <h2 class="col-span-full text-heading text-balance lg:col-span-7">{copy.cases.home.title}</h2>
+      <div class="col-span-full max-lg:mt-6 lg:col-[9/-1]">
+        <p class="text-body text-pretty text-ink-muted">{copy.cases.home.lead}</p>
+        <div class="mt-2"><TextLink href={localUrl(locale, '/case-studies')}>{copy.cases.home.all}</TextLink></div>
+      </div>
+    </div>
+    <ul class="grid gap-y-[clamp(4rem,8vw,7.5rem)]">
+      {
+        cases.map((c, i) => (
+          <li class={rise} data-reveal>
+            <CaseRow locale={locale} study={c} place={i} />
+          </li>
+        ))
+      }
+    </ul>
+    <div class:list={[rise, 'mt-[clamp(4rem,8vw,7.5rem)]']} data-reveal>
+      <PdfLink locale={locale} />
     </div>
   </section>
 
