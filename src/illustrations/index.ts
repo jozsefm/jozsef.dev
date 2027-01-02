@@ -40,6 +40,10 @@ const alt: Record<string, Record<Locale, string>> = {
     en: 'Architectural model: a large arch of blue blocks with windows set like lines of code, held together by one black keystone at the top. Beside it, a smaller pale arch has no top stone and rests on a black prop.',
     hu: 'Építészeti makett: kék tömbökből épült nagy boltív, a tömbökön kódsorokra emlékeztető ablakokkal, a tetején egyetlen fekete zárókővel. Mellette egy kisebb, halvány boltívnek hiányzik a zárókőve, és fekete állvány támasztja alá.',
   },
+  'who-grades-the-grader': {
+    en: 'Architectural model: pale cubes travel on a raised belt under a blue gatehouse and leave it blue, while two white cubes are set aside. In front of the gatehouse stands a taller black gauge with a scale on both posts, and its beam with a white diamond rests at the height of the roof.',
+    hu: 'Építészeti makett: halvány kockák haladnak egy emelt szalagon egy kék kapuépület alatt, és kéken hagyják el, két fehér kocka pedig félre van téve. A kapuépület előtt egy magasabb, fekete mérőállvány áll, mindkét oszlopán beosztással, a fehér rombuszt tartó gerendája pedig a tető magasságában nyugszik.',
+  },
   // The example case studies, and the page that lists them.
   'finding-the-cause-of-an-incident': {
     en: 'Architectural model: a city block of pale cubes, with three blue towers among them joined by a thin blue line. The tallest stands inside a black gate, and a thick blue line leads from it out of the picture.',
